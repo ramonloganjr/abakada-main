@@ -37862,6 +37862,29 @@
       "maturity": "growing",
       "license_type": "MIT",
       "searchTerms": "yylo why-lo ai coding-agent orchestration cli command line orchestrator coding agents repeatable workflows receipt backed repository changes task validation merge release readiness npm yy terminal ai agents workflow mit windows macos linux"
+    },
+    {
+      "id": "9routerx",
+      "name": "9RouterX",
+      "tagline": "Single-binary Go local LLM gateway and token saver with 248 free models.",
+      "description": "9RouterX is a self-hosted LLM gateway written in Go with an embedded local dashboard at 127.0.0.1:20128. It translates OpenAI, Anthropic, and Gemini API formats for coding assistants such as Claude Code, Cursor, Cline, and Codex CLI. It supports 416 provider entries including 248 free models across 37 providers (24 keyless), automatic failover, reversible context compression, and per-key usage budgets.",
+      "category": "ai-ml",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "tags": [
+        "ai",
+        "llm-gateway",
+        "developer-tools",
+        "self-hosted",
+        "go"
+      ],
+      "url": "https://9routerx.yanstd.dev",
+      "download_url": "https://github.com/yanstd888/9routerx/releases",
+      "source_url": "https://github.com/yanstd888/9routerx"
     }
   ]
 }
