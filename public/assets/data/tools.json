@@ -37865,26 +37865,36 @@
     },
     {
       "id": "9routerx",
+      "category": "ai-ml",
       "name": "9RouterX",
       "tagline": "Single-binary Go local LLM gateway and token saver with 248 free models.",
-      "description": "9RouterX is a self-hosted LLM gateway written in Go with an embedded local dashboard at 127.0.0.1:20128. It translates OpenAI, Anthropic, and Gemini API formats for coding assistants such as Claude Code, Cursor, Cline, and Codex CLI. It supports 416 provider entries including 248 free models across 37 providers (24 keyless), automatic failover, reversible context compression, and per-key usage budgets.",
-      "category": "ai-ml",
-      "platforms": [
-        "Windows",
-        "macOS",
-        "Linux"
-      ],
+      "description": "9RouterX is a self-hosted LLM gateway written in Go with an embedded local dashboard at 127.0.0.1:20128. It translates OpenAI, Anthropic, and Gemini API formats for coding assistants such as Claude Code, Cursor, Cline, and Codex CLI, supporting 248 free models, automatic failover, reversible context compression, and per-key budgets.",
+      "website": "https://9routerx.yanstd.dev",
       "license": "MIT",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "tags": [
         "ai",
-        "llm-gateway",
+        "llm",
+        "gateway",
         "developer-tools",
         "self-hosted",
         "go"
       ],
-      "url": "https://9routerx.yanstd.dev",
-      "download_url": "https://github.com/yanstd888/9routerx/releases",
-      "source_url": "https://github.com/yanstd888/9routerx"
+      "alternatives_to": [
+        "LiteLLM",
+        "OpenRouter"
+      ],
+      "is_foss": true,
+      "stars": 419,
+      "maturity": "stable",
+      "license_type": "MIT",
+      "last_update": "2026-12-26",
+      "repo_url": "https://github.com/yanstd888/9routerx",
+      "searchTerms": "9routerx single-binary go local llm gateway token saver 248 free models openai anthropic gemini claude code cursor cline codex ai-ml mit"
     }
   ]
 }
