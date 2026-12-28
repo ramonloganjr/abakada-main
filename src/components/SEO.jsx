@@ -1,8 +1,8 @@
 import { Helmet } from 'react-helmet-async'
-import { SITE_ORIGIN, hreflangMap } from '../lib/canonical'
+import { SITE_ORIGIN, hreflangMap, pageUrl } from '../lib/canonical'
 import { useI18n } from '../contexts/I18nContext'
 import { fillTemplate } from '../lib/template'
-import { catalogToolCount, CATALOG_CATEGORY_COUNT } from '../lib/catalog'
+import { catalogFossCount, CATALOG_CATEGORY_COUNT } from '../lib/catalog'
 
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/assets/logo/og.png`
 
@@ -13,7 +13,8 @@ const DEFAULT_IMAGE = `${SITE_ORIGIN}/assets/logo/og.png`
  *  - title         page title (will be appended with " | Abakada" unless `rawTitle`)
  *  - rawTitle      if true, use `title` verbatim
  *  - description   meta description (≤160 chars recommended)
- *  - canonical     absolute URL of this page; falls back to current pathname
+ *  - canonical     absolute URL of this page; defaults to the page's own language
+ *                  address, or the English one for English-only pages
  *  - pathname      relative path used to derive hreflang alternates
  *  - image         absolute OG image URL (defaults to /assets/logo/og.png)
  *  - jsonLd        a JSON-LD object or array of objects
@@ -47,14 +48,14 @@ export default function SEO({
   // the title tracks the data instead of being retyped in four language files.
   // The prerenderer fills these from tools.json; do the same here, or the raw
   // placeholder ships in the <title>.
-  const vars = { count: catalogToolCount().toLocaleString('en-US'), categories: CATALOG_CATEGORY_COUNT }
+  const vars = { count: catalogFossCount(), categories: CATALOG_CATEGORY_COUNT }
   const localize = (key, fallback) => (seoKey ? fillTemplate(t(key, fallback), vars) : fallback)
 
   const resolvedTitle = localize(`seo.${seoKey}.title`, title)
   const resolvedDescription = localize(`seo.${seoKey}.description`, description)
 
   const fullTitle = rawTitle ? resolvedTitle : `${resolvedTitle} | Abakada`
-  const url = canonical || `${SITE_ORIGIN}${pathname}`
+  const url = canonical || pageUrl(pathname, lang)
   const hreflang = hreflangMap(pathname)
   const ogLocaleMap = { en: 'en_PH', tl: 'tl_PH', ilo: 'ilo_PH', bis: 'ceb_PH' }
   const ogLocale = locale || ogLocaleMap[lang] || 'en_PH'

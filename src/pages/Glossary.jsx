@@ -6,6 +6,9 @@ import { SITE_ORIGIN } from '../lib/canonical'
 
 // Glossary entries grouped by domain — same layout pattern as Privacy / Terms.
 // Each section is a <section className="legal-section"> with an <h2> and a <dl>.
+// Change this by hand when a definition changes.
+const LAST_UPDATED = '2026-06-23'
+
 const SECTIONS = [
   {
     id: 'licensing',
@@ -123,7 +126,6 @@ export default function Glossary() {
   }
 
   const meta = pageMeta.glossary
-  const lastReviewed = new Date().toISOString().slice(0, 10)
 
   return (
     <>
@@ -131,7 +133,7 @@ export default function Glossary() {
       <StaticPageLayout
         breadcrumb={t('glossary.title', 'Glossary')}
         heroTitle={t('glossary.heroTitle', 'Glossary')}
-        heroSubtitle={`${t('pages.privacy.lastUpdated', 'Last updated')}: ${lastReviewed}`}
+        heroSubtitle={`${t('pages.privacy.lastUpdated', 'Last updated')}: ${LAST_UPDATED}`}
       >
         <section className="content-section">
           <div className="container">
@@ -170,9 +172,9 @@ export default function Glossary() {
                 <p>
                   {t(
                     'pages.glossary.attributionText',
-                    'Source: Abakada.org. These definitions are authored editorially for the Abakada audience and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Last reviewed:',
+                    'Source: Abakada.org. These definitions are authored editorially for the Abakada audience and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Last updated:',
                   )}{' '}
-                  <time dateTime={lastReviewed}>{lastReviewed}</time>.
+                  <time dateTime={LAST_UPDATED}>{LAST_UPDATED}</time>.
                 </p>
               </section>
             </article>

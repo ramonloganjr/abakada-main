@@ -1,0 +1,24 @@
+{
+  "asOf": "2026-12-28",
+  "tools": 1275,
+  "access": {
+    "open-source": 1178,
+    "source-available": 30,
+    "free": 6,
+    "partly-paid": 35,
+    "paid": 10,
+    "unchecked": 16
+  },
+  "withSource": 1171,
+  "categories": 45,
+  "paths": 10,
+  "tracks": 5,
+  "roles": 9,
+  "stages": 35,
+  "pathTools": 93,
+  "languages": 4,
+  "press": 7,
+  "visitors": 5234,
+  "visitorsAsOf": "2026-12-27",
+  "sha256": "6976a8492a32b55b79de263fd5aa82ae901369a2e55de51b1d1a64b715a1cd7e"
+}

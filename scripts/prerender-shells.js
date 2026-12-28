@@ -13,12 +13,13 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
+import { hreflangMap, langPrefix, pageUrl } from '../src/lib/canonical.js'
+import { toolDefinition } from '../src/lib/toolFacts.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
 const DIST = resolve(ROOT, 'dist')
 const SHELL_PATH = resolve(DIST, 'index.html')
-const SITE = 'https://abakada.org'
 
 if (!existsSync(SHELL_PATH)) {
   console.error(`[prerender] dist/index.html not found at ${SHELL_PATH}. Did you run vite build?`)
@@ -50,12 +51,14 @@ const translations = Object.fromEntries(
   ]),
 )
 
-const TOOL_COUNT = (tools.tools || []).length
+// Every sentence with {count} says "{count} open-source tools".
+const FOSS_COUNT = (tools.tools || []).filter((tool) => tool.is_foss === true).length
 const CATEGORY_COUNT = (tools.categories || []).length
 
 const fillVars = (s) =>
   String(s)
-    .replace(/\{count\}/g, TOOL_COUNT.toLocaleString('en-US'))
+    .replace(/\{count\}/g, FOSS_COUNT.toLocaleString('en-US'))
+    .replace(/\{total\}/g, (tools.tools || []).length.toLocaleString('en-US'))
     .replace(/\{categories\}/g, String(CATEGORY_COUNT))
 
 /** Look up localized SEO copy, falling back to the English page definition. */
@@ -109,11 +112,16 @@ const STATIC_PAGES = [
   { path: '/official-partners', title: 'Official Partners of Abakada', description: 'Schools, organizations, and FOSS projects officially partnered with Abakada to expand access to free open-source productivity tools in the Philippines.' },
   { path: '/learning-paths', title: 'Learning Paths: Curated FOSS Toolkits | Abakada', description: 'Structured learning paths combining free open-source tools: Digital Foundations, Research Starter, Beginner Coding, Designer Toolkit, and more.' },
   { path: '/educators', title: 'For Educators: Free Curriculum-Aligned Classroom Tools | Abakada', description: 'Free, open-source tools for Filipino teachers, mapped to DepEd Senior High School strands. No licenses, no student accounts, plus a classroom starter kit.' },
-  { path: '/students', title: 'For Students: Free Tools for Schoolwork & Study | Abakada', description: 'Free, open-source tools for Filipino students, for writing, presentations, photos, video, coding, and study. No cost, no account, works offline.' },
+  { path: '/students', title: 'For Students: Free Tools for Schoolwork & Study | Abakada', description: 'Free, open-source tools for Filipino students, for writing, presentations, photos, video, coding, and study. No account needed, and many work offline.' },
   { path: '/compare', title: 'Compare Open-Source Tools | Abakada', description: 'Side-by-side comparison of free open-source tools: features, platforms, licenses, and use cases. Pick the right tool for your workflow.' },
   { path: '/sitemap', title: 'HTML Sitemap | Abakada', description: 'Browse all Abakada pages: tools, learning paths, FAQ, about, partnerships, and more.' },
   { path: '/glossary', title: 'Glossary: Open-Source, Licensing & Productivity Terms | Abakada', description: 'Definitions of common terms used on Abakada: FOSS, GPL, MIT, AGPL, PWA, OER, Creative Commons, AEO, GEO, and more.' },
   { path: '/guide', title: 'Platform Guide: How to Use Abakada', description: 'The complete user guide to Abakada: getting started, learning paths, the Toolkit, offline use, roles, workflows, troubleshooting, and support. Plain language.' },
+  // App pages with nothing to index. They still need a shell in every language:
+  // without one, opening or refreshing them directly returned a 404.
+  { path: '/bookmarks', title: 'My Bookmarks | Abakada', description: 'Your saved tools on Abakada, kept on this device, no account required.', noindex: true },
+  { path: '/progress', title: 'My Learning Progress | Abakada', description: 'Your learning paths, tasks and offline downloads on Abakada, kept on this device.', noindex: true },
+  { path: '/partnership-deck', title: 'Partnership Deck | Abakada', description: 'Abakada partnership pitch deck: overview, mission, traction, and partnership tiers.', noindex: true },
   { path: '/terms', title: 'Terms of Use | Abakada.org', description: 'Terms of Use governing access to Abakada.org: intellectual property, acceptable use, brand protection, liability limitations, and dispute resolution under Philippine law.' },
 ]
 
@@ -124,11 +132,10 @@ const toolkitPages = (learning.toolkits || []).map((tk) => ({
 }))
 
 const toolPages = (tools.tools || []).map((tool) => {
-  const tagline = tool.tagline || 'Free open-source tool'
   return {
     path: `/tools/${tool.id}`,
-    title: `${tool.name}: ${tagline} | Abakada`,
-    description: (tool.description || `${tool.name}: ${tagline}. Free, open-source tool reviewed by Abakada.`).slice(0, 158),
+    title: `${tool.name}${tool.tagline ? `: ${tool.tagline}` : ''} | Abakada`,
+    description: (tool.description || `${tool.name} ${toolDefinition(tool)}`).slice(0, 158),
   }
 })
 
@@ -140,9 +147,21 @@ const xmlEscape = (s) =>
     .replace(/"/g, '&quot;')
 
 function rewriteShell(page) {
-  const url = `${SITE}${page.path}`
   const lang = page.lang || 'en'
+  const url = pageUrl(page.path, lang)
   let html = SHELL
+
+  // The template carries the homepage's hreflang links. Left alone, every shell
+  // told search engines that its translations were the homepages.
+  html = html.replace(/[ \t]*<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*\/>\r?\n/g, '')
+  if (page.noindex) {
+    html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex,follow" />')
+  } else {
+    const alternates = Object.entries(hreflangMap(page.path))
+      .map(([code, href]) => `  <link rel="alternate" hreflang="${code}" href="${href}" />\n`)
+      .join('')
+    html = html.replace('</head>', () => `${alternates}</head>`)
+  }
 
   // Document language — screen readers and search engines both key off this,
   // and it was previously "en" on every shell including the localized ones.
@@ -197,7 +216,7 @@ function rewriteShell(page) {
   // with the other JSON-LD blocks the shell already carries.
   if (page.jsonLd) {
     const block = `  <script type="application/ld+json">\n${JSON.stringify(page.jsonLd, null, 2)}\n  </script>\n`
-    html = html.replace('</head>', `${block}</head>`)
+    html = html.replace('</head>', () => `${block}</head>`)
   }
 
   return html
@@ -217,8 +236,10 @@ function writeShell(page) {
 // points hreflang alternates at.
 //
 // Tool and toolkit pages are deliberately not localized here: their titles come
-// from tools.json, which is English-only, so emitting 1,291 x 3 shells would
+// from tools.json, which is English-only, so emitting 1,294 x 3 shells would
 // triple the build output to serve identical English copy under localized URLs.
+// vercel.json rewrites /<lang>/tools/<id> and /<lang>/learning-paths/<id> to the
+// English shell instead; the app then renders the reader's language around it.
 const localizedStatic = []
 for (const lang of LOCALES) {
   if (lang !== 'en') {
@@ -230,8 +251,9 @@ for (const lang of LOCALES) {
     const key = page.path.replace(/^\//, '')
     const copy = seoFor(lang, key, { title: page.title, description: page.description })
     localizedStatic.push({
-      path: lang === 'en' ? page.path : `/${lang}${page.path}`,
+      path: `${langPrefix(lang)}${page.path}`,
       lang,
+      noindex: page.noindex,
       ...copy,
       ...(key === 'faq' ? { jsonLd: faqJsonLd(lang) } : {}),
     })
@@ -240,6 +262,20 @@ for (const lang of LOCALES) {
 
 const all = [...localizedStatic, ...toolkitPages, ...toolPages]
 let written = 0
+
+// dist/404.html is what Vercel serves, with a 404 status, for any address that
+// matches no file and no rewrite. Shipping the app here gives visitors the
+// site's own "page not found" screen while search engines still get a real 404.
+writeFileSync(
+  resolve(DIST, '404.html'),
+  rewriteShell({
+    path: '/404',
+    title: 'Page Not Found | Abakada',
+    description: 'The page you requested does not exist on Abakada. Browse our tools, learning paths, or FAQ.',
+    noindex: true,
+  }).replace(/[ \t]*<link\s+rel="canonical"\s+href="[^"]*"\s*\/>\r?\n/, ''),
+  'utf8',
+)
 
 for (const page of all) {
   try {

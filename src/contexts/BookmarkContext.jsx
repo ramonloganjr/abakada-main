@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import { useI18n } from './I18nContext'
+import { currentToolIds } from '../lib/mergedTools'
 
 const STORAGE_KEY = 'abakada_bookmarks'
 
@@ -49,7 +50,7 @@ function safeLocalStorage() {
 export function BookmarkProvider({ children }) {
   const { t } = useI18n()
   const [storage] = useState(() => safeLocalStorage())
-  const [bookmarks, setBookmarks] = useState(() => storage.get())
+  const [bookmarks, setBookmarks] = useState(() => currentToolIds(storage.get()))
   const [storageUnavailable] = useState(!storage.available)
   const [syncUnavailable, setSyncUnavailable] = useState(false)
   const [noticeDismissed, setNoticeDismissed] = useState(false)
@@ -65,7 +66,7 @@ export function BookmarkProvider({ children }) {
     if (!('serviceWorker' in navigator)) return
     const onMessage = (e) => {
       if (e.data?.type === 'BOOKMARK_SYNC' && Array.isArray(e.data.bookmarks)) {
-        setBookmarks(e.data.bookmarks)
+        setBookmarks(currentToolIds(e.data.bookmarks))
       }
     }
     navigator.serviceWorker.addEventListener('message', onMessage)

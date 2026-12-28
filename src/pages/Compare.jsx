@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
 import { useI18n } from '../contexts/I18nContext'
 import { useComparison } from '../hooks/useComparison'
 import { buildMatrix } from '../lib/comparison'

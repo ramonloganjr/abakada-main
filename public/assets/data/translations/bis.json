@@ -50,7 +50,7 @@
     },
     "students": {
       "title": "Para sa mga Estudyante: Libreng Himan sa Pagtuon | Abakada",
-      "description": "Libre ug open-source nga himan para sa mga Pilipinong estudyante: pagsulat, presentasyon, litrato, video, coding, ug pagtuon. Walay bayad, molihok offline."
+      "description": "Libre ug open-source nga himan para sa mga Pilipinong estudyante: pagsulat, presentasyon, litrato, video, coding, ug pagtuon. Daghan ang molihok offline."
     },
     "compare": {
       "title": "Itandi ang mga Open-Source nga Himan | Abakada",
@@ -132,12 +132,6 @@
       "exploring": "Nagtan-aw-tan-aw lang",
       "more": "Tan-awa tanang kapilian"
     }
-  },
-  "trust": {
-    "ariaLabel": "Gisaligan sa komunidad ug gipasiugda sa balita",
-    "visitors": "ka Pilipino ang naserbisyuhan ug nagkadaghan pa",
-    "featuredIn": "Gipasiugda sa",
-    "coverageOn": "Basaha ang taho bahin sa Abakada sa"
   },
   "beginnerPicks": {
     "eyebrow": "Bag-o sa open source?",
@@ -282,12 +276,13 @@
     "googlePlay": "Google Play",
     "appStore": "App Store",
     "microsoftStore": "Microsoft Store",
-    "freeAlternativeToClosed": "Usa ka libreng alternatibo sa"
+    "freeAlternativeToClosed": "Usa ka libreng alternatibo sa",
+    "notReviewed": "Wala pa masusi",
+    "reviewedBy": "Gisusi ni {name} niadtong {date}"
   },
   "install": {
     "title": "Unsaon pag-install sa {name}",
-    "safetyNote": "Pirme pag-download gikan sa opisyal nga site sa ibabaw. Libre ug open-source nga software lang ang anaa sa Abakada.",
-    "safetyNoteClosed": "Pirme pag-download gikan sa opisyal nga site sa ibabaw. Libreng gamiton nga software lang ang anaa sa Abakada.",
+    "safetyNote": "Pirme pag-download gikan sa opisyal nga site sa ibabaw.",
     "web": {
       "title": "Sa imong web browser",
       "steps": "Dili na kinahanglan i-install. Ang {name} modagan sa imong browser.\nGamita ang “Visit official site” sa ibabaw aron ablihan kini.\nUbang web app mohatag og libre nga account aron ma-save ang imong trabaho."
@@ -397,9 +392,7 @@
     "copyright": "Brown and Proud. Ipakita ang imong suporta pinaagi sa pagpaambit niini nga website.",
     "copyright_line1": "Brown and Proud.",
     "copyright_line2": "Ipakita ang imong suporta pinaagi sa pagpaambit niini nga website.",
-    "openSource": "100% Open Source",
     "license": "MIT | CC BY 4.0",
-    "badge": "100% Open Source",
     "termsOfUse": "Mga Termino sa Paggamit",
     "officialPartners": "Mga Opisyal nga Kasosyo",
     "partnerships": "Pakigkasosyo",
@@ -463,12 +456,17 @@
     "all": "Tanan",
     "none": "Wala",
     "dismiss": "Isira",
-    "backToTop": "Balik sa taas"
+    "backToTop": "Balik sa taas",
+    "englishOnly": "Sa Ingles pa lang ang sulod niini nga panid. Naa sa Bisaya ang mga menu ug buton.",
+    "viewInEnglish": "Tan-awa sa Ingles",
+    "loadError": "Dili ma-load kini nga panid",
+    "loadErrorHint": "Susiha ang imong koneksyon ug sulayi pag-usab."
   },
   "health": {
     "active": "Aktibo",
     "stable": "Lig-on",
     "stale": "Daan",
+    "archived": "Naka-archive",
     "activeTooltip": "Aktibo nga gipadayon",
     "stableTooltip": "Naa sa maintenance mode",
     "staleTooltip": "Mahimong wala na gipadayon",
@@ -476,8 +474,11 @@
   },
   "license": {
     "openSource": "Open Source",
-    "freeware": "Freeware",
-    "proprietary": "Proprietary"
+    "sourceAvailable": "Source Available",
+    "free": "Libre",
+    "partlyPaid": "Naay Bayad ang Uban",
+    "paid": "Adunay Bayad",
+    "notOpenSource": "Dili Open Source"
   },
   "time": {
     "now": "Karon",
@@ -498,9 +499,9 @@
       "ctaByTask": "Pangitag gamit pinaagi sa buluhaton",
       "trustLabel": "Nganong gigamit sa mga estudyante ang Abakada",
       "trust": {
-        "free": "100% libre",
+        "free": "Libreng gamit",
         "noAccount": "Walay kinahanglan nga account",
-        "offline": "Modagan offline"
+        "offline": "Daghan ang modagan offline"
       },
       "goalsTitle": "Unsay gusto nimong buhaton?",
       "goalsSubtitle": "Pagpili og buluhaton ug among ipakita ang libre nga mga gamit nga makahimo niini.",
@@ -542,7 +543,7 @@
       "faqTitle": "Mga pangutana sa estudyante",
       "faq": {
         "q1": "Naa bay akong bayran?",
-        "a1": "Wala. Matag gamit dinhi libre ug open-source. Walay trial nga mag-expire ug walay tinago nga bayad.",
+        "a1": "Dili para sa mga gamit niini nga panid: adunay libre nga bersyon ang matag usa. Ang uban, sama sa Obsidian, namaligya usab og mga dugang nga dili nimo kinahanglan sa buluhaton sa eskwela. Sa ubang bahin sa Abakada, tan-awa ang label sa panid sa himan, kay adunay pipila nga adunay bayad.",
         "q2": "Kinahanglan ba ko maghimo og account?",
         "a2": "Walay kinahanglan nga account aron gamiton ang Abakada, ug kadaghanan sa mga gamit modagan nga walay sign-up. Ang ubang opsyonal nga cloud feature mahimong mohatag og libre nga account.",
         "q3": "Modagan ba kini sa akong telepono?",
@@ -551,7 +552,7 @@
         "a4": "Oo. Kini nga mga gamit maghimo og standard nga mga file (dokumento, hulagway, video) nga imong masumiter bisan asa, perpekto para sa report, proyekto, ug presentasyon."
       },
       "ctaTitle": "Andam na ba nga mo-level up?",
-      "ctaText": "Tan-awa ang tibuok library, o sunda ang giyahang dalan ug makakuha og sertipiko.",
+      "ctaText": "Tan-awa ang tibuok library, o sunda ang giyahang dalan ug pagtipig og talaan sa imong pagbansay.",
       "ctaBrowse": "Tan-awa tanang gamit",
       "ctaPaths": "Suhira ang mga learning path"
     },
@@ -567,11 +568,11 @@
         },
         "free": {
           "title": "Walay gasto, walay lisensya",
-          "text": "Matag gamit libre ug open-source. Walay subscription, walay license key, walay papeles sa procurement."
+          "text": "Libre ug open-source ang mga gamit sa klase niini nga panid. Walay subscription, walay license key, walay papeles sa procurement."
         },
         "safe": {
           "title": "Luwas para sa mga estudyante",
-          "text": "Walay kinahanglan nga account sa estudyante ug walay pagsubay. Tan-awa ang among pamaagi sa privacy bisan kanus-a."
+          "text": "Dili kinahanglan sa mga estudyante ang account sa Abakada. Naka-off ang cookies sa Google Analytics gawas kung dawaton nimo. Basaha ang among patakaran sa privacy bisan kanus-a."
         },
         "hardware": {
           "title": "Modagan sa ordinaryong hardware",
@@ -613,7 +614,7 @@
       "parentSubtitle": "Paspas nga mga tubag sa mga pangutana nga kasagarang ipangutana sa pamilya.",
       "parent": {
         "q1": "Luwas ba kini nga software para sa akong anak?",
-        "a1": "Oo. Matag gamit open-source ug gisusi una ilista, ug naglink lang mi sa opisyal nga download site. Ang open-source code mahimong susihon sa publiko, usa sa mga rason nganong gisaligan kini sa mga eskwelahan ug gobyerno sa tibuok kalibutan.",
+        "a1": "Open-source ang mga gamit sa klase niini nga panid, busa mahimong susihon ni bisan kinsa ang code, ug naglink mi sa opisyal nga site sa matag usa. Gipakita sa panid sa himan kung aduna nay nagsusi niini sa Abakada. Sama sa bisan unsang software, tan-awa una kini sa dili pa i-install para sa bata.",
         "q2": "Kinahanglan ba nga maghimo og account ang akong anak?",
         "a2": "Dili. Walay kinahanglan nga pag-sign up sa Abakada, ug ang mga gamit nga among gipasiugda para sa klasrum magamit nga walay account. Ang ubang opsyonal nga online nga serbisyo mahimong mohatag og libre nga account aron ma-save ang trabaho.",
         "q3": "Modagan ba kini sa among kompyuter sa balay?",
@@ -693,23 +694,23 @@
         "q1": "Unsa ang Abakada?",
         "a1": "Ang Abakada usa ka libre ug maampingong pinili nga direktoryo sa {count} ka open-source nga himan sa produktibidad, gihimo para sa mga Pilipinong estudyante, iskolar, magtutudlo, ug propesyonal. Gitabangan namo nga matabok ang digital divide pinaagi sa paghatag og akses sa kusgang alternatibong software nga walay bayad.",
         "q2": "Tinuod ba nga libre ang tanang himan?",
-        "a2": "Oo. Matag himan nga nalista sa Abakada libre ug open-source. Wala kami maglista og bayad nga software, freemium-only nga produkto, o trialware. Kung usbon sa usa ka himan ang lisensya niini ngadto sa proprietary o bayad ra, kuhaon namo kini.",
+        "a2": "Kadaghanan, oo. Open source ang {count} sa {total} ka himan, busa libre gamiton ang software. Adunay label sa kaugalingong panid ang matag usa sa uban: source available, libre, adunay bayad ang ubang bahin, o adunay bayad. Kung wala pa namo masusi ang presyo, isulti kini sa panid.",
         "q3": "Unsay buot pasabot sa \"open source\"?",
         "a3": "Ang open-source nga software adunay source code nga abli sa publiko aron tan-awon, usbon, ug iapod-apod pag-usab ubos sa giila nga lisensya (pananglitan MIT, GPL, Apache, AGPL). Kini ang nagsiguro sa transparency, seguridad pinaagi sa pagrepaso sa komunidad, ug kagawasan gikan sa vendor lock-in.",
         "q4": "Giunsa ninyo pagpili ang mga himan para sa direktoryo?",
-        "a4": "Girepaso ang matag himan base sa lima ka sukdanan: (1) kalabotan sa mga Pilipinong nagtuon, (2) kalig-on sa proyekto ug aktibong pagmintinar, (3) seguridad ug katin-aw sa lisensya, (4) kalidad sa dokumentasyon ug accessibility, ug (5) pagdawat sa komunidad. Gisalikway ang bayad nga himan, biniyaang proyekto, ug AI-generated nga gipasa nga walay pagrepaso sa tawo.",
+        "a4": "Lima ka butang ang among tan-awon: (1) kalabotan sa mga Pilipinong nagtuon, (2) kalig-on sa proyekto ug aktibong pagmintinar, (3) seguridad ug katin-aw sa lisensya, (4) kalidad sa dokumentasyon ug accessibility, ug (5) pagdawat sa komunidad. Kung adunay nagtala og pagsusi, ipakita sa panid sa himan ang petsa ug kinsa ang nagsusi. Samtang wala pa, \"Wala pa masusi\" ang nakasulat.",
         "q5": "Magamit ba nako kini nga mga himan nga offline?",
-        "a5": "Daghang himan ang molihok nga hingpit offline human ma-install. Gipakita namo ang platform compatibility (Windows, macOS, Linux, Web, Android, iOS) sa matag himan aron makakita ka og haom sa imong hardware ug koneksyon. Ang Abakada mismo usa ka Progressive Web App ug molihok nga offline kung na-install na.",
+        "a5": "Daghang himan ang molihok nga hingpit offline human ma-install. Gipakita namo ang platform compatibility (Windows, macOS, Linux, Web, Android, iOS) sa matag himan aron makakita ka og haom sa imong hardware ug koneksyon. Aron magamit offline ang Abakada mismo, i-download ang usa ka dalan sa pagkat-on gikan sa panid niini: maablihan ang dalan ug ang mga panid sa himan niini bisan walay koneksyon.",
         "q6": "Unsang mga lisensya ang inyong gidawat?",
-        "a6": "Gidawat namo ang halapad nga giila nga OSI-approved nga lisensya (MIT, Apache 2.0, BSD, GPL, LGPL, AGPL, MPL) ug ang mga lisensya sa Creative Commons para sa sulod (CC BY, CC BY-SA). Wala kami maglista og \"source-available\" nga himan nga nagpugong sa komersyal nga paggamit, o \"fair source\" nga adunay non-commercial nga clause.",
+        "a6": "Adunay label nga \"Open Source\" ang usa ka himan kung aduna kini giila nga open-source nga lisensya, sama sa MIT, Apache 2.0, BSD, GPL, LGPL, AGPL, o MPL. \"Source Available\" ang label kung abli ang code apan gilimitahan sa lisensya ang ubang paggamit. Naglista usab mi og pipila ka closed-source nga himan, ug adunay label usab kini.",
         "q7": "Unsang mga pinulongan ang gisuportahan sa Abakada?",
-        "a7": "Hingpit nga gihubad ang Abakada sa English (en), Filipino/Tagalog (tl), Ilokano (ilo), ug Bisaya/Cebuano (bis). Gihubad ang mga listahan sa himan, nabigasyon, ug mga dalan sa pagkat-on. Malipayon namong gidawat ang mga amot para sa uban pang pinulongan sa Pilipinas.",
+        "a7": "Anaa sa English (en), Filipino/Tagalog (tl), Ilokano (ilo), ug Bisaya/Cebuano (bis) ang mga menu, button, ug pangunang panid. Sa Ingles pa lang ang mga deskripsyon sa himan, mga leksyon sa dalan sa pagkat-on, ang giya, ang glossary, ug ang mga legal nga panid, ug gisulti kini sa matag panid. Malipayon namong gidawat ang mga amot para niini ug sa uban pang pinulongan sa Pilipinas.",
         "q8": "Accessible ba ang Abakada?",
-        "a8": "Gisunod sa Abakada ang mga giya sa WCAG 2.1 AA: nabigasyon pinaagi sa keyboard, semantic landmarks, ARIA labels, igong contrast sa kolor sa hayag ug ngitngit nga tema, ug markup nga sayon basahon sa screen reader. Ireport ang mga isyu sa accessibility sa hello@abakada.org.",
+        "a8": "Tumong namo ang WCAG 2.1 AA. Gisuportahan sa site ang nabigasyon pinaagi sa keyboard, semantic landmarks, ARIA labels, ug mga screen reader. Adunay pipila pa ka teksto nga kulang ang contrast sa kolor. Ireport ang mga isyu sa accessibility sa hello@abakada.org.",
         "q9": "Giunsa pag-atubang sa Abakada ang mga AI training crawler?",
         "a9": "Gibabagan sa Abakada ang mga AI training crawler (GPTBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended, PerplexityBot, Bytespider, ug uban pa) pinaagi sa robots.txt. Gitugotan namo ang real-time nga search retriever (Googlebot, Bingbot, DuckDuckBot, Applebot) aron makit-an gihapon kami pinaagi sa pagpangita ug sa mga AI overview. Ang among sulod gilisensyahan para sa tawhanong magbabasa ug sa downstream nga open-source nga integrasyon, dili para sa dili tin-aw nga LLM training dataset.",
         "q10": "Naggamit ba ang Abakada og AI sa pagsulat sa sulod?",
-        "a10": "Wala. Ang tanang repaso, deskripsyon, ug sulod sa dalan sa pagkat-on gisulat ug gipamatud-an sa tawhanong kontribyutor. Gisalikway ang AI-generated nga gipasa nga walay klarong pagrepaso ug pagpadayag sa tawo, sumala sa among contributing guidelines.",
+        "a10": "Gamay. Nakatabang ang mga AI assistant sa pipila ka code, teksto, ug hubad niini nga site. Mga tawo ang modesisyon kung unsa ang imantala. Ang mga amot nga gisulat sa AI nagkinahanglan og pagrepaso ug pagpadayag sa tawo sumala sa among contributing guidelines. Kung adunay sayop nga pagkasulat, sultihi kami pinaagi sa panid sa Pagkontak.",
         "q11": "Unsaon nako pag-amot?",
         "a11": "Pag-abli og issue o pull request sa Abakada GitHub repository (github.com/ramonloganjr/abakada-main). Mahimo kang magsugyot og bag-ong himan, mag-ayo sa karaang impormasyon, mopalambo sa mga hubad, magsulat og sulod sa dalan sa pagkat-on, o mo-amot og code. Malipayon usab namong gidawat ang mga amot para sa accessibility, dokumentasyon, ug disenyo.",
         "q12": "Adunay ba kalabotan ang Abakada sa bisan unsang ahensya sa gobyerno?",
@@ -717,11 +718,11 @@
         "q13": "Giunsa pagpondo ang Abakada?",
         "a13": "Ang Abakada sa pagkakaron gipondohan mismo sa nagtukod nga si Ramon Logan Jr. ug nagdagan sa oras sa mga boluntaryo. Gidawat namo ang in-kind nga pakigtambayayong (hosting credits, sponsorship sa proyektong FOSS, pakigtambayayong sa edukasyon) apan wala kami modawat og bayad nga editorial placement.",
         "q14": "Naggamit ba ang Abakada og cookies o gisubay ba ko?",
-        "a14": "Naggamit kami og Google Analytics 4 nga adunay anonymized nga IP address aron masabtan ang kinatibuk-ang paagi sa paggamit. Walay personal nga datos nga gitipigan sa among mga server. Wala kami magpadagan og advertising tracker, third-party pixel, o cross-site tracking. Tan-awa ang among Patakaran sa Pagkapribado para sa tibuok detalye.",
+        "a14": "Naggamit kami og Google Analytics 4 nga adunay anonymized nga IP address aron maihap ang mga pagbisita ug makita kung unsang mga panid ang makatabang. Wala kini mag-set og cookies gawas kung mosugot ka. Kung mobalibad ka, makadawat gihapon ang Google og yano nga signal nga walay cookies. Wala kami magpadagan og advertising tracker. Adunay gamay nga voting badge sa footer gikan sa appbuildersph.com. Tan-awa ang among Patakaran sa Pagkapribado para sa tibuok detalye.",
         "q15": "Unsaon pagpakigtambayayong sa akong eskwelahan o organisasyon sa Abakada?",
         "a15": "Nakigtambayayong kami sa mga eskwelahan, NGO, ug proyektong FOSS sa upat ka ang-ang: Teknolohiya, Edukasyon, Sulod, ug Komunidad. Pag-email sa partnerships@abakada.org o bisitaha ang among panid sa Pakigkasosyo aron magsugod og panag-istorya.",
         "q16": "Unsa ka subsob gi-update ang direktoryo sa himan?",
-        "a16": "Girepaso ang datos sa himan matag quarter sa labing menos, ug mas subsob para sa mga kategoryang taas ang trapiko. Ang petsa nga \"Kataposang girepaso\" sa matag panid sa himan nagpakita sa pinakabag-ong beripikasyon. Ireport ang guba o karaang entry pinaagi sa panid sa Pagkontak.",
+        "a16": "Walay piho nga iskedyul. Gitul-id namo ang mga entry kung adunay moreport o kung masusi namo mismo. Gipakita sa panid sa himan kung kinsa ang nagsusi ug kanus-a, o \"Wala pa masusi\". Ireport ang guba o karaang entry pinaagi sa panid sa Pagkontak.",
         "q17": "Mahimo ba nakong hangyoon nga tangtangon ang usa ka listahan sa himan?",
         "a17": "Ang mga tigmintinar sa nalistang himan mahimong mohangyo og pagtangtang pinaagi sa pag-email sa hello@abakada.org uban ang pamatuod sa pagpanag-iya. Ang pagtangtang mahitabo sulod sa 7 ka adlaw. Ang mga kabalaka sa trademark, pagpanamastamas, o copyright gitubag ubos sa samang proseso.",
         "q18": "Asa nako makita ang pagtandi sa mga himan?",
@@ -809,13 +810,13 @@
         "deck": "Tan-awa ang Partnership Deck"
       },
       "whyTitle": "Nganong Makigkasosyo sa Abakada?",
-      "whyText": "Ang Abakada makaabot sa mga Pilipino nga estudyante, magtutudlo, scholar, ug propesyonal nga nagapangita og libre nga mga galamiton sa produktibidad. Ang pakigkasosyo sa amo nagpasabot og pagsuporta sa digital nga pagpakigsama sa tibuok Pilipinas, pinaagi sa transparente, open-source nga civic-tech nga proyekto nga walay tracking, walay account, ug walay paywall.",
+      "whyText": "Ang Abakada makaabot sa mga Pilipino nga estudyante, magtutudlo, scholar, ug propesyonal nga nagapangita og libre nga mga galamiton sa produktibidad. Ang pakigkasosyo sa amo nagpasabot og pagsuporta sa digital nga pagpakigsama sa tibuok Pilipinas, pinaagi sa transparente, open-source nga civic-tech nga proyekto nga walay ads, walay account, ug walay paywall.",
       "alignedTitle": "Naghaom, Tinuod nga Pakigkonekta",
       "alignedText": "Gidawat namo ang mga pakigkasosyo sa mga institusyon sa edukasyon, NGO, open-source nga proyekto, ug mga organisasyon nga naghaom sa among misyon sa digital nga pagpakigsama. Matag modelo sa ubos kay ginahimo na namo karon. Walay hatag-hatag.",
-      "statsTools": "Gipili nga Galamiton",
+      "statsTools": "Nalista nga Gamit",
       "statsCategories": "Mga Kategoriya",
       "statsPaths": "Mga Dalan sa Pagkat-on",
-      "statsLanguages": "Mga Pinulongan sa Pilipinas",
+      "statsLanguages": "Mga Pinulongan",
       "tiersTitle": "Tulo ka Tinuod nga Pakigkonekta",
       "tiersSubtitle": "Pagpili og modelo nga mohaom kung unsaon nimo gusto motampo. Walay usa niini ang nagkinahanglan nga mausab ang Abakada.",
       "tier1Title": "Tigsuporta sa Komunidad",
@@ -852,18 +853,20 @@
     "glossary": {
       "intro": "Kining glosaryo naghatag og kahulogan sa mga termino nga kasagaran gigamit sa Abakada, naglakip sa open-source nga paglisensya, web nga sumbanan, search visibility (SEO/AEO/GEO), ug accessibility. Matag entry usa ka awtoritatibong parapo nga gidisenyo para sa pagkutlo.",
       "attributionTitle": "Pag-ila",
-      "attributionText": "Tinubdan: Abakada.org. Kining mga kahulogan gisulat sa editoryal nga paagi para sa mga magbabasa sa Abakada ug lisensyado ubos sa Creative Commons Attribution 4.0 International (CC BY 4.0). Katapusang girebyu:"
+      "attributionText": "Tinubdan: Abakada.org. Kining mga kahulogan gisulat sa editoryal nga paagi para sa mga magbabasa sa Abakada ug lisensyado ubos sa Creative Commons Attribution 4.0 International (CC BY 4.0). Katapusang gi-update:"
     }
   },
   "consent": {
     "label": "Pagtugot sa analytics",
-    "text": "Naggamit mi og privacy-friendly nga analytics aron makita unsay makatabang. Walay ads, ug walay datos nga gibaligya. Pwede ka mobalibad ug molihok gihapon ang tanan.",
+    "text": "Naggamit mi og Google Analytics aron makita kung unsang mga panid ang makatabang. Wala kini mag-set og cookies gawas kung mosugot ka. Walay ads, ug walay datos nga gibaligya. Pwede ka mobalibad ug molihok gihapon ang tanan.",
     "accept": "Dawata",
     "decline": "Balibad"
   },
   "pwa": {
     "install": "I-install ang App",
-    "installAriaLabel": "I-install ang Abakada App"
+    "installAriaLabel": "I-install ang Abakada App",
+    "updateAvailable": "Aduna nay bag-ong bersyon.",
+    "update": "I-update"
   },
   "bookmark": {
     "add": "I-bookmark",
@@ -944,7 +947,7 @@
     "statCuratedPathways": "Mga Curated nga Dalan",
     "statSkillTracks": "Mga Track sa Kahanas",
     "statHandsOnStages": "Mga Hands-On nga Yugto",
-    "statVettedTools": "Mga Verified nga FOSS Tool",
+    "statVettedTools": "Gamit sa mga Dalan",
     "forYouLabel": "Para Kanimo",
     "recommendedPathways": "Mga girekomendang dalan",
     "allTracks": "Tanang Track",
@@ -992,17 +995,17 @@
     "printChecklist": "I-print ang Checklist",
     "motivationNudge": "Mas maayo ang konsistensya kaysa intensidad. Bisan 15 ka minuto matag adlaw, maabtan nimo ang imong tumong.",
     "certPathwayMastered": "Nahuman na ang dalan!",
-    "certGetDesc": "Nahuman na nimo ang matag yugto. Kuha ang imong sertipiko.",
-    "certGetButton": "Kuha'g Sertipiko",
-    "certTitle": "Sertipiko sa Pagkahuman",
-    "certAriaLabel": "Sertipiko sa Pagkahuman",
+    "certGetDesc": "Namarkahan na nimo ang matag yugto. Kuhaa ang imong talaan sa pagbansay.",
+    "certGetButton": "Kuhaa ang Talaan",
+    "certTitle": "Talaan sa Pagbansay",
+    "certAriaLabel": "Talaan sa Pagbansay",
     "certNameLabel": "Imong ngalan",
     "certNameOptional": "(opsyonal)",
     "certNamePlaceholder": "Isulat ang imong ngalan",
     "certPrintButton": "I-print / I-save ingon PDF",
     "certClose": "Isira",
-    "certThisCertifies": "Kini nga sertipiko nagpamatuod nga",
-    "certHasCompleted": "malampusong nakahuman sa",
+    "certThisCertifies": "Nagtala kini nga si",
+    "certHasCompleted": "nakamarka sa matag buluhaton sa",
     "certFooter": "abakada.org · Mga Libre nga Open-Source nga Galamiton para sa mga Pilipino",
     "stepLabel": "Lakang",
     "stepsWord": "lakang",
@@ -1026,7 +1029,12 @@
     "downloading": "Gi-download…",
     "removeDownload": "Tangtanga",
     "downloadError": "Naay mga file nga wala ma-save. Susiha ang imong koneksyon ug sulayi pag-usab.",
-    "offlineHintSlow": "Hinay ang koneksyon? I-download kausa sa Wi-Fi, dayon pagkat-on bisan asa."
+    "offlineHintSlow": "Hinay ang koneksyon? I-download kausa sa Wi-Fi, dayon pagkat-on bisan asa.",
+    "offlineSize": "Mogamit og mga {download} nga data ug {storage} nga espasyo niini nga device.",
+    "offlineIncomplete": "Dili pa kompleto kini nga download, busa dili pa hingpit nga maablihan ang dalan offline.",
+    "finishDownload": "Humana ang download",
+    "certSelfReported": "Ang nagtuon mismo ang nagtaho niini. Wala kini sulayi sa Abakada.",
+    "certPrintedOn": "Giimprinta niadtong {date}"
   },
   "onboarding": {
     "title": "Unsa ang labing naghulagway kanimo?",
@@ -1089,7 +1097,7 @@
     "impact": {
       "tagline": "Ang Among Epekto",
       "title": "Pagtulay sa Digital Divide",
-      "subtitle": "Ang Abakada naghatag og libre, beripikado, ug dali ma-access nga open-source nga mga gamit ngadto sa mga nanginahanglan niini. Kami labaw pa sa usa ka direktoryo; kami usa ka plataporma alang sa oportunidad.",
+      "subtitle": "Ang Abakada naghatag og libre ug dali ma-access nga open-source nga mga gamit ngadto sa mga nanginahanglan niini. Kami labaw pa sa usa ka direktoryo; kami usa ka plataporma alang sa oportunidad.",
       "stats": {
         "tools": "Mga Piniling Gamit",
         "categories": "Mga Kategorya",

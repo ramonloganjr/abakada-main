@@ -14,10 +14,10 @@ function pickFeatured(tools) {
     byCategory[tool.category].push(tool)
   })
   const candidates = Object.values(byCategory).map(group => {
-    // Score: foss > has description > has last_update
+    // Score: foss > has description > not closed by its owner
     const scored = group.map(t => ({
       tool: t,
-      score: (t.is_foss ? 2 : 0) + (t.description ? 1 : 0) + (t.last_update ? 1 : 0)
+      score: (t.is_foss ? 2 : 0) + (t.description ? 1 : 0) + (t.archived ? 0 : 1)
     }))
     scored.sort((a, b) => b.score - a.score)
     // Pick from top 3 of each category randomly for variety

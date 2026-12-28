@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { gotoRendered, gotoStaticPage } from './helpers.js'
+import { closeDockedMenu, gotoRendered, gotoStaticPage } from './helpers.js'
 
 // Automated WCAG checks on the key surfaces (review item 6). We gate on
 // serious/critical violations against WCAG 2.0/2.1/2.2 A & AA. `color-contrast`
@@ -26,15 +26,16 @@ for (const path of PAGES) {
   })
 }
 
-// The pass above always runs with the sidebar rail expanded, which left the
-// *collapsed* rail untested on every static page. That state used to keep the
-// in-rail collapse button in the DOM, off-canvas and clipped but still focusable
-// and still counted as a pointer target — a SC 2.5.8 failure and a second
-// control sharing the reopen tab's "Expand sidebar" name. Audit both states.
+// The pass above runs with the menu docked, which once left the closed state
+// untested on every static page: its close button stayed in the DOM, off-canvas
+// and clipped but still focusable and still counted as a pointer target — a
+// SC 2.5.8 failure and a second control sharing the reopen tab's "Expand sidebar"
+// name. Audit both states.
 for (const path of ['/tools/libreoffice', '/faq', '/compare']) {
-  test(`a11y: ${path} with the sidebar rail collapsed`, async ({ page }) => {
+  test(`a11y: ${path} with the docked menu closed`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 })
     await gotoStaticPage(page, path)
+    await closeDockedMenu(page)
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
@@ -47,9 +48,10 @@ for (const path of ['/tools/libreoffice', '/faq', '/compare']) {
   })
 }
 
-test('a11y: the collapsed rail exposes exactly one "Expand sidebar" control', async ({ page }) => {
+test('a11y: the closed menu exposes exactly one "Expand sidebar" control', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await gotoStaticPage(page, '/tools/libreoffice')
+  await closeDockedMenu(page)
   await expect(page.getByRole('button', { name: 'Expand sidebar' })).toHaveCount(1)
 
   // Reopening restores the in-rail control, and closing again returns to one.

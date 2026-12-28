@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import Ajv from 'ajv'
+import { isCodeHost } from './refresh-activity.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => JSON.parse(readFileSync(resolve(ROOT, p), 'utf8'))
@@ -32,6 +33,24 @@ const toolsSchema = {
           platforms: { type: 'array', items: { type: 'string' } },
           tags: { type: 'array', items: { type: 'string' } },
           alternatives_to: { type: 'array', items: { type: 'string' } },
+          is_foss: { type: 'boolean' },
+          cost: { enum: ['free', 'partly-paid', 'paid'] },
+          costChecked: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' },
+          lastReviewed: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' },
+          reviewedBy: { type: 'string', minLength: 1 },
+          last_update: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' },
+          updateChecked: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' },
+          archived: { const: true },
+        },
+        // A review needs a name. A price and a last update need the date they were read.
+        dependencies: {
+          lastReviewed: ['reviewedBy'],
+          reviewedBy: ['lastReviewed'],
+          cost: ['costChecked'],
+          costChecked: ['cost'],
+          last_update: ['updateChecked'],
+          updateChecked: ['last_update'],
+          archived: ['updateChecked'],
         },
         additionalProperties: true,
       },
@@ -111,6 +130,27 @@ const ids = tools.tools.map((t) => t.id)
 const dupes = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))]
 if (dupes.length) { failed = true; console.error(`✖ duplicate tool IDs: ${dupes.join(', ')}`) }
 else console.log(`✔ ${ids.length} unique tool IDs`)
+
+// Claims a visitor reads as fact: no dates in the future, and no "Open Source"
+// label on a licence that limits who may use the software or for what.
+const today = new Date().toISOString().slice(0, 10)
+const NOT_OPEN_SOURCE = /^(SSPL|BSL|BUSL|ELv2|FSL|Fair-code|PolyForm|CreativeML|Proprietary|Freeware|Custom|OpenRAIL|Open WebUI|ScyllaDB|PLANKA|tldraw|Cachet)|Sustainable Use|Source.Available|EULA/i
+for (const t of tools.tools) {
+  for (const field of ['lastReviewed', 'costChecked']) {
+    if (t[field] > today) { failed = true; console.error(`✖ ${t.id}: ${field} ${t[field]} is in the future`) }
+  }
+  if (t.is_foss && NOT_OPEN_SOURCE.test(t.license || '')) { failed = true; console.error(`✖ ${t.id}: "${t.license}" is not an open-source licence, so is_foss must be false`) }
+  if (t.repo_url && !isCodeHost(t.repo_url)) { failed = true; console.error(`✖ ${t.id}: repo_url ${t.repo_url} is not on a known code host. Link the source code, or leave repo_url out. A new code host goes in scripts/refresh-activity.mjs`) }
+  if (t.is_foss && t.cost) { failed = true; console.error(`✖ ${t.id}: cost is only for tools that are not open source`) }
+}
+
+// Every tool a learning path recommends must exist
+const toolIds = new Set(ids)
+for (const tk of learning.toolkits) {
+  for (const id of tk.stages.flatMap((s) => s.toolIds || [])) {
+    if (!toolIds.has(id)) { failed = true; console.error(`✖ toolkit "${tk.id}" recommends unknown tool "${id}"`) }
+  }
+}
 
 // Referential integrity: every toolkit curriculum strand must exist
 const strandIds = new Set(curriculum.strands.map((s) => s.id))

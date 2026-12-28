@@ -16,16 +16,20 @@
     "build": "vite build",
     "postbuild": "node scripts/prerender-shells.js && node scripts/verify-csp.mjs && node scripts/version-sw.mjs",
     "preview": "vite preview",
+    "preview:prod": "node scripts/serve-dist.mjs",
+    "deck": "node scripts/pitch-deck/build.mjs",
+    "activity": "node scripts/refresh-activity.mjs",
     "sitemap": "node scripts/refresh-sitemap.js",
     "prerender": "node scripts/prerender-shells.js",
     "test": "node --test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:prod": "playwright test --config playwright.prod.config.js"
   },
   "dependencies": {
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-helmet-async": "^3.0.0",
-    "react-router-dom": "^7.18.0",
+    "react-router-dom": "^7.18.8",
     "web-vitals": "^5.3.0"
   },
   "devDependencies": {

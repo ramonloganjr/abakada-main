@@ -1,5 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
+import { useLocalizedNavigate } from '../hooks/useLocalizedNavigate'
 import { useI18n } from '../contexts/I18nContext'
 import StaticPageLayout from '../components/StaticPageLayout'
 import SEO from '../components/SEO'
@@ -22,9 +24,9 @@ const SWAP_PAIRS = [
 ]
 
 const TRUST = [
-  ['free', '100% free'],
+  ['free', 'Free tools'],
   ['noAccount', 'No account needed'],
-  ['offline', 'Works offline'],
+  ['offline', 'Many work offline'],
 ]
 
 const TIPS = [
@@ -35,7 +37,7 @@ const TIPS = [
 ]
 
 const FAQ = [
-  ['Do I have to pay for anything?', 'No. Every tool here is free and open-source. There are no trials that expire and no hidden fees.'],
+  ['Do I have to pay for anything?', 'Not for the tools on this page: each one has a free version. Some, like Obsidian, also sell extras you do not need for schoolwork. Elsewhere on Abakada, check the label on the tool’s page, because a few tools are partly paid or paid.'],
   ['Do I need to make an account?', 'No account is needed to use Abakada, and most tools work without signing up. Some optional cloud features may offer a free account.'],
   ['Will these work on my phone?', 'Many do, and some are phone-first. Each tool page lists the platforms it supports. Look for Android or iOS.'],
   ['Can I use these for schoolwork?', 'Yes. These tools create standard files (documents, images, video) you can submit anywhere, perfect for reports, projects, and presentations.'],
@@ -43,7 +45,7 @@ const FAQ = [
 
 export default function Students({ toolsData = { tools: [], categories: [] } }) {
   const { t, lang } = useI18n()
-  const navigate = useNavigate()
+  const navigate = useLocalizedNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const [toolkits, setToolkits] = useState([])
@@ -244,7 +246,7 @@ export default function Students({ toolsData = { tools: [], categories: [] } }) 
           <div className="container">
             <div className="edu-cta">
               <h2 id="stu-cta-title" className="edu-cta__title">{t('pages.students.ctaTitle', 'Ready to level up?')}</h2>
-              <p className="edu-cta__text">{t('pages.students.ctaText', 'Browse the full library, or follow a guided path and earn a certificate.')}</p>
+              <p className="edu-cta__text">{t('pages.students.ctaText', 'Browse the full library, or follow a guided path and keep a record of your practice.')}</p>
               <div className="edu-cta__actions">
                 <Link to={`${base}/`} className="btn btn--primary">
                   <Icon name="layout-grid" size={15} />

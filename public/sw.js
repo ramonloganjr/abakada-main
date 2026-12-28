@@ -1,29 +1,62 @@
 const CACHE_NAME = 'abakada-v3';
-// Bump CACHE_NAME on every deploy to invalidate stale caches.
-// In a CI/CD pipeline, inject the build hash here automatically.
+// scripts/version-sw.mjs rewrites the two values around this comment after every
+// build: the cache name from the content of the build, and the JS/CSS files the
+// homepage needs in order to start.
+const BUILD_ASSETS = [];
 
 // Durable bucket for user-downloaded Offline Learning Packs. Deliberately NOT
 // versioned: it must survive deploys (a learner downloaded a pathway to study
 // offline — rotating it on every release would silently delete their content).
-// The page populates this bucket directly; reads work because the global
-// caches.match() below searches every bucket, including this one.
+// The page fills this bucket directly (src/lib/offlinePacks.js). Each pack holds
+// its own HTML *and* the exact JS/CSS that HTML asks for, so it keeps working
+// after later deploys.
 const PACKS_CACHE = 'abakada-packs';
+
+// Clean URL on purpose. The host redirects /offline.html and /index.html to
+// their extensionless forms, and a browser refuses to use a redirected response
+// to answer a navigation, so precaching the .html paths left people with the
+// browser's own error screen instead of this page.
+const OFFLINE_PAGE = '/offline';
 
 // App shell assets to pre-cache on install
 const APP_SHELL = [
   '/',
-  '/index.html',
-  '/offline.html',
+  OFFLINE_PAGE,
   '/assets/fonts/inter-v13-latin-regular.woff2',
-  '/assets/fonts/inter-v13-latin-500.woff2',
-  '/assets/fonts/inter-v13-latin-600.woff2',
+  '/assets/fonts/inter-v13-latin-medium.woff2',
+  '/assets/fonts/inter-v13-latin-semibold.woff2',
   '/assets/fonts/inter-v13-latin-700.woff2',
+  ...BUILD_ASSETS,
 ];
+
+// Wanted offline, but not worth failing the install over.
+const OPTIONAL_SHELL = ['/assets/data/tools.json'];
+
+// A redirected response cannot answer a navigation. Copying it clears the flag.
+async function withoutRedirect(response) {
+  if (!response.redirected) return response;
+  return new Response(await response.blob(), {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+}
+
+async function precache(cache, url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  await cache.put(url, await withoutRedirect(response));
+}
 
 // Install: pre-cache app shell and activate immediately
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all([
+        ...APP_SHELL.map((url) => precache(cache, url)),
+        ...OPTIONAL_SHELL.map((url) => precache(cache, url).catch(() => {})),
+      ])
+    )
   );
   self.skipWaiting();
 });
@@ -44,11 +77,20 @@ self.addEventListener('activate', (event) => {
 
 // Fetch: route requests to the appropriate caching strategy
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
-  if (event.request.method !== 'GET') return;
+  const { request } = event;
 
-  const url = new URL(event.request.url);
+  // Only handle GET requests
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
   const pathname = url.pathname;
+
+  // Other sites (analytics) are not ours to cache or to answer for.
+  if (url.origin !== self.location.origin) return;
+
+  // Pack downloads must see the network as it is. Answered from here, a dropped
+  // connection could be recorded as a saved file.
+  if (request.headers.has('X-Abakada-Pack')) return;
 
   // Never intercept downloadable docs. The browser must talk directly to the
   // origin so the server's Content-Disposition header reaches it; otherwise
@@ -57,9 +99,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Page loads get their own strategy: the only requests the offline page answers.
+  if (request.mode === 'navigate') {
+    event.respondWith(handleNavigation(request, pathname));
+    return;
+  }
+
   // Stale-while-revalidate for tools.json (Req 3.4, 2.5)
   if (pathname.endsWith('tools.json')) {
-    event.respondWith(staleWhileRevalidate(event.request));
+    event.respondWith(staleWhileRevalidate(request));
     return;
   }
 
@@ -69,17 +117,56 @@ self.addEventListener('fetch', (event) => {
     pathname.startsWith('/assets/fonts/') ||
     pathname.match(/\.(js|css)$/)
   ) {
-    event.respondWith(cacheFirst(event.request));
+    event.respondWith(cacheFirst(request));
     return;
   }
 
   // Network-first with cache fallback for everything else (Req 2.3, 2.4)
-  event.respondWith(networkFirstWithFallback(event.request));
+  event.respondWith(networkFirst(request));
 });
+
+// This version's cache first, then downloaded packs.
+async function matchSaved(request, options) {
+  return (
+    (await (await caches.open(CACHE_NAME)).match(request, options)) ||
+    (await (await caches.open(PACKS_CACHE)).match(request, options))
+  );
+}
+
+async function handleNavigation(request, pathname) {
+  const current = await caches.open(CACHE_NAME);
+
+  // The homepage starts instantly from the precached copy; a new deploy brings a
+  // new worker, which precaches the new one.
+  if (pathname === '/') {
+    const home = await current.match('/');
+    if (home) return home;
+  }
+
+  try {
+    const response = await fetch(request);
+    if (response.ok) current.put(request, response.clone());
+    return response;
+  } catch {
+    // Offline. Downloaded packs come first because they are self-contained: a
+    // page merely visited since the last deploy may want program files that
+    // were never saved.
+    const page = pathname.replace(/\/+$/, '') || '/';
+    const packs = await caches.open(PACKS_CACHE);
+    const saved =
+      (await packs.match(page, { ignoreSearch: true, ignoreVary: true })) ||
+      (await current.match(page, { ignoreSearch: true, ignoreVary: true })) ||
+      (await current.match(OFFLINE_PAGE));
+    return saved || new Response('You are offline.', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain' },
+    });
+  }
+}
 
 // Cache-first: serve from cache, fall back to network
 async function cacheFirst(request) {
-  const cached = await caches.match(request);
+  const cached = await matchSaved(request);
   if (cached) return cached;
 
   const response = await fetch(request);
@@ -90,8 +177,10 @@ async function cacheFirst(request) {
   return response;
 }
 
-// Network-first: try network, fall back to cache, then offline page
-async function networkFirstWithFallback(request) {
+// Network-first: try network, fall back to cache. When neither has the file the
+// request fails, as it should: answering a data request with the offline page
+// and a 200 status made missing files look like they had loaded.
+async function networkFirst(request) {
   try {
     const response = await fetch(request);
     if (response.ok) {
@@ -100,15 +189,7 @@ async function networkFirstWithFallback(request) {
     }
     return response;
   } catch {
-    const cached = await caches.match(request);
-    if (cached) return cached;
-
-    // Return offline fallback page
-    const offlinePage = await caches.match('/offline.html');
-    return offlinePage || new Response('You are offline.', {
-      status: 503,
-      headers: { 'Content-Type': 'text/plain' },
-    });
+    return (await matchSaved(request, { ignoreSearch: true })) || Response.error();
   }
 }
 
@@ -222,5 +303,5 @@ async function staleWhileRevalidate(request) {
   // Serve fresh cache first; otherwise wait for the network; and if that fails
   // too (offline after a deploy rotated this cache), fall back to any other
   // bucket — notably the durable offline-packs cache.
-  return cached || (await networkFetch) || (await caches.match(request));
+  return cached || (await networkFetch) || (await matchSaved(request)) || Response.error();
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import Link from './LocalizedLink'
+import { useLocalizedNavigate } from '../hooks/useLocalizedNavigate'
 import { useTheme } from '../contexts/ThemeContext'
 import { useI18n } from '../contexts/I18nContext'
 import { downloadFile } from '../lib/downloadFile'
@@ -15,7 +16,7 @@ const SPONSORS_URL = 'https://github.com/sponsors/Abakada-org'
 export default function Footer({ isStatic = false }) {
   const { appliedTheme } = useTheme()
   const { t } = useI18n()
-  const navigate = useNavigate()
+  const navigate = useLocalizedNavigate()
   const [year] = useState(() => new Date().getFullYear())
   const { totalUsers, updatedDate: visitorDate } = useVisitorCount()
 
@@ -110,15 +111,15 @@ export default function Footer({ isStatic = false }) {
             <div className="footer-section">
               <h4 className="footer-section__title">{t('footer.quickLinks', 'Quick Links')}</h4>
               <nav className="footer-links">
-                <a href="/" className="footer-link" onClick={e => handleCategoryNav(e, '/')}>{t('footer.allTools', 'All Tools')}</a>
+                <Link to="/" className="footer-link" onClick={e => handleCategoryNav(e, '/')}>{t('footer.allTools', 'All Tools')}</Link>
                 <Link to="/bookmarks" className="footer-link">{t('footer.bookmarks', 'Bookmarks')}</Link>
                 <Link to="/compare" className="footer-link">{t('footer.compare', 'Comparison Tools')}</Link>
                 <Link to="/learning-paths" className="footer-link">{t('footer.learningPaths', 'Learning Paths')}</Link>
-                <a href="/#doc-processing" className="footer-link" onClick={e => handleCategoryNav(e, '/#doc-processing')}>{t('categories.doc-processing', 'Document Processing')}</a>
-                <a href="/#notes" className="footer-link" onClick={e => handleCategoryNav(e, '/#notes')}>{t('categories.notes', 'Note-taking')}</a>
-                <a href="/#project" className="footer-link" onClick={e => handleCategoryNav(e, '/#project')}>{t('categories.project', 'Project Management')}</a>
-                <a href="/#design" className="footer-link" onClick={e => handleCategoryNav(e, '/#design')}>{t('categories.design', 'Design & Images')}</a>
-                <a href="/#education" className="footer-link" onClick={e => handleCategoryNav(e, '/#education')}>{t('categories.education', 'Education & Teaching')}</a>
+                <Link to="/#doc-processing" className="footer-link" onClick={e => handleCategoryNav(e, '/#doc-processing')}>{t('categories.doc-processing', 'Document Processing')}</Link>
+                <Link to="/#notes" className="footer-link" onClick={e => handleCategoryNav(e, '/#notes')}>{t('categories.notes', 'Note-taking')}</Link>
+                <Link to="/#project" className="footer-link" onClick={e => handleCategoryNav(e, '/#project')}>{t('categories.project', 'Project Management')}</Link>
+                <Link to="/#design" className="footer-link" onClick={e => handleCategoryNav(e, '/#design')}>{t('categories.design', 'Design & Images')}</Link>
+                <Link to="/#education" className="footer-link" onClick={e => handleCategoryNav(e, '/#education')}>{t('categories.education', 'Education & Teaching')}</Link>
               </nav>
             </div>
 

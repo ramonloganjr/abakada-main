@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, lazy, Suspense } from 'react'
+import { useState, useEffect, useLayoutEffect, Suspense } from 'react'
 import { Routes, Route, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { I18nProvider, useI18n } from './contexts/I18nContext'
@@ -14,30 +14,31 @@ import ConsentBanner from './components/ConsentBanner'
 import ErrorBoundary from './components/ErrorBoundary'
 import BrandLoader from './components/BrandLoader'
 import { stripLangPrefix, langPrefix } from './lib/canonical'
+import { lazyPage } from './lib/lazyPage'
 import { getOnboardingRole } from './lib/onboarding'
 import { useLiteMode } from './hooks/useLiteMode'
 
-const Home = lazy(() => import('./pages/Home'))
-const About = lazy(() => import('./pages/About'))
-const Contact = lazy(() => import('./pages/Contact'))
-const FAQ = lazy(() => import('./pages/FAQ'))
-const Privacy = lazy(() => import('./pages/Privacy'))
-const Terms = lazy(() => import('./pages/Terms'))
-const Partnerships = lazy(() => import('./pages/Partnerships'))
-const Sitemap = lazy(() => import('./pages/Sitemap'))
-const NotFound = lazy(() => import('./pages/NotFound'))
-const PartnershipDeck = lazy(() => import('./pages/PartnershipDeck'))
-const Bookmarks = lazy(() => import('./pages/Bookmarks'))
-const Compare = lazy(() => import('./pages/Compare'))
-const LearningPaths = lazy(() => import('./pages/LearningPaths'))
-const LearningPathDetail = lazy(() => import('./pages/LearningPathDetail'))
-const OfficialPartners = lazy(() => import('./pages/OfficialPartners'))
-const ToolDetail = lazy(() => import('./pages/ToolDetail'))
-const Glossary = lazy(() => import('./pages/Glossary'))
-const Guide = lazy(() => import('./pages/Guide'))
-const Educators = lazy(() => import('./pages/Educators'))
-const Students = lazy(() => import('./pages/Students'))
-const Progress = lazy(() => import('./pages/Progress'))
+const Home = lazyPage(() => import('./pages/Home'))
+const About = lazyPage(() => import('./pages/About'))
+const Contact = lazyPage(() => import('./pages/Contact'))
+const FAQ = lazyPage(() => import('./pages/FAQ'))
+const Privacy = lazyPage(() => import('./pages/Privacy'))
+const Terms = lazyPage(() => import('./pages/Terms'))
+const Partnerships = lazyPage(() => import('./pages/Partnerships'))
+const Sitemap = lazyPage(() => import('./pages/Sitemap'))
+const NotFound = lazyPage(() => import('./pages/NotFound'))
+const PartnershipDeck = lazyPage(() => import('./pages/PartnershipDeck'))
+const Bookmarks = lazyPage(() => import('./pages/Bookmarks'))
+const Compare = lazyPage(() => import('./pages/Compare'))
+const LearningPaths = lazyPage(() => import('./pages/LearningPaths'))
+const LearningPathDetail = lazyPage(() => import('./pages/LearningPathDetail'))
+const OfficialPartners = lazyPage(() => import('./pages/OfficialPartners'))
+const ToolDetail = lazyPage(() => import('./pages/ToolDetail'))
+const Glossary = lazyPage(() => import('./pages/Glossary'))
+const Guide = lazyPage(() => import('./pages/Guide'))
+const Educators = lazyPage(() => import('./pages/Educators'))
+const Students = lazyPage(() => import('./pages/Students'))
+const Progress = lazyPage(() => import('./pages/Progress'))
 
 const SUSPENSE_FALLBACK = (
   <main className="site-main" id="main-content">
@@ -51,7 +52,7 @@ function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
     // Don't scroll on home route — category hash navigation handles that separately
-    if (pathname !== '/') {
+    if (stripLangPrefix(pathname) !== '/') {
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
   }, [pathname])
@@ -63,9 +64,9 @@ function AppContent() {
   const [loading, setLoading] = useState(true)
   const [fetchError, setFetchError] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
-  // Non-home pages open with the sidebar rail expanded on tablet/desktop
-  // (>=768px) — see the route-change effect below. On phones (<768px) the
-  // off-canvas drawer (navOpen) governs visibility, so this value is inert there.
+  // The visitor's choice to close the docked menu on wide screens (>=1280px). It
+  // lasts as they move between pages. Narrower screens use the drawer (navOpen)
+  // instead, so this value does nothing there.
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [showOnboarding, setShowOnboarding] = useState(false)
   const [swUpdateReady, setSwUpdateReady] = useState(false)
@@ -175,25 +176,18 @@ function AppContent() {
   const isHome = normalizedPath === '/'
   const isDeck = normalizedPath === '/partnership-deck'
 
-  // Pages that show the collapsible (auto-hide) sidebar. The global category
-  // sidebar renders on every non-home page; on these it behaves as a temporary,
-  // collapsed-by-default rail. Tool-detail and learning-path-detail pages are
-  // included so the rail stays off-screen by default instead of overlaying their
-  // full-width content (which has no sidebar margin on non-home routes).
-  const STATIC_SIDEBAR_PATHS = ['/faq', '/privacy', '/terms', '/glossary', '/guide', '/sitemap', '/about', '/official-partners', '/partnerships', '/contact', '/bookmarks', '/compare', '/learning-paths', '/educators', '/students', '/progress']
-  const isStaticSidebarPage =
-    STATIC_SIDEBAR_PATHS.includes(normalizedPath) ||
-    normalizedPath.startsWith('/learning-paths/') ||
-    normalizedPath.startsWith('/tools/')
+  // Every page except home (which has its own filter sidebar) and the deck shows
+  // the category menu. It never covers the page: from 1280px it is docked and the
+  // page moves over to make room (body.sidebar-docked), below that it is a drawer
+  // behind the header's menu button. The rules are in layout.css.
+  const hasDockedMenu = !isHome && !isDeck
 
-  // Sync body class for sidebar collapsed state (desktop only).
   // useLayoutEffect (not useEffect) so the class lands BEFORE the first paint —
-  // otherwise the sidebar paints expanded for one frame and then slides shut,
-  // flashing the panel and animating .site-main's margin on initial load.
+  // otherwise the page paints at full width for one frame and then slides over.
   useLayoutEffect(() => {
-    document.body.classList.toggle('sidebar-collapsed', sidebarCollapsed && isStaticSidebarPage)
-    return () => document.body.classList.remove('sidebar-collapsed')
-  }, [sidebarCollapsed, isStaticSidebarPage])
+    document.body.classList.toggle('sidebar-docked', hasDockedMenu && !sidebarCollapsed)
+    return () => document.body.classList.remove('sidebar-docked')
+  }, [sidebarCollapsed, hasDockedMenu])
 
   // Apply static-page class to body for non-home routes.
   // Also pre-paint: body.static-page zeroes .site-main's sidebar margin, so a
@@ -207,45 +201,20 @@ function AppContent() {
     return () => document.body.classList.remove('static-page')
   }, [isHome])
 
-  // Intelligent dismissal for the tablet/desktop static-page sidebar rail: it
-  // opens expanded by default, then behaves as a temporary drawer. Clicking or
-  // tapping into the main content area (anywhere outside the sidebar) or pressing
-  // Escape collapses it — the same dismiss-on-outside pattern the mobile drawer
-  // uses, so behavior stays consistent across breakpoints. Below 768px the
-  // sidebar is the off-canvas drawer driven by nav-open, so we gate this to the
-  // rail viewport (>=768px).
+  // Escape closes the open drawer and hands focus back to the button that opened
+  // it. The docked menu ignores Escape: closing it moves the page, which nobody
+  // expects while dismissing something else.
   useEffect(() => {
-    if (!isStaticSidebarPage || sidebarCollapsed) return
-
-    const isRailViewport = () => window.matchMedia('(min-width: 768px)').matches
-    if (!isRailViewport()) return
-
-    const handlePointerDown = (e) => {
-      if (!isRailViewport()) return
-      const sidebar = document.getElementById('sidebar')
-      // Ignore interactions inside the sidebar (incl. its collapse control).
-      if (sidebar && sidebar.contains(e.target)) return
-      setSidebarCollapsed(true)
-    }
+    if (!navOpen) return
     const handleKey = (e) => {
-      if (e.key === 'Escape') setSidebarCollapsed(true)
+      if (e.key !== 'Escape') return
+      setNavOpen(false)
+      document.body.classList.remove('nav-open')
+      document.querySelector('.menu-toggle')?.focus()
     }
-
-    document.addEventListener('pointerdown', handlePointerDown)
     document.addEventListener('keydown', handleKey)
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('keydown', handleKey)
-    }
-  }, [isStaticSidebarPage, sidebarCollapsed])
-
-  // Expand the static-page sidebar rail whenever the route changes so each
-  // non-home page opens with navigation visible on tablet/desktop (>=768px).
-  // On phones (<768px) the rail is hidden and the off-canvas drawer governs
-  // visibility, so this expanded default is inert there.
-  useEffect(() => {
-    setSidebarCollapsed(false)
-  }, [normalizedPath])
+    return () => document.removeEventListener('keydown', handleKey)
+  }, [navOpen])
 
   function toggleNav() {
     setNavOpen(o => {
@@ -271,30 +240,29 @@ function AppContent() {
       <RouteAnnouncer />
       <a href="#main-content" className="skip-link">{t('accessibility.skipToContent', 'Skip to main content')}</a>
 
-      {/* PWA update notification */}
-      {swUpdateReady && (
-        <div role="alert" aria-live="polite" style={{
-          position: 'fixed', bottom: '1rem', left: '50%', transform: 'translateX(-50%)',
-          background: 'var(--bg-elevated)', border: '1px solid var(--border-secondary)',
-          borderRadius: '0.5rem', padding: '0.75rem 1.25rem', zIndex: 9999,
-          display: 'flex', alignItems: 'center', gap: '0.75rem',
-          boxShadow: '0 4px 16px rgba(0,0,0,0.12)'
-        }}>
-          <span style={{ fontSize: '0.875rem' }}>A new version is available.</span>
-          <button
-            type="button"
-            className="btn btn--primary btn--sm"
-            onClick={() => {
-              if (window.__swWaiting) {
-                window.__swWaiting.postMessage({ type: 'SKIP_WAITING' })
-              }
-              window.location.reload()
-            }}
-          >
-            Update
-          </button>
-        </div>
-      )}
+      {/* Everything docked to the bottom of the screen goes in this one stack, so
+          the notices sit above each other instead of on top of each other. */}
+      <div className="bottom-notices">
+        {/* PWA update notification */}
+        {swUpdateReady && (
+          <div className="update-notice" role="alert" aria-live="polite">
+            <span>{t('pwa.updateAvailable', 'A new version is available.')}</span>
+            <button
+              type="button"
+              className="btn btn--primary btn--sm"
+              onClick={() => {
+                if (window.__swWaiting) {
+                  window.__swWaiting.postMessage({ type: 'SKIP_WAITING' })
+                }
+                window.location.reload()
+              }}
+            >
+              {t('pwa.update', 'Update')}
+            </button>
+          </div>
+        )}
+        <ConsentBanner />
+      </div>
 
       {!isDeck && <Header onMenuToggle={toggleNav} navOpen={navOpen} />}
 
@@ -320,11 +288,11 @@ function AppContent() {
                 onReset={() => {}}
                 hasActiveFilters={false}
                 filtering={false}
-                collapsible={isStaticSidebarPage}
+                collapsible={hasDockedMenu}
                 collapsed={sidebarCollapsed}
                 onToggleCollapse={() => setSidebarCollapsed(c => !c)}
               />
-              {isStaticSidebarPage && sidebarCollapsed && (
+              {hasDockedMenu && sidebarCollapsed && (
                 <button
                   type="button"
                   className="sidebar__reopen-tab"
@@ -347,16 +315,16 @@ function AppContent() {
       ) : fetchError ? (
         <main className="site-main" id="main-content" role="alert">
           <div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>
-            <h1 style={{ marginBottom: '1rem' }}>Unable to load tools</h1>
+            <h1 style={{ marginBottom: '1rem' }}>{t('common.loadError', 'Unable to load this page')}</h1>
             <p style={{ marginBottom: '1.5rem', color: 'var(--text-secondary)' }}>
-              Check your connection and try again.
+              {t('common.loadErrorHint', 'Check your connection and try again.')}
             </p>
             <button
               type="button"
               className="btn btn--primary"
               onClick={() => window.location.reload()}
             >
-              Retry
+              {t('errors.tryAgain', 'Try Again')}
             </button>
           </div>
         </main>
@@ -397,7 +365,6 @@ function AppContent() {
       {showOnboarding && (
         <OnboardingModal onClose={() => setShowOnboarding(false)} />
       )}
-      <ConsentBanner />
     </div>
   )
 }

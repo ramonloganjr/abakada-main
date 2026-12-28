@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom'
+import Link from './LocalizedLink'
+import EnglishOnlyNotice from './EnglishOnlyNotice'
 import { useI18n } from '../contexts/I18nContext'
 
-export default function StaticPageLayout({ breadcrumb, heroTitle, heroSubtitle, children }) {
+export default function StaticPageLayout({ breadcrumb, heroTitle, heroSubtitle, languageNotice = true, children }) {
   const { t } = useI18n()
   return (
     <main className="site-main" id="main-content">
@@ -16,6 +17,7 @@ export default function StaticPageLayout({ breadcrumb, heroTitle, heroSubtitle, 
           {heroSubtitle && <p className="page-hero__subtitle">{heroSubtitle}</p>}
         </div>
       </section>
+      {languageNotice && <EnglishOnlyNotice />}
       {children}
     </main>
   )

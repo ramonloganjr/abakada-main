@@ -1,15 +1,15 @@
 # Abakada
 
-> Abakada is a free, volunteer-driven directory of 1,298 open-source productivity tools curated for Filipino students, educators, scholars, and professionals. Available in English, Filipino (Tagalog), Ilokano, and Bisaya/Cebuano.
+> Abakada is a free, volunteer-driven directory of 1,275 productivity tools, 1,178 of them open source, for Filipino students, educators, scholars, and professionals. Menus and main pages are available in English, Filipino (Tagalog), Ilokano, and Bisaya/Cebuano; tool descriptions and lessons are in English.
 
 ## What this site is
 
-Abakada (`https://abakada.org`) is an independent, non-commercial educational directory. Every listed tool is verified to be:
+Abakada (`https://abakada.org`) is an independent, non-commercial educational directory. Every tool page carries one of these labels:
 
-- Free (no paywall, no trialware)
-- Open-source (OSI-approved license: MIT, Apache, GPL, AGPL, LGPL, BSD, MPL, or Creative Commons for content)
-- Actively maintained
-- Suitable for educational use
+- Open Source: a recognized open-source license (MIT, Apache, GPL, AGPL, LGPL, BSD, MPL, and similar)
+- Source Available: public code, but the license limits some uses
+- Free, Partly Paid, or Paid: closed source, with the price as read on the official site and the date it was read
+- Not Open Source: closed source, price not checked yet
 
 The site also publishes structured **learning paths** that combine multiple tools into role- or topic-based curricula (Digital Foundations, Research Starter, Beginner Coding, Designer Toolkit, Teacher's Digital Classroom, Accountant Essentials, and more).
 
@@ -24,8 +24,8 @@ The site also publishes structured **learning paths** that combine multiple tool
 ## Editorial policy
 
 - **No paid placements.** Abakada accepts no money for listings or rankings.
-- **No AI-generated content without human review.** All tool reviews and learning-path copy are written and verified by human contributors.
-- **Quarterly review cadence.** Each tool's "Last reviewed" date reflects the most recent verification.
+- **AI assistance is disclosed.** AI assistants have helped with some of the code, text, and translations. People decide what is published.
+- **Reviews are dated and signed.** A tool page names its reviewer and the date, or says "Not yet reviewed".
 - **Open contribution.** All content is open-source on GitHub at `https://github.com/ramonloganjr/abakada-main/`.
 - **Licenses:** code MIT, content CC BY 4.0.
 
@@ -33,7 +33,7 @@ The site also publishes structured **learning paths** that combine multiple tool
 
 - **Search-time retrievers (allowed):** Googlebot, Bingbot, DuckDuckBot, Slurp, YandexBot, Applebot. These power user-initiated search and AI-overview citation pipelines (Google AI Overviews, Bing Copilot, Perplexity user-fetch, Apple Spotlight).
 - **AI training crawlers (blocked):** GPTBot, ChatGPT-User, anthropic-ai, ClaudeBot, CCBot, Google-Extended, Applebot-Extended, PerplexityBot, Bytespider, Amazonbot, Meta-ExternalAgent, cohere-ai, and others. Abakada content is licensed for human readers and downstream open-source integrations, not for opaque LLM training datasets.
-- **Citing Abakada in AI answers:** Acceptable. Please cite the canonical URL (`https://abakada.org/...`) and the "Last reviewed" date on the source page.
+- **Citing Abakada in AI answers:** Acceptable. Please cite the canonical URL (`https://abakada.org/...`) and the review date on the source page, if there is one.
 - **Licensing inquiries:** `hello@abakada.org`.
 
 ## Key URLs
@@ -62,10 +62,10 @@ The site also publishes structured **learning paths** that combine multiple tool
 
 ## Languages
 
-- English: https://abakada.org/en/
-- Filipino (Tagalog): https://abakada.org/tl/
-- Ilokano: https://abakada.org/ilo/
-- Bisaya/Cebuano: https://abakada.org/bis/
+- English: https://abakada.org/
+- Filipino (Tagalog): https://abakada.org/tl
+- Ilokano: https://abakada.org/ilo
+- Bisaya/Cebuano: https://abakada.org/bis
 
 ## Maintainer
 

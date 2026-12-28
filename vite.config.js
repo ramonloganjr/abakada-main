@@ -35,6 +35,9 @@ export default defineConfig({
     },
     // Enable minification (default esbuild is fast; use terser for smaller output)
     minify: 'esbuild',
+    // Which page needs which chunk. scripts/version-sw.mjs reads this to list the
+    // files an offline pack must hold, then deletes it from dist/.
+    manifest: true,
     // Generate source maps for production error tracking
     sourcemap: false,
     // Target modern browsers for smaller output

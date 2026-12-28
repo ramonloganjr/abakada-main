@@ -1299,94 +1299,6 @@
 }
 
 /* ==========================================================================
-   Trust strip — press + visitor social proof (review R10.1 / R10.5)
-   ========================================================================== */
-
-.trust-strip {
-  padding: var(--space-6) 0;
-  border-bottom: 1px solid var(--border-secondary);
-}
-
-.trust-strip__inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-8);
-}
-
-.trust-strip__visitors {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-}
-
-.trust-strip__visitors svg {
-  width: 16px;
-  height: 16px;
-  color: var(--accent-primary);
-  flex-shrink: 0;
-}
-
-.trust-strip__visitors strong {
-  color: var(--text-primary);
-  font-weight: var(--font-weight-bold);
-}
-
-.trust-strip__press {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-4);
-}
-
-.trust-strip__press-label {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-wider);
-  color: var(--text-muted);
-}
-
-.trust-strip__logos {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2) var(--space-6);
-}
-
-.trust-strip__link {
-  display: inline-flex;
-  align-items: center;
-  line-height: 0;
-  opacity: 0.6;
-  transition: opacity var(--transition-fast);
-}
-
-.trust-strip__link:hover,
-.trust-strip__link:focus-visible {
-  opacity: 1;
-  outline-offset: 4px;
-}
-
-.trust-strip__img {
-  height: 22px;
-  width: auto;
-  display: block;
-}
-
-@media (max-width: 640px) {
-  .trust-strip { padding: var(--space-5) 0; }
-  .trust-strip__inner { gap: var(--space-3); }
-  .trust-strip__press { flex-direction: column; gap: var(--space-2); }
-}
-
-/* ==========================================================================
    Beginner picks — "start here" curated row (review R3.5)
    ========================================================================== */
 
@@ -2907,28 +2819,30 @@
 /* Health Status Colors */
 .health-badge--active {
   background: rgba(34, 197, 94, 0.12);
-  color: #16a34a;
+  color: #166534;
 }
 
 .health-badge--active .health-badge__dot {
   background: #22c55e;
 }
 
-.health-badge--maintenance {
+.health-badge--stable {
   background: rgba(234, 179, 8, 0.12);
   color: #a16207;
 }
 
-.health-badge--maintenance .health-badge__dot {
+.health-badge--stable .health-badge__dot {
   background: #eab308;
 }
 
-.health-badge--stale {
+.health-badge--stale,
+.health-badge--archived {
   background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
+  color: #b91c1c;
 }
 
-.health-badge--stale .health-badge__dot {
+.health-badge--stale .health-badge__dot,
+.health-badge--archived .health-badge__dot {
   background: #ef4444;
 }
 
@@ -2954,12 +2868,13 @@
   box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
 }
 
-.health-indicator--maintenance .health-indicator__dot {
+.health-indicator--stable .health-indicator__dot {
   background: #eab308;
   box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2);
 }
 
-.health-indicator--stale .health-indicator__dot {
+.health-indicator--stale .health-indicator__dot,
+.health-indicator--archived .health-indicator__dot {
   background: #ef4444;
   box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
 }
@@ -2976,6 +2891,7 @@
 }
 
 .badge--health .health-indicator__dot {
+  background: currentColor;
   width: 6px;
   height: 6px;
 }
@@ -2985,12 +2901,13 @@
   color: #16a34a;
 }
 
-.badge--health-maintenance {
+.badge--health-stable {
   background: rgba(234, 179, 8, 0.1);
   color: #ca8a04;
 }
 
-.badge--health-stale {
+.badge--health-stale,
+.badge--health-archived {
   background: rgba(239, 68, 68, 0.1);
   color: #dc2626;
 }
@@ -3133,12 +3050,13 @@
   color: #4ade80;
 }
 
-[data-theme="dark"] .health-badge--maintenance {
+[data-theme="dark"] .health-badge--stable {
   background: rgba(234, 179, 8, 0.18);
   color: #facc15;
 }
 
-[data-theme="dark"] .health-badge--stale {
+[data-theme="dark"] .health-badge--stale,
+[data-theme="dark"] .health-badge--archived {
   background: rgba(239, 68, 68, 0.18);
   color: #f87171;
 }
@@ -3158,12 +3076,13 @@
   color: #4ade80;
 }
 
-[data-theme="dark"] .badge--health-maintenance {
+[data-theme="dark"] .badge--health-stable {
   background: rgba(234, 179, 8, 0.15);
   color: #facc15;
 }
 
-[data-theme="dark"] .badge--health-stale {
+[data-theme="dark"] .badge--health-stale,
+[data-theme="dark"] .badge--health-archived {
   background: rgba(239, 68, 68, 0.15);
   color: #f87171;
 }
@@ -3260,6 +3179,23 @@
     font-size: var(--font-size-sm);
   }
 }
+
+/* ── English-only notice ──
+   Shown under a language address when the page body is not translated yet. */
+.language-notice {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-secondary);
+}
+.language-notice__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-3);
+  color: var(--text-primary);
+}
+.language-notice__inner > svg { flex: none; }
+.language-notice__text { flex: 1 1 16rem; margin: 0; font-size: 0.9375rem; line-height: 1.5; }
 
 /* Breadcrumb */
 .breadcrumb {
@@ -7897,7 +7833,7 @@ a:focus-visible svg {
 }
 .btn--try-browser svg {
   color: inherit;
-  stroke: inherit;
+  stroke: currentColor;
 }
 
 .learning-tool-card__try-btn {
@@ -8069,11 +8005,6 @@ a:focus-visible svg {
   max-width: 480px;
   line-height: 1.2;
 }
-.certificate__name-blank {
-  color: #bbb;
-  font-size: 1.5rem;
-  letter-spacing: 0.1em;
-}
 .certificate__completed-text {
   font-size: 0.875rem;
   color: #777;
@@ -8091,6 +8022,11 @@ a:focus-visible svg {
   color: #555;
   font-style: italic;
   margin-bottom: 1.5rem;
+}
+.certificate__self-reported {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  color: #555;
 }
 .certificate__meta {
   display: flex;
@@ -8328,6 +8264,10 @@ a:focus-visible svg {
 }
 
 .tool-detail__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
   font-size: var(--font-size-sm);
   color: var(--text-tertiary);
   margin: 0;
@@ -9246,19 +9186,56 @@ a:focus-visible svg {
   .filter-fab { display: none; }
 }
 
-/* Analytics consent banner (review item 9) */
-.consent-banner {
+/* Bottom-docked notices share one fixed stack. Positioned separately, the update
+   notice landed on top of the consent banner and hid part of its text. */
+.bottom-notices {
   position: fixed;
   left: 50%;
   bottom: var(--space-4);
   transform: translateX(-50%);
-  z-index: var(--z-modal);
+  /* Above dialogs, so the consent choice stays reachable while one is open. */
+  z-index: calc(var(--z-modal) + 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: calc(100% - var(--space-8));
+  max-width: 720px;
+  /* The stack is wider than the update notice; let clicks beside it through. */
+  pointer-events: none;
+}
+
+.bottom-notices > * { pointer-events: auto; }
+
+.update-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 100%;
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  font-size: var(--font-size-sm);
+}
+
+.update-notice .btn { flex-shrink: 0; }
+
+/* On its own, the notice drops to the bottom, where phones have the Filters
+   button (.filter-fab, home page only). Stay above it. Wider screens have room
+   for both side by side. */
+@media (max-width: 767px) {
+  body:not(.static-page) .update-notice:last-child { margin-bottom: 3.5rem; }
+}
+
+/* Analytics consent banner (review item 9) */
+.consent-banner {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-5);
-  width: calc(100% - var(--space-8));
-  max-width: 720px;
+  width: 100%;
   padding: var(--space-4) var(--space-5);
   background: var(--bg-elevated);
   border: 1px solid var(--border-primary);
@@ -9514,6 +9491,9 @@ a:focus-visible svg {
 }
 .dash-pack svg { color: var(--accent-primary); flex-shrink: 0; }
 .dash-pack__title { flex: 1; min-width: 0; color: var(--text-primary); font-size: var(--font-size-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The title is a link, the note under it wraps, so only the link truncates. */
+.dash-pack__title a { display: block; color: inherit; overflow: hidden; text-overflow: ellipsis; }
+.dash-pack__note { display: block; white-space: normal; font-size: var(--font-size-xs); color: var(--error, #c0392b); }
 .dash-pack__size { font-size: var(--font-size-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .dash-pack__remove { background: none; border: none; color: var(--text-tertiary); font-size: var(--font-size-sm); cursor: pointer; padding: 4px 6px; border-radius: var(--radius-sm); }
 .dash-pack__remove:hover { color: var(--error, #c0392b); background: var(--bg-tertiary); }

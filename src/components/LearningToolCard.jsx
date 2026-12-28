@@ -2,7 +2,8 @@ import { memo } from 'react'
 import { useI18n } from '../contexts/I18nContext'
 import { useBookmarks } from '../contexts/BookmarkContext'
 import { useComparison } from '../hooks/useComparison'
-import { isFossTool } from '../lib/catalog'
+import AccessBadge from './AccessBadge'
+import ActivityBadge from './ActivityBadge'
 import Icon from './Icon'
 
 function isSafeUrl(url) {
@@ -13,20 +14,10 @@ function isSafeUrl(url) {
   } catch { return false }
 }
 
-function getProjectHealth(dateString) {
-  if (!dateString) return null
-  const months = (Date.now() - new Date(dateString)) / (1000 * 60 * 60 * 24 * 30)
-  if (months < 3) return { status: 'active' }
-  if (months < 12) return { status: 'maintenance' }
-  return { status: 'stale' }
-}
-
 function LearningToolCardInner({ tool, categoryIcon, onInfoClick, isExplored }) {
   const { t } = useI18n()
   const { isBookmarked, addBookmark, removeBookmark } = useBookmarks()
   const { selectedIds, addTool, removeTool } = useComparison()
-  const health = getProjectHealth(tool.last_update)
-  const isFoss = isFossTool(tool)
   const bookmarked = isBookmarked(tool.id)
   const inComparison = selectedIds.includes(tool.id)
   const atMax = selectedIds.length >= 3 && !inComparison
@@ -52,12 +43,7 @@ function LearningToolCardInner({ tool, categoryIcon, onInfoClick, isExplored }) 
         <div className="card__content">
           <div className="card__title-row">
             <h3 className="card__title">{tool.name}</h3>
-            {health && (
-              <span className={`health-badge health-badge--${health.status}`} title={health.status}>
-                <span className="health-badge__dot" />
-                <span className="health-badge__label">{health.status}</span>
-              </span>
-            )}
+            <ActivityBadge tool={tool} />
           </div>
           <p className="card__tagline">{tool.tagline}</p>
         </div>
@@ -85,12 +71,7 @@ function LearningToolCardInner({ tool, categoryIcon, onInfoClick, isExplored }) 
 
       <div className="card__footer learning-tool-card__footer">
         <div className="card__tags">
-          <span className={`card__tag card__tag--license ${isFoss ? 'badge--foss' : 'badge--proprietary'}`}>
-            {isFoss
-              ? <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>{t('license.openSource', 'Open Source')}</>
-              : <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>{t('license.freeware', 'Freeware')}</>
-            }
-          </span>
+          <AccessBadge tool={tool} className="card__tag card__tag--license" />
           {tool.tags && tool.tags.slice(0, 1).map(tag => (
             <span key={tag} className="card__tag">{tag}</span>
           ))}

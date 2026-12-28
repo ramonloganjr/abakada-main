@@ -43,7 +43,7 @@ The platform has two connected products:
 
 | Product | Address | What it does |
 |:---|:---|:---|
-| **ABAKADA Directory** | [abakada.org](https://abakada.org) | A hand-curated catalog of **1,298 free and open-source software tools** across 45+ categories, organized into 10 guided Learning Paths aligned with Philippine DepEd and CHED curricula. |
+| **ABAKADA Directory** | [abakada.org](https://abakada.org) | A catalog of **1,275 software tools**, 1,178 of them open source, across 45 categories, organized into 10 guided Learning Paths aligned with Philippine DepEd and CHED curricula. |
 | **ABAKADA Toolkit** | [toolkit.abakada.org](https://toolkit.abakada.org) | A collection of **90+ ready-to-use utilities** (image, PDF, text, audio, calculators, study aids) that run instantly in your browser. Your files never leave your device. |
 
 Think of it this way: **the Directory helps you discover and learn software. The Toolkit lets you get everyday tasks done right now, with zero installation.**
@@ -66,10 +66,10 @@ You do not need to fit neatly into one box. The categories exist only to recomme
 
 ## 1.3 Primary Objectives
 
-1. **Close the software cost gap.** Commercial software licenses are a real barrier in Philippine schools and households. Every tool ABAKADA lists is genuinely free and open source, with no hidden trials or locked features on the directory side.
-2. **Close the discovery gap.** Free alternatives to expensive software exist, but most people never hear of them. ABAKADA curates, verifies, and explains them in plain language, in four Philippine languages.
+1. **Close the software cost gap.** Commercial software licenses are a real barrier in Philippine schools and households. Most tools ABAKADA lists are free and open source, and the rest are labelled, so nobody finds out about a price after installing.
+2. **Close the discovery gap.** Free alternatives to expensive software exist, but most people never hear of them. ABAKADA collects, labels, and explains them in plain language, with menus and main pages in English, Tagalog, Ilokano, and Bisaya.
 3. **Close the connectivity gap.** The platform is built for slow and intermittent internet: it works offline once loaded, offers downloadable learning packs, and includes a Lite Mode for low-end phones and 2G-class connections.
-4. **Close the guidance gap.** A list of 1,298 tools is overwhelming on its own. Learning Paths turn the catalog into structured, step-by-step courses matched to Philippine curriculum standards.
+4. **Close the guidance gap.** A list of 1,275 tools is overwhelming on its own. Learning Paths turn the catalog into structured, step-by-step courses matched to Philippine curriculum standards.
 
 ## 1.4 Real-World Use Cases
 
@@ -77,19 +77,19 @@ You do not need to fit neatly into one box. The categories exist only to recomme
 - A **public school teacher** wants to set up a digital classroom without asking the school to buy licenses.
 - A **freelancer** needs to build an ATS-friendly resume, compute Philippine income tax under the TRAIN law, and invoice a client, all without paying for software.
 - A **rural learner** with unreliable internet downloads a Learning Path to their phone over Wi-Fi at school, then studies offline at home.
-- A **school ICT coordinator** prepares computer labs with vetted, license-safe open-source software.
+- A **school ICT coordinator** prepares computer labs with open-source software and checks each license on its tool page.
 - A **researcher** needs reference managers, note-taking systems, and data tools that will not disappear behind a paywall.
 
 ## 1.5 Key Features and Capabilities
 
 **On the Directory (abakada.org):**
 
-- 1,298 manually curated tools across 45+ categories, each verified for licensing, safety, and educational value
+- 1,275 tools across 45 categories, 1,178 of them open source, each labelled open source, source available, free, partly paid, or paid
 - Full-text search with platform filters (Windows, macOS, Linux, Web, Android, iOS, self-hosted) and tag filters
-- Per-tool detail pages with descriptions, license information, related tools, and a "last reviewed" date
+- Per-tool detail pages with descriptions, license and price information, related tools, and the review date if a person has recorded one
 - 10 Learning Paths with stage-by-stage objectives, hands-on tasks, and guided micro-lessons with read-aloud audio
 - DepEd K-12 and CHED curriculum alignment tags on every Learning Path
-- Progress tracking, bookmarks, tool comparison (up to 4 tools side by side), achievement badges, learning streaks, and a printable completion certificate, all without creating an account
+- Progress tracking, bookmarks, tool comparison (up to 4 tools side by side), achievement badges, learning streaks, and a printable record of practice, all without creating an account
 - Offline Learning Packs: download an entire path for study without internet
 - Four languages: English, Filipino (Tagalog), Ilokano, and Bisaya (Cebuano)
 - Dedicated audience pages for Educators and Students
@@ -99,7 +99,7 @@ You do not need to fit neatly into one box. The categories exist only to recomme
 
 - 90+ browser-based utilities across 14 categories: Image, PDF, Text, Data, Developer, Security and Privacy, Color and Design, Units and Math, Time and Productivity, Audio, Career and Job Search, Classroom and Study Tools, plus optional AI features
 - Everything processes **on your device**. Files are never uploaded to a server
-- Works offline after your first visit; installable as an app
+- Learning paths you download open without a connection; installable as an app
 - No accounts, no sign-ups, no file size "upgrade" prompts
 - Goal-oriented workflow bundles ("Optimize images for the web", "Land your next job", "Plan and grade a class") that group the right tools for a task
 - Optional, clearly labeled AI study helpers for students (Homework Helper, Reading and Writing Coach, Study Material Maker, Research Assistant)
@@ -115,7 +115,7 @@ You do not need to understand the technology to use ABAKADA, but knowing the sha
   │       abakada.org             │      │    toolkit.abakada.org      │
   │       "The Library"           │◄────►│    "The Workbench"          │
   │                               │links │                             │
-  │  • Discover 1,298 FOSS tools  │      │  • Use 90+ tools instantly  │
+  │  • Discover 1,275 FOSS tools  │      │  • Use 90+ tools instantly  │
   │  • Follow Learning Paths      │      │  • Files stay on device     │
   │  • DepEd / CHED alignment     │      │  • Works offline            │
   │  • Track progress locally     │      │  • No accounts              │
@@ -124,7 +124,7 @@ You do not need to understand the technology to use ABAKADA, but knowing the sha
                  ▼
   ┌───────────────────────────────────────────────────────────────────┐
   │              THE WIDER OPEN-SOURCE WORLD                          │
-  │   1,298 independent projects (LibreOffice, GIMP, VLC, Firefox,    │
+  │   1,275 independent projects (LibreOffice, GIMP, VLC, Firefox,    │
   │   Zotero, Blender, …), each owned and maintained by its own       │
   │   community, downloaded from its own official website.            │
   └───────────────────────────────────────────────────────────────────┘
@@ -132,7 +132,7 @@ You do not need to understand the technology to use ABAKADA, but knowing the sha
 
 Three design decisions define the whole platform:
 
-1. **No accounts, no server-side data.** Your progress, bookmarks, and preferences are stored inside your own browser. ABAKADA has no database of users. This is a deliberate privacy choice, and it is also why the platform loads fast and works offline.
+1. **No accounts, no server-side data.** Your progress, bookmarks, and preferences are stored inside your own browser. ABAKADA has no database of users. This is a deliberate privacy choice, and it is also why downloaded paths work offline.
 2. **Curation, not hosting.** The Directory points you to each tool's official home rather than redistributing software itself. Section 7 explains why this is the honest and safe way to run an open-source directory.
 3. **Offline-first.** Both sites are Progressive Web Apps designed around Philippine connectivity realities. Once loaded, they keep working when the signal drops.
 
@@ -165,7 +165,7 @@ Three design decisions define the whole platform:
 **Persistent elements on every page:**
 
 - **Header:** logo (home), global search bar with a one-click clear button, links to Learn (Learning Paths), Saved (Bookmarks), Compare, and My Progress, a language switcher (EN, TL, ILO, BIS), a light/dark theme toggle, and an Install App button when your browser supports installation.
-- **Sidebar:** on the home page it holds category filters; on other pages it is a collapsible rail that stays out of the way until you need it. On phones it becomes a slide-out drawer.
+- **Sidebar:** on the home page it holds category filters; on other pages it lists the categories. On wide screens it sits beside the page and can be closed. On smaller laptops, tablets, and phones it is a drawer that opens from the menu button in the header.
 - **Footer:** quick links, resources (FAQ, Glossary, GitHub, pitch deck, legal pages), the Toolkit banner, and the press strip (GMA News Online, The Global Filipino Magazine, Walastech, Bombo Radyo).
 
 ## 2.2 Map of the Toolkit (toolkit.abakada.org)
@@ -252,7 +252,7 @@ When a Learning Path or directory entry recommends installing a full application
 
 Practical tips for this step:
 
-- Use the **official links from the tool's ABAKADA page** rather than searching the tool's name yourself. Impostor download sites are a real hazard, and ABAKADA's links are verified.
+- Use the **official links from the tool's ABAKADA page** rather than searching the tool's name yourself. Impostor download sites are a real hazard, so start from the official link.
 - Check the **platform badges** before downloading so you get the right version for your device.
 - Come back to ABAKADA afterward and tick the task off in your Learning Path.
 
@@ -265,10 +265,10 @@ The platform is built for return visits:
 - **Streaks and levels.** Daily activity builds a streak; completing tasks earns experience points across six levels, from Newcomer up to Advocate. This is gentle motivation, not a competition; there are no leaderboards and no comparisons with other people.
 - **"Continue where you left off"** on the Progress dashboard takes you straight back to your active path.
 - **Badges** mark real milestones: your first completed stage, your first finished path, exploring multiple skill domains, or preparing an offline pack.
-- **The completion certificate** unlocks at 100% of a path and can be printed or saved as a PDF. Students include them in portfolios; teachers use them as evidence of ICT integration activities.
+- **The Record of Practice** unlocks at 100% of a path and can be printed or saved as a PDF. It lists what the learner ticked off. It is self-reported and not a tested qualification.
 - **The skills radar** shows which of seven skill domains you have explored, nudging you toward well-roundedness.
 
-> **Expected outcome:** learning becomes a habit. You finish one path, earn a certificate, and either start the next path in your track or branch into a new one.
+> **Expected outcome:** learning becomes a habit. You finish one path, get a record of practice, and either start the next path in your track or branch into a new one.
 
 ---
 
@@ -305,12 +305,12 @@ Paths are grouped into five **tracks** (Foundations, Productivity, Collaboration
 
 ## 4.3 Why Learning Paths Exist
 
-A directory of 1,298 tools answers "what exists?" but not "where do I start?" or "in what order?". Learning Paths exist to solve four specific problems:
+A directory of 1,275 tools answers "what exists?" but not "where do I start?" or "in what order?". Learning Paths exist to solve four specific problems:
 
 1. **Choice paralysis.** Beginners faced with 40 note-taking apps choose none. A path chooses a sensible default for you and explains why.
 2. **Missing sequence.** Skills build on each other. It makes little sense to learn cloud file sync before you understand file management, or encrypted email before password hygiene. Stages encode that order.
 3. **Passive reading.** Reading about software teaches almost nothing. Every stage forces a hands-on task, because installing, configuring, and actually using a tool is where learning happens.
-4. **No sense of progress.** Checklists, progress rings, streaks, and certificates give learners visible evidence that they are moving forward, which is what keeps self-paced learning alive.
+4. **No sense of progress.** Checklists, progress rings, streaks, and records of practice give learners visible evidence that they are moving forward, which is what keeps self-paced learning alive.
 
 ## 4.4 How to Choose the Correct Path
 
@@ -343,7 +343,7 @@ This mirrors the platform's larger philosophy, visible in its level names (Newco
 - **Use micro-lesson mode when overwhelmed.** One step at a time, with audio if you want it.
 - **You may substitute tools.** Stages often list 3 or 4 alternatives (Bitwarden *or* KeePassXC). Pick one; do not install all of them.
 - **Download the path first if your internet is unreliable.** The "Download for offline" button caches the whole path, including every recommended tool's information page (see Section 9).
-- **Finish.** The certificate at 100% is a small thing, but completion is the habit that matters most.
+- **Finish.** The record of practice at 100% is a small thing, but completion is the habit that matters most.
 
 ---
 
@@ -390,7 +390,7 @@ Being precise here matters:
 
 Without alignment, a tool directory is generic: useful, but disconnected from what a Filipino classroom actually teaches. With alignment:
 
-- **Teachers save preparation time.** Instead of auditing 1,298 tools, a TVL-ICT teacher opens the Educators page, taps their strand, and sees only the paths mapped to it.
+- **Teachers save preparation time.** Instead of auditing 1,275 tools, a TVL-ICT teacher opens the Educators page, taps their strand, and sees only the paths mapped to it.
 - **Learning transfers to grades.** Students practice with the same category of tool their subjects require, so path work directly supports schoolwork.
 - **Schools can justify adoption.** An ICT coordinator proposing open-source software to a principal can point to explicit curriculum mapping rather than a vague claim that "free tools are educational."
 
@@ -401,15 +401,15 @@ Without alignment, a tool directory is generic: useful, but disconnected from wh
 3. **Assign stages as structured activities.** A stage with its objectives, tasks, and time estimate maps naturally onto one lab session or homework week.
 4. **Use the built-in checklists as your rubric.** Task completion is concrete and observable: "password manager set up with five accounts migrated" is easy to verify.
 5. **Prepare offline packs for the classroom.** Download the path on the school's connection once; students without home internet can then study from cached content (see Section 9).
-6. **Use certificates as completion evidence** for portfolios and class records.
+6. **Use records of practice as self-reported evidence** for portfolios and class records.
 
-**Practical example.** An ABM senior high teacher planning a financial literacy unit opens the Educators page, selects ABM, and finds the Accountant's Essentials path. Stage 1 becomes week one's computer lab activity (setting up LibreOffice Calc); stage tasks become the graded checklist; students who finish the whole path print certificates for their portfolios. Total software cost to the school: zero.
+**Practical example.** An ABM senior high teacher planning a financial literacy unit opens the Educators page, selects ABM, and finds the Accountant's Essentials path. Stage 1 becomes week one's computer lab activity (setting up LibreOffice Calc); stage tasks become the graded checklist; students who finish the whole path print records of practice for their portfolios. Total software cost to the school: zero.
 
 ## 5.6 How Students Benefit
 
 - The software skills you build are the ones your strand actually examines and your future course expects.
 - Skills carry forward: a STEM student who learns Zotero for a senior high research project uses the same tool through university and graduate school, because open-source tools do not expire with a school license.
-- Certificates and the progress record give you portfolio evidence of self-directed ICT learning.
+- Records of practice and the progress dashboard give you portfolio evidence of self-directed ICT learning.
 
 ## 5.7 Should You Follow These Paths If You Are Outside Formal Education?
 
@@ -430,7 +430,7 @@ Its defining feature is the privacy model: **every standard tool processes your 
 Users reasonably ask why there are two sites instead of one. There are four reasons:
 
 1. **Different jobs.** The Directory is a library: you browse, read, decide, and leave to install something. The Toolkit is a workbench: you arrive with a file and a task. Merging them would bury instant tools inside a catalog, and clutter a clean catalog with app machinery.
-2. **Different privacy guarantees.** The Toolkit makes an absolute promise: your files never leave your device, enforced by a strict browser-level policy that blocks outside connections. That strict policy is only practical because the Toolkit is its own site; the Directory needs to link to 1,298 external projects and show press logos, which the Toolkit's lockdown would forbid.
+2. **Different privacy guarantees.** The Toolkit makes an absolute promise: your files never leave your device, enforced by a strict browser-level policy that blocks outside connections. That strict policy is only practical because the Toolkit is its own site; the Directory needs to link to 1,275 external projects and show press logos, which the Toolkit's lockdown would forbid.
 3. **Different weight.** The Toolkit ships real processing engines in the browser, including an OCR engine and PDF renderers. Keeping it separate means directory visitors never download that weight, and Toolkit users get an app tuned purely for tool performance.
 4. **Independent evolution.** Each product can release, improve, and even fail independently without taking the other down.
 
@@ -503,11 +503,11 @@ ABAKADA's role in this world is the **librarian, not the publisher**. A library 
 
 ## 7.3 Why ABAKADA Links Out Instead of Hosting
 
-**Safety.** The single most dangerous thing in free software is the impostor download site: a lookalike page bundling real software with malware. The strongest protection is always downloading from the project's official source. By linking directly to verified official websites, ABAKADA removes itself as a middleman that could (even accidentally) serve you a stale or tampered copy. You get exactly what the developers published, with their own checksums and signatures.
+**Safety.** The single most dangerous thing in free software is the impostor download site: a lookalike page bundling real software with malware. The strongest protection is always downloading from the project's official source. By linking directly to official websites, ABAKADA removes itself as a middleman that could (even accidentally) serve you a stale or tampered copy. You get exactly what the developers published, with their own checksums and signatures.
 
-**Freshness.** Open-source projects release updates constantly, including security fixes. If ABAKADA hosted copies of 1,298 programs, every copy would begin aging the moment it was mirrored. The official site always has the current version.
+**Freshness.** Open-source projects release updates constantly, including security fixes. If ABAKADA hosted copies of 1,275 programs, every copy would begin aging the moment it was mirrored. The official site always has the current version.
 
-**Licensing and intellectual property.** Open-source licenses generally permit redistribution, but hosting binaries responsibly carries real obligations: shipping license texts, offering corresponding source code (for GPL-family licenses), respecting trademarks (a project's *name and logo* are typically trademarked even when its code is free), and keeping attribution intact. Each of the 1,298 projects **owns its own software**. ABAKADA claims ownership of nothing in the catalog; it owns only its own website code (MIT licensed) and its editorial content (CC BY 4.0). Linking to official sources keeps every project's ownership, branding, and license terms exactly where they belong: with the project.
+**Licensing and intellectual property.** Open-source licenses generally permit redistribution, but hosting binaries responsibly carries real obligations: shipping license texts, offering corresponding source code (for GPL-family licenses), respecting trademarks (a project's *name and logo* are typically trademarked even when its code is free), and keeping attribution intact. Each of the 1,275 projects **owns its own software**. ABAKADA claims ownership of nothing in the catalog; it owns only its own website code (MIT licensed) and its editorial content (CC BY 4.0). Linking to official sources keeps every project's ownership, branding, and license terms exactly where they belong: with the project.
 
 **Maintenance responsibility.** Who fixes a bug in LibreOffice? The Document Foundation, not ABAKADA. Who answers Blender support questions? The Blender community. Hosting or embedding tools would blur this line and leave users stranded between two parties. The clean separation means you always know who maintains what: ABAKADA maintains the catalog, reviews, and learning content; each project maintains its software.
 
@@ -527,7 +527,7 @@ A full application like GIMP or Blender cannot honestly be "embedded" in a webpa
 
 ## 7.5 The Bottom Line
 
-**ABAKADA is a curated directory and learning ecosystem. It does not own, host, or maintain the 1,298 external tools it lists, and it does not claim to.** What it owns is the curation: every entry is manually reviewed against five criteria (relevance to Filipino learners, active maintenance, security and license clarity, documentation quality, and community adoption), re-verified on a schedule, and removed if it ever stops being free and open. The redirect to an official website is the product working as designed.
+**ABAKADA is a curated directory and learning ecosystem. It does not own, host, or maintain the 1,275 external tools it lists, and it does not claim to.** What it owns is the curation: which tools are listed, how they are labelled, and how they are arranged into learning paths. Five criteria guide a review (relevance to Filipino learners, active maintenance, security and license clarity, documentation quality, and community adoption), and a tool page says "Not yet reviewed" until a person has recorded one. The redirect to an official website is the product working as designed.
 
 ---
 
@@ -549,7 +549,7 @@ A full application like GIMP or Blender cannot honestly be "embedded" in a webpa
 
 ## 8.2 What ABAKADA Lists, and Why
 
-The directory lists **only free and open-source software**. No trialware, no freemium-only products, no "source-available" licenses with commercial restrictions. Accepted licenses are the widely recognized OSI-approved families (MIT, Apache 2.0, BSD, GPL, LGPL, AGPL, MPL) plus Creative Commons for content. If a listed tool ever relicenses to proprietary or paid-only, it is removed.
+**Most of the directory is open source**: 1,178 of 1,275 tools, under widely recognized licenses (MIT, Apache 2.0, BSD, GPL, LGPL, AGPL, MPL, and similar). The other 97 are labelled Source Available, Free, Partly Paid, Paid, or Not Open Source. When a listed tool changes its license or price, its label changes too.
 
 This strictness exists because open source is the only category of "free" that is **structurally permanent**. A freeware owner can start charging tomorrow. An open-source license, once granted, cannot be taken back: even if a company abandons or commercializes a project, the community can continue the free version (this has happened repeatedly in software history, and the continuations, called forks, often thrive). For a school that builds a curriculum around a tool, that permanence is the difference between infrastructure and a rented room.
 
@@ -580,13 +580,13 @@ ABAKADA was engineered for Philippine connectivity realities: intermittent signa
 
 ## 9.1 Can ABAKADA Be Used Offline? Yes, in Three Layers
 
-**Layer 1: The sites themselves work offline.** Both abakada.org and toolkit.abakada.org are Progressive Web Apps (PWAs). After your first visit, your browser keeps a copy of the app. Pages you have visited continue to open without a connection, and a friendly offline page appears for anything not yet cached. Installing the app (the Install button in the header, or your browser's "Add to Home Screen") makes this even more reliable.
+**Layer 1: The app itself.** Both abakada.org and toolkit.abakada.org are Progressive Web Apps (PWAs). After your first visit to abakada.org, its home page opens without a connection. Other pages show an offline screen that lists the learning paths saved on your device, so download the paths you need (Layer 2). Installing the app (the Install button in the header, or your browser's "Add to Home Screen") makes this even more reliable.
 
-**Layer 2: Offline Learning Packs (the flagship offline feature).** Every Learning Path has a **"Download for offline"** button that saves the entire path to your device: the path's pages, every recommended tool's information page, and all the supporting data, in your chosen language. Key facts:
+**Layer 2: Offline Learning Packs (the flagship offline feature).** Every Learning Path has a **"Download for offline"** button that saves the entire path to your device: the path, every recommended tool's information page, and all the supporting files, in your chosen language. Key facts:
 
-- The estimated download size is shown **before** you commit, because size matters on limited data.
+- The download size is shown **before** you commit, because size matters on limited data.
 - Packs are stored in durable storage that **survives app updates**; a new release of the website never deletes your downloaded pack.
-- Downloads are resilient: if one file fails on a flaky connection, the rest of the pack still completes.
+- "Available offline" appears only after every file has been saved and checked. If the connection drops, press **Finish download** later to get the rest.
 - Packs are listed and removable from the Progress dashboard, with total sizes shown.
 
 **Layer 3: Your data is offline by design.** Progress, bookmarks, streaks, and preferences live in your browser's local storage, not on a server. Reading your saved tools or ticking off tasks requires no connection at all.
@@ -597,7 +597,7 @@ ABAKADA was engineered for Philippine connectivity realities: intermittent signa
 |:---|:---|
 | Browsing pages you have visited before | ✅ Yes |
 | Studying a downloaded Learning Path, including micro-lessons and checklists | ✅ Yes |
-| Viewing bookmarks, progress, badges, certificates | ✅ Yes |
+| Viewing bookmarks, progress, badges, records of practice | ✅ Yes |
 | Using Toolkit tools you have opened before (image, PDF, text, audio, calculators…) | ✅ Yes. All standard tools process on-device |
 | First-ever visit, or first load of a page/tool never opened before | ❌ Needs internet once |
 | Searching tools **not** included in your cached pages | ❌ Needs internet |
@@ -633,7 +633,7 @@ Honest limits to plan around:
 - Catalog corrections and updates arrive only when you reconnect (the app refreshes itself quietly in the background on the next connection).
 - External tools' own websites, documentation, and downloads are outside ABAKADA's offline reach.
 - Cloud AI study tools do not work offline by definition; the offline-capable study tools (flashcards, notebook, timers) are the alternative.
-- Certificates render offline, but printing may require a connected printer setup.
+- Records of practice render offline, but printing may require a connected printer setup.
 
 ---
 
@@ -650,7 +650,7 @@ Seven end-to-end walkthroughs showing how real users combine the platform's part
 3. Uses the Toolkit's **Lesson Plan Generator** and **Rubric Builder** to prepare the term, and bookmarks the **Grade and GWA Calculator** for the end of the quarter.
 4. In class, students submit essays as files; she runs drafts through **Text Diff** to review revisions between versions.
 5. Downloads the **Student Productivity Pack** as an offline pack in the lab, so students without home internet can follow it from cached content.
-6. At term end, students who completed their path print completion certificates for their portfolios.
+6. At term end, students who completed their path print records of practice for their portfolios.
 
 **Outcome:** a functioning digital classroom, zero licensing cost, and a repeatable setup she shares with her department.
 
@@ -662,7 +662,7 @@ Seven end-to-end walkthroughs showing how real users combine the platform's part
 2. Moves to the **Research Starter Kit** (tagged for STEM): sets up a reference manager and a note system for his research subject.
 3. Daily toolkit habits: **Pomodoro Timer** for study blocks, **Word Counter** for the 2,000-word paper, **Images to PDF → Merge PDF** for submitting requirements.
 4. Photographs a printed handout and runs **OCR: Image to Text** to get searchable notes.
-5. Before college, starts the **Beginner Coding Path** and earns its certificate.
+5. Before college, starts the **Beginner Coding Path** and prints its record of practice.
 
 **Outcome:** better grades on the research project, a study system he owns, and a head start on BSCS coursework.
 
@@ -670,7 +670,7 @@ Seven end-to-end walkthroughs showing how real users combine the platform's part
 
 **Goal:** evaluate whether the school can adopt the platform officially.
 
-1. Reads `/about` and the `/faq`, confirming: independent volunteer project, no ads, no paid placements, no student accounts, no personal data collection.
+1. Reads `/about` and the `/faq`, confirming: independent volunteer project, no ads, no paid placements, no student accounts, and what Google Analytics receives (`/privacy`).
 2. Reviews `/privacy` and `/terms`; notes that student progress never leaves the device, which simplifies the school's data privacy compliance story.
 3. On `/educators`, verifies the DepEd strand mapping covers the school's offerings.
 4. Has the ICT coordinator pilot one lab using the offline preparation steps in Section 9.3.
@@ -720,9 +720,9 @@ Seven end-to-end walkthroughs showing how real users combine the platform's part
 2. Prepares the venue's shared laptops using the offline lab procedure (Section 9.3): cached site, downloaded pack, pre-fetched installers.
 3. In sessions, projects the micro-lesson view and lets participants follow on their phones in Tagalog or Ilokano as they prefer.
 4. Uses Toolkit timers to run exercises, and the **Wi-Fi QR Generator** so participants join the venue network by scanning a code (a small moment that always lands well).
-5. Closes the program with participants printing their completion certificates.
+5. Closes the program with participants printing their records of practice.
 
-**Outcome:** a professional, repeatable training program whose entire materials budget is the printing of certificates.
+**Outcome:** a professional, repeatable training program whose entire materials budget is the printing of records of practice.
 
 ---
 
@@ -731,7 +731,7 @@ Seven end-to-end walkthroughs showing how real users combine the platform's part
 ## About the platform
 
 **Is ABAKADA free?**
-Yes, completely. Both sites are free to use, with no accounts, no subscriptions, no ads, and no paid placements in the catalog. Every tool listed in the directory is itself free and open source.
+Yes, completely. Both sites are free to use, with no accounts, no subscriptions, no ads, and no paid placements in the catalog. Most listed tools are free and open source. A few are partly paid or paid, and their pages say so.
 
 **Who runs ABAKADA?**
 It is an independent, volunteer-driven project founded and self-funded by Filipino developer Ramon Logan Jr., with community contributions welcomed through GitHub. It is not affiliated with any government agency or commercial software vendor.
@@ -746,7 +746,7 @@ Not currently. Your progress lives on the device where you earned it. If you cle
 No. The curriculum tags mean the content was *mapped to* DepEd strands and CHED programs by the project's curators, not that either agency endorses the platform. See Section 5.3.
 
 **What languages are supported?**
-English, Filipino (Tagalog), Ilokano, and Bisaya (Cebuano), with full coverage: navigation, learning paths, and interface text are all natively translated, not machine-translated.
+English, Filipino (Tagalog), Ilokano, and Bisaya (Cebuano) for the menus, buttons, and main pages. Tool descriptions, learning-path lessons, this guide, the glossary, and the legal pages are in English for now. AI assistants helped with some of the translations; corrections from native speakers are welcome.
 
 ## About the tools
 
@@ -757,7 +757,7 @@ Because ABAKADA is a curated directory, not the owner of the software it lists. 
 Three aids: the tool detail pages (which include editorial descriptions and related-tool suggestions), the **Compare** feature (up to 4 tools side by side), and the Learning Paths, which simply make a good default choice for you. When in doubt, follow the path's recommendation; every path picks tools a beginner can succeed with.
 
 **Are all the tools safe?**
-Every entry is manually reviewed against five criteria before listing: relevance to Filipino learners, project maturity and active maintenance, security posture and license clarity, documentation quality, and community adoption. Entries carry a "last reviewed" date and are re-verified on a schedule. That said, always download from the official links on the tool's page, and see Section 13 for safe-download habits. No directory can guarantee third-party software absolutely; curation reduces risk, it does not abolish it.
+ABAKADA links to each project's official site, and most listed tools are open source, so anyone can inspect their code. That is not a guarantee. A tool page names its reviewer and the date once a person has reviewed it, and says "Not yet reviewed" until then. Always download from the official links on the tool's page, and see Section 13 for safe-download habits. No directory can guarantee third-party software absolutely; curation reduces risk, it does not abolish it.
 
 **Are the tools officially maintained? By whom?**
 Each tool is maintained by its own project team or community, not by ABAKADA. Part of the curation standard is that listed projects must be actively maintained; abandoned projects are rejected or removed.
@@ -766,13 +766,13 @@ Each tool is maintained by its own project team or community, not by ABAKADA. Pa
 Generally yes: recognized open-source licenses permit commercial use, and ABAKADA deliberately excludes licenses with non-commercial restrictions. For any specific tool, its license (shown on its detail page) is the authority. Some licenses (GPL family) add obligations if you *redistribute or modify* the software, which rarely affects ordinary business *use*.
 
 **Are they open source? All of them?**
-Yes. The directory's policy is strict: only free and open-source software under recognized licenses. No freeware, no trials, no freemium-only products. If a project relicenses away from open source, it is removed.
+Most of them: 1,178 of 1,275. The label on each tool's page tells you which: Open Source, Source Available, Free, Partly Paid, Paid, or Not Open Source when nobody has checked the price yet.
 
 **Why are some tools downloadable programs while others run in the browser?**
 It reflects what each tool is. Full applications (office suites, video editors, 3D software) need the power of your operating system and are installed from their official sites. Lightweight utilities can run entirely in a browser, which is exactly what the ABAKADA Toolkit provides. The directory lists both kinds and labels every tool's platforms (Windows, macOS, Linux, Web, Android, iOS).
 
 **What happens if an external project shuts down or becomes unavailable?**
-Two layers of protection exist. On ABAKADA's side, the catalog is reviewed quarterly (high-traffic categories more often) and dead or abandoned projects are removed, so you should rarely meet a dead link; report any you find via the Contact page. On the ecosystem's side, open source itself is resilient: because the code is public, important projects that lose their maintainers are typically continued by the community under a new name (a "fork"), and the directory can list the successor.
+Two layers of protection exist. On ABAKADA's side, a listing is removed once we learn that the service has closed; report any dead link you find via the Contact page. On the ecosystem's side, open source itself is resilient: because the code is public, important projects that lose their maintainers are typically continued by the community under a new name (a "fork"), and the directory can list the successor.
 
 **The visitor counter or some content looks slightly out of date. Why?**
 Some data, like the visitor count, refreshes hourly, and the catalog is curated by humans on a review cycle rather than scraped automatically. Deliberate curation is slower than automation and considerably more trustworthy.
@@ -797,7 +797,7 @@ Yes, and it is welcomed: suggest tools, fix outdated entries, improve the four t
 For the *platform* (broken pages, wrong information, accessibility issues): hello@abakada.org or the Contact page. For an *external tool* (LibreOffice crashes, GIMP questions): that project's own community and documentation, which is exactly where the tool's ABAKADA page links you. For *partnerships*: partnerships@abakada.org.
 
 **How often are resources updated?**
-Tool data is reviewed at least quarterly, with popular categories reviewed more often; each tool page shows its "last reviewed" date. The site itself ships improvements continuously.
+There is no fixed schedule. Entries are corrected when someone reports or checks them, and each tool page shows its last recorded review, or "Not yet reviewed".
 
 **I maintain a listed tool and want my listing corrected or removed.**
 Email hello@abakada.org with proof of ownership. Corrections are welcomed; takedown requests are honored within 7 days.
@@ -827,7 +827,7 @@ Yes. The platform's editorial content and data are licensed CC BY 4.0: use and a
 - **Grade with the task checklists.** They are concrete, observable, and already written.
 - **Prepare offline packs and pre-downloaded installers** before any lab session; never let thirty students race for the same download on school bandwidth.
 - **Use the Toolkit's classroom suite** (Lesson Plan Generator, Rubric Builder, Grade and GWA Calculator) for your own workflow, not just students'.
-- **Mind the local-storage reality on shared computers:** progress saved on Lab PC #7 stays on Lab PC #7. For graded work, have students keep their own evidence (screenshots, printed certificates) rather than relying on a shared machine's memory.
+- **Mind the local-storage reality on shared computers:** progress saved on Lab PC #7 stays on Lab PC #7. For graded work, have students keep their own evidence (screenshots, printed records of practice) rather than relying on a shared machine's memory.
 
 ## 12.3 For Educational Institutions
 
@@ -873,7 +873,7 @@ Yes. The platform's editorial content and data are licensed CC BY 4.0: use and a
 | Read a tool's license before commercial or redistributed use | Don't assume "free" means "no conditions"; attribution and share-alike terms are real obligations |
 | Report broken links, outdated entries, and accessibility issues | Don't assume someone else already reported it |
 | Supervise younger students' use of anything networked, including Study AI | Don't treat any online platform as a substitute for adult guidance |
-| Export or photograph important milestones (certificates, progress) | Don't store months of progress solely in a shared computer's browser |
+| Export or photograph important milestones (records of practice, progress) | Don't store months of progress solely in a shared computer's browser |
 
 ## 13.2 Responsible Usage
 
@@ -911,7 +911,7 @@ Yes. The platform's editorial content and data are licensed CC BY 4.0: use and a
 2. **Learn:** follow the path stage by stage; do every hands-on task; one stage per sitting.
 3. **Install:** for each recommended desktop tool, click through to the official site from its ABAKADA page; verify; install; return and tick the task.
 4. **Work:** make the Toolkit your default for quick, private, everyday tasks.
-5. **Persist:** check the Progress dashboard weekly; maintain the streak; finish the path; keep the certificate.
+5. **Persist:** check the Progress dashboard weekly; maintain the streak; finish the path; keep the record of practice.
 6. **Extend:** start the next path, or branch by exploring categories and comparing tools.
 7. **Give back:** report issues; suggest tools; improve translations; donate to projects you depend on.
 
@@ -938,7 +938,7 @@ For a volunteer-run educational platform, the design maturity is exceptional. Th
 
 ## 14.2 Strengths by Discipline
 
-**Navigation clarity.** The header carries exactly the right five actions (search, Learn, Saved, Compare, Progress) plus language and theme controls. The auto-hide sidebar rail is a smart resolution of the tension between a filter-heavy home page and content-focused inner pages: filters are inline where they matter (home) and collapsed elsewhere, dismissing on content interaction or Escape. Active-route accenting on the Learning Paths icon (language-prefix-aware) is a thoughtful wayfinding detail.
+**Navigation clarity.** The header carries exactly the right five actions (search, Learn, Saved, Compare, Progress) plus language and theme controls. The category menu resolves the tension between a filter-heavy home page and content-focused inner pages: filters are inline where they matter (home), and elsewhere the menu sits beside the page when there is room and folds into a drawer when there is not, so it never covers what someone is reading. Active-route accenting on the Learning Paths icon (language-prefix-aware) is a thoughtful wayfinding detail.
 
 **Information architecture.** The two-product split (library vs workbench) is the single best architectural decision in the experience; each site has one mental model. Within the directory, the triad of browse (categories), search (synchronized header/sidebar inputs with a shared source of truth), and guided consumption (paths) covers all three classic discovery modes. Audience pages (`/educators`, `/students`) provide role-based entry without fragmenting the catalog itself.
 
@@ -956,13 +956,13 @@ For a volunteer-run educational platform, the design maturity is exceptional. Th
 
 Ordered by estimated impact relative to effort, and framed to preserve the platform's no-account, offline-first mission:
 
-1. **Progress portability (highest impact).** LocalStorage-only progress is philosophically sound but practically fragile (shared lab machines, browser resets). A manual, file-based **export/import of progress** (a downloadable JSON the user owns) would preserve the no-server privacy model while eliminating the platform's most painful failure mode: months of streaks and certificates lost to a cleared cache. A printable/QR "progress card" would even work in classrooms without email.
+1. **Progress portability (highest impact).** LocalStorage-only progress is philosophically sound but practically fragile (shared lab machines, browser resets). A manual, file-based **export/import of progress** (a downloadable JSON the user owns) would preserve the no-server privacy model while eliminating the platform's most painful failure mode: months of streaks and records of practice lost to a cleared cache. A printable/QR "progress card" would even work in classrooms without email.
 2. **Cross-site continuity.** The Directory and Toolkit are one brand but two silos: bookmarks, theme, and language do not carry across, and the Toolkit lacks the four-language localization of the main site. Even a lightweight shared preference (language and theme in the URL when following the cross-link) would smooth the seam; Toolkit i18n in TL/ILO/BIS should be on the roadmap given the platform's audience.
-3. **In-catalog guidance density.** With 1,298 tools and 45+ categories, the gap between "guided path" (10 curated routes) and "raw catalog" is wide. Intermediate scaffolding would help: "students commonly pair this with…" suggestions, or short editorial "best for" one-liners surfaced directly on category listing cards rather than only inside detail pages.
+3. **In-catalog guidance density.** With 1,275 tools and 45 categories, the gap between "guided path" (10 curated routes) and "raw catalog" is wide. Intermediate scaffolding would help: "students commonly pair this with…" suggestions, or short editorial "best for" one-liners surfaced directly on category listing cards rather than only inside detail pages.
 4. **Search across the divide.** A directory search for "merge pdf" should ideally suggest the Toolkit's Merge PDF tool (and vice versa for "office suite" on the Toolkit). A tiny cross-index of the other product's catalog in each search would resolve the most common navigational dead end between the sites.
 5. **Path discovery from tools.** The tool → path relationship is one-directional. A tool detail page could indicate "this tool is taught in Digital Foundations, Stage 3", converting catalog browsers into path learners, the platform's stated conversion goal.
-6. **Certificate verifiability.** Certificates are self-attested prints. A per-certificate ID with an offline-verifiable checksum (no server needed) would raise their credibility for portfolios and teachers at near-zero infrastructure cost.
-7. **Progressive disclosure on path pages.** Path detail pages carry stages, objectives, tasks, tools, curriculum tags, offline controls, and certificates; on small screens this is a long scroll. A sticky mini-map or stage stepper would aid orientation mid-path.
+6. **Record of Practice verifiability.** The records are self-attested prints. A per-certificate ID with an offline-verifiable checksum (no server needed) would raise their credibility for portfolios and teachers at near-zero infrastructure cost.
+7. **Progressive disclosure on path pages.** Path detail pages carry stages, objectives, tasks, tools, curriculum tags, offline controls, and records of practice; on small screens this is a long scroll. A sticky mini-map or stage stepper would aid orientation mid-path.
 8. **Empty and error states as teaching moments.** Zero-result searches and offline misses could recommend the nearest cached or related content ("no results for X; the Y category or the Toolkit's Z tool may help"), turning dead ends into redirection.
 
 None of these alter the mission; all of them compound it.
@@ -977,7 +977,7 @@ None of these alter the mission; all of them compound it.
 
 Both products share one architectural conviction: **static-first, zero-backend**.
 
-- **Directory (abakada.org):** a React 18/19 + Vite SPA, fully prerendered at build time into 1,367+ static HTML shells (one per route, including all 1,298 tool pages and language variants), served from commodity Apache/cPanel hosting behind Cloudflare. All catalog data ships as static JSON (`tools.json`, `learning-paths.json`, `curriculum.json`, four translation files with enforced 983-key parity). No database, no server runtime, no runtime API calls. User state lives entirely in localStorage/Cache Storage; a service worker provides app-shell caching plus a durable, deploy-surviving bucket for offline learning packs.
+- **Directory (abakada.org):** a React 18/19 + Vite SPA, fully prerendered at build time into 1,356 static HTML shells (including all 1,275 tool pages and the translated pages), served by Vercel. All catalog data ships as static JSON (`tools.json`, `learning-paths.json`, `curriculum.json`, four translation files with enforced 996-key parity). No database, no server runtime, no runtime API calls. User state lives entirely in localStorage/Cache Storage; a service worker provides app-shell caching plus a durable, deploy-surviving bucket for offline learning packs.
 - **Toolkit (toolkit.abakada.org):** a React + Vite SPA where the tools themselves execute client-side: Web Crypto for hashing/encryption, hand-written WebAssembly for image filters, vendored Tesseract WASM for OCR, PDF.js and pdf-lib for the PDF suite, all served same-origin so the strict CSP (`connect-src 'self'`) holds. The only server-side components in the entire ecosystem are optional, isolated proxies for Study AI (a Cloudflare Worker or PHP fallback holding the AI API key, with allowlists, size caps, and per-IP rate limits enforced server-side).
 
 ## 15.2 Benefits of the Current Implementation
@@ -989,7 +989,7 @@ Both products share one architectural conviction: **static-first, zero-backend**
 
 ## 15.3 Trade-offs and Risks
 
-- **Curation does not scale automatically.** 1,298 manually reviewed entries with quarterly re-verification is a substantial recurring editorial cost concentrated in a small volunteer team; this is the platform's true scaling constraint (not traffic). Mitigations available: community review workflows via GitHub, link-rot automation (a scheduled checker that flags dead URLs and stale releases would remove the most mechanical share of review labor).
+- **Curation does not scale automatically.** Reviewing 1,275 entries by hand, and doing it again regularly, is a large editorial cost for a small volunteer team, and no entry has a recorded review yet; this is the platform's true scaling constraint (not traffic). Mitigations available: community review workflows via GitHub, link-rot automation (a scheduled checker that flags dead URLs and stale releases would remove the most mechanical share of review labor).
 - **Client-side data is fragile** (see UX recommendation 1); the flip side of the privacy model.
 - **The build's combinatorics grow with the catalog.** Prerendering 1,300+ shells and a sitemap per release is fine today (~2s builds) but is linear in catalog size and language count; at, say, 10,000 tools × 4 languages, the strategy would need revisiting (build sharding or on-demand rendering at the CDN edge).
 - **Bus factor.** Architecture, curation, and deployment knowledge concentrate in a single founder. The excellent README/CONTRIBUTING documentation mitigates this meaningfully, but institutionalizing the editorial process (documented review rubric, multiple maintainers with deploy access) is the key organizational risk item.
@@ -1002,7 +1002,7 @@ The data model is clean and appropriately normalized for a static architecture: 
 
 ## 15.5 Integration Posture
 
-External integration is deliberately minimal: outbound links to 1,298 official project sites (the product itself), Google Analytics as the sole third-party runtime dependency on the directory (anonymized, and consent-gated on the Toolkit), GA4 visitor counts imported hourly by CI rather than fetched client-side (keeping the CSP tight), and the optional AI proxy as the only piece of first-party server logic anywhere, correctly isolated to its own deployable with secrets held server-side. The attack surface is about as small as a two-product web platform can have.
+External integration is deliberately minimal: outbound links to 1,275 official project sites (the product itself), Google Analytics (anonymized IP, no cookies without consent) and a voting badge from appbuildersph.com in the footer as the only third-party runtime dependencies on the directory, GA4 visitor counts imported hourly by CI rather than fetched client-side (keeping the CSP tight), and the optional AI proxy as the only piece of first-party server logic anywhere, correctly isolated to its own deployable with secrets held server-side. The attack surface is about as small as a two-product web platform can have.
 
 ## 15.6 Overall Engineering Verdict
 
@@ -1014,7 +1014,7 @@ The platform makes a coherent set of hard trade-offs (no accounts, no backend, m
 
 ## 16.1 Scope and Sources
 
-This guide documents the ABAKADA platform as of July 2026: the directory at abakada.org (1,298 tools, 45+ categories, 10 learning paths, 4 languages) and the Toolkit at toolkit.abakada.org (90+ on-device tools across 14 categories). It was produced from direct analysis of both products and their public repositories.
+This guide documents the ABAKADA platform as of December 2026: the directory at abakada.org (1,275 tools, 45 categories, 10 learning paths, 4 languages) and the Toolkit at toolkit.abakada.org (90+ on-device tools across 14 categories). It was produced from direct analysis of both products and their public repositories.
 
 ## 16.2 Conventions Used
 

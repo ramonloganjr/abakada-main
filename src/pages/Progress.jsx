@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
 import { useI18n } from '../contexts/I18nContext'
 import { useProfile } from '../hooks/useProfile'
 import { useLiteMode } from '../hooks/useLiteMode'
@@ -7,7 +7,7 @@ import StaticPageLayout from '../components/StaticPageLayout'
 import Icon from '../components/Icon'
 import SEO from '../components/SEO'
 import { getPacks, onChange } from '../lib/progressStore'
-import { removePack, formatBytes } from '../lib/offlinePacks'
+import { removePack, formatBytes, packStatus, totalPackBytes } from '../lib/offlinePacks'
 
 // Dependency-free radar polygon for the skill-domain chart.
 function radarPoint(cx, cy, r, value, index, count) {
@@ -64,12 +64,25 @@ export default function Progress({ toolsData = { tools: [], categories: [] } }) 
 
   useEffect(() => onChange(() => setPacks(getPacks())), [])
 
+  // Packs with files missing from the cache, so the list never claims more than
+  // the device can open.
+  const [incompletePacks, setIncompletePacks] = useState(() => new Set())
+  useEffect(() => {
+    let current = true
+    Promise.all(Object.keys(packs).map(async (id) => [id, await packStatus(id)]))
+      .then((all) => {
+        if (current) setIncompletePacks(new Set(all.filter(([, status]) => status !== 'ready').map(([id]) => id)))
+      })
+      .catch(() => {})
+    return () => { current = false }
+  }, [packs])
+
   const profile = useProfile({ toolkits, tools: toolsData.tools })
   const { liteMode, pref, setPref, auto } = useLiteMode()
 
   const toolkitById = (id) => toolkits.find((tk) => tk.id === id)
   const packEntries = Object.entries(packs)
-  const totalOfflineBytes = packEntries.reduce((n, [, m]) => n + (m.bytes || 0), 0)
+  const totalOfflineBytes = totalPackBytes(packs)
 
   const lvl = profile.level
 
@@ -277,7 +290,12 @@ export default function Progress({ toolsData = { tools: [], categories: [] } }) 
                       return (
                         <li key={id} className="dash-pack">
                           <Icon name={tk?.icon || 'graduation-cap'} collection="ui" size={18} />
-                          <span className="dash-pack__title">{tk?.title || id}</span>
+                          <span className="dash-pack__title">
+                            <Link to={`/learning-paths/${id}`}>{tk?.title || m.title || id}</Link>
+                            {incompletePacks.has(id) && (
+                              <span className="dash-pack__note">{t('learningPaths.offlineIncomplete', 'This download is not complete, so the path will not fully open offline yet.')}</span>
+                            )}
+                          </span>
                           <span className="dash-pack__size">{formatBytes(m.bytes || 0)}</span>
                           <button type="button" className="dash-pack__remove" onClick={() => removePack(id)}>
                             {t('progress.remove', 'Remove')}
