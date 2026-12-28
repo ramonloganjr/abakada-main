@@ -67,6 +67,12 @@ jobs:
       - name: End-to-end tests
         run: npm run test:e2e
 
+      # The dev server answers every address with the app and never starts the
+      # service worker. This suite runs the build from the step above under the
+      # real vercel.json rules: language addresses, 404s, and offline paths.
+      - name: End-to-end tests on the built site
+        run: npm run test:e2e:prod
+
       - name: Upload Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@v7

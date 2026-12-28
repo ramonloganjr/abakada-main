@@ -18,7 +18,16 @@ jobs:
         run: |
           ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
           fail=0
-          for path in "/" "/educators" "/students" "/learning-paths" "/tools/libreoffice" "/sitemap.xml" "/assets/data/tools.json"; do
+          # Every kind of address in every language. The language prefixes are here
+          # because each of these returned a 404 for months while the English
+          # routes, the only ones probed, stayed green.
+          paths="/sitemap.xml /robots.txt /assets/data/tools.json /offline"
+          for lang in "" /tl /ilo /bis /en; do
+            paths="$paths ${lang:-/} $lang/learning-paths $lang/learning-paths/digital-foundations"
+            paths="$paths $lang/tools/libreoffice $lang/educators $lang/students $lang/bookmarks $lang/progress"
+            [ "$lang" = /en ] || paths="$paths /assets/data/translations/$(basename "${lang:-en}").json"
+          done
+          for path in $paths; do
             code="$(curl -s -A "$ua" -o /dev/null -w '%{http_code}' --max-time 25 "https://abakada.org${path}?cb=${GITHUB_RUN_ID}" || echo 000)"
             echo "${path} -> ${code}"
             case "$code" in
