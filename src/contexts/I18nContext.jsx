@@ -39,11 +39,20 @@ export function I18nProvider({ children }) {
   const [translationError, setTranslationError] = useState(false)
   const cacheRef = useRef({})
 
-  // Sync lang with URL on every navigation.
+  // Sync lang with URL on every navigation, and remember it. Arriving on a
+  // language address (a shared link, a search result) is as clear a choice as
+  // using the language menu: without saving it, the next visit to an address
+  // with no prefix fell back to English.
+  //
+  // Keyed on the path alone. setLanguage() changes `lang` a render before the
+  // URL catches up, and re-running this on that render would read the old prefix
+  // back and undo (and now also save over) the choice just made.
   useEffect(() => {
     const fromUrl = langFromPath(location.pathname)
-    if (fromUrl && fromUrl !== lang) setLangState(fromUrl)
-  }, [location.pathname, lang])
+    if (!fromUrl) return
+    setLangState(fromUrl)
+    try { localStorage.setItem(STORAGE_KEY, fromUrl) } catch {}
+  }, [location.pathname])
 
   // Lazy-load: fetch only the active language on demand, cache in a ref so
   // switching back to a previously-loaded language is instant.

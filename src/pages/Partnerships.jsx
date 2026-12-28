@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
 import { useI18n } from '../contexts/I18nContext'
 import StaticPageLayout from '../components/StaticPageLayout'
 import SEO from '../components/SEO'
@@ -47,10 +47,10 @@ const TIERS = [
 
 // Stats — kept in sync with PartnershipDeck.jsx (slide 5).
 const STATS = [
-  { value: '1,000+', labelKey: 'pages.partnerships.statsTools', label: 'Hand-curated Tools' },
-  { value: '45+', labelKey: 'pages.partnerships.statsCategories', label: 'Categories' },
+  { value: '1,000+', labelKey: 'pages.partnerships.statsTools', label: 'Tools Listed' },
+  { value: '45', labelKey: 'pages.partnerships.statsCategories', label: 'Categories' },
   { value: '10', labelKey: 'pages.partnerships.statsPaths', label: 'Learning Pathways' },
-  { value: '4', labelKey: 'pages.partnerships.statsLanguages', label: 'Philippine Languages' },
+  { value: '4', labelKey: 'pages.partnerships.statsLanguages', label: 'Languages' },
 ]
 
 export default function Partnerships() {
@@ -75,7 +75,7 @@ export default function Partnerships() {
                 </svg>
               </div>
               <h2 className="content-block__title">{t('pages.partnerships.whyTitle', 'Why Partner with Abakada?')}</h2>
-              <p className="content-block__text">{t('pages.partnerships.whyText', 'Abakada reaches Filipino students, educators, scholars, and professionals seeking free productivity tools. Partnering with us means supporting digital equity across the Philippines, through a transparent, open-source civic-tech project with no tracking, no accounts, and no paywalls.')}</p>
+              <p className="content-block__text">{t('pages.partnerships.whyText', 'Abakada reaches Filipino students, educators, scholars, and professionals seeking free productivity tools. Partnering with us means supporting digital equity across the Philippines, through a transparent, open-source civic-tech project with no ads, no accounts, and no paywalls.')}</p>
             </div>
             <div className="content-block">
               <div className="content-block__icon">

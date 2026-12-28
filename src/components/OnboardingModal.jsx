@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocalizedNavigate } from '../hooks/useLocalizedNavigate'
 import { useI18n } from '../contexts/I18nContext'
 import { toolkitForRole, setOnboardingRole } from '../lib/onboarding'
 import Icon from './Icon'
@@ -18,7 +18,7 @@ const ROLES = [
 
 export default function OnboardingModal({ onClose }) {
   const { t } = useI18n()
-  const navigate = useNavigate()
+  const navigate = useLocalizedNavigate()
   const dialogRef = useRef(null)
 
   useEffect(() => {

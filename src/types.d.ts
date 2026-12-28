@@ -13,6 +13,7 @@ export interface Tool {
   tags?: string[]
   alternatives_to?: string[]
   web_try_url?: string
+  /** Where the source code can be read. Left out when there is none: never the tool's website. */
   repo_url?: string
   download_url?: string
   /** Google Play listing, for tools shipping an Android app. */
@@ -21,8 +22,20 @@ export interface Tool {
   ios_url?: string
   /** Microsoft Store listing, for tools shipping a packaged Windows app. */
   windows_url?: string
+  /** Newest commit on the repository's main branch, YYYY-MM-DD. Written by scripts/refresh-activity.mjs. */
   last_update?: string
+  /** Date `last_update` was read, YYYY-MM-DD. */
+  updateChecked?: string
+  /** The owner has closed the repository to changes. */
+  archived?: boolean
   is_foss?: boolean
+  /** Price of a tool that is not open source, as read on its official site. */
+  cost?: 'free' | 'partly-paid' | 'paid'
+  /** Date `cost` was read, YYYY-MM-DD. */
+  costChecked?: string
+  /** Date a person last reviewed this record, YYYY-MM-DD. Set with `reviewedBy`. */
+  lastReviewed?: string
+  reviewedBy?: string
   stars?: number
   maturity?: string
   license_type?: string

@@ -1,16 +1,17 @@
 import { useMemo } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
 import { useI18n } from '../contexts/I18nContext'
 import StaticPageLayout from '../components/StaticPageLayout'
 import SEO from '../components/SEO'
+import AccessBadge from '../components/AccessBadge'
 import Icon from '../components/Icon'
 import { buildToolMeta } from '../lib/pageMeta'
 import { isSafeUrl } from '../lib/url'
-import { isFossTool, getAppStoreLinks } from '../lib/catalog'
+import { isFossTool, getAppStoreLinks, toolReview } from '../lib/catalog'
+import { toolDefinition, costAnswer, hasFreeVersion } from '../lib/toolFacts'
 import { getInstallBuckets, formatPlatformList } from '../lib/install'
 import { fillTemplate } from '../lib/template'
-
-const TODAY = new Date().toISOString().slice(0, 10)
 
 // English fallback copy for each install bucket. `t()` overrides these per language;
 // {name} and {platforms} are interpolated at render time. Steps are newline-split.
@@ -34,8 +35,6 @@ const INSTALL_STEPS = {
 
 function buildFAQ(tool) {
   const name = tool.name
-  const isFoss = isFossTool(tool)
-  const license = tool.license || 'an open-source license' // only read on the FOSS branch below
   const platforms = formatPlatformList(tool.platforms) || 'multiple platforms'
   // Named app-store destinations answer "where do I get this?" directly, which
   // is what an assistant or answer engine quotes back for a tool that ships
@@ -49,13 +48,11 @@ function buildFAQ(tool) {
   return [
     {
       q: `What is ${name}?`,
-      a: tool.description || `${name} is a free ${isFoss ? 'open-source ' : ''}tool listed in the Abakada directory.`,
+      a: tool.description || `${name} ${toolDefinition(tool)}`,
     },
     {
       q: `Is ${name} free?`,
-      a: isFoss
-        ? `Yes. ${name} is free and open-source, distributed under ${license}. Abakada only lists tools that are free in both cost and license.`
-        : `Yes. ${name} costs nothing to use. It is closed-source rather than open-source, so its code is not published for inspection. Abakada only lists tools that are free to use.`,
+      a: costAnswer(tool),
     },
     {
       q: `Which platforms does ${name} support?`,
@@ -89,12 +86,12 @@ export default function ToolDetail({ toolsData = { tools: [], categories: [] }, 
     // show a recoverable error instead of a permanent "not found" page.
     if (!hasToolsData) {
       return (
-        <StaticPageLayout breadcrumb={t('common.error', 'Error')} heroTitle="">
+        <StaticPageLayout breadcrumb={t('common.error', 'Error')} heroTitle="" languageNotice={false}>
           <section className="content-section">
             <div className="container">
-              <p>Could not load tool data. Check your connection and try again.</p>
+              <p>{t('common.loadErrorHint', 'Check your connection and try again.')}</p>
               <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>
-                Retry
+                {t('errors.tryAgain', 'Try Again')}
               </button>
             </div>
           </section>
@@ -103,7 +100,7 @@ export default function ToolDetail({ toolsData = { tools: [], categories: [] }, 
     }
 
     return (
-      <StaticPageLayout breadcrumb={t('tools.notFound', 'Tool not found')} heroTitle={t('tools.notFound', 'Tool not found')}>
+      <StaticPageLayout breadcrumb={t('tools.notFound', 'Tool not found')} heroTitle={t('tools.notFound', 'Tool not found')} languageNotice={false}>
         <section className="content-section">
           <div className="container">
             <p>{t('tools.notFoundDesc', 'We could not find that tool. It may have been removed or renamed.')}</p>
@@ -125,7 +122,7 @@ export default function ToolDetail({ toolsData = { tools: [], categories: [] }, 
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   }
-  const lastReviewed = tool.lastReviewed || TODAY
+  const review = toolReview(tool)
   const installBuckets = getInstallBuckets(tool)
   const isFoss = isFossTool(tool)
   const storeLinks = getAppStoreLinks(tool)
@@ -138,27 +135,29 @@ export default function ToolDetail({ toolsData = { tools: [], categories: [] }, 
           <div className="container">
             <article className="tool-detail">
               <header className="tool-detail__header">
-                {/* The license name reads naturally after "distributed under" only
-                    for a real license identifier (MPL-2.0, AGPL-3.0). On the
-                    closed-source records it is a category word ("Proprietary",
-                    "Freeware"), so those say "closed-source" instead and leave the
-                    license itself to the meta list below. */}
                 <p className="tool-detail__definition">
-                  <strong>{tool.name}</strong> is a free, {isFoss ? 'open-source' : 'closed-source'} {tool.category || 'productivity'} tool
-                  {isFoss && tool.license ? ` distributed under ${tool.license}` : ''}. {tool.description || ''}
+                  <strong>{tool.name}</strong> {toolDefinition(tool)} {tool.description || ''}
                 </p>
                 {tool.alternatives_to?.length > 0 && (
                   <p className="tool-detail__alternative">
                     <Icon name="refresh" collection="ui" size={15} />
                     {isFoss
                       ? t('tools.freeAlternativeTo', 'A free, open-source alternative to')
-                      : t('tools.freeAlternativeToClosed', 'A free alternative to')}{' '}
+                      : hasFreeVersion(tool)
+                        ? t('tools.freeAlternativeToClosed', 'A free alternative to')
+                        : t('tools.alternativeTo', 'Alternative to')}{' '}
                     <strong>{tool.alternatives_to.join(', ')}</strong>
                   </p>
                 )}
                 <p className="tool-detail__byline">
-                  <time dateTime={lastReviewed}>Last reviewed {lastReviewed}</time>
-                  {' · Reviewed by Ramon Logan Jr. for Abakada.'}
+                  <AccessBadge tool={tool} className="badge" />
+                  {review
+                    ? (
+                      <time dateTime={review.date}>
+                        {fillTemplate(t('tools.reviewedBy', 'Reviewed by {name} on {date}'), { name: review.by, date: review.date })}
+                      </time>
+                    )
+                    : <span>{t('tools.notReviewed', 'Not yet reviewed')}</span>}
                 </p>
               </header>
 
@@ -222,9 +221,7 @@ export default function ToolDetail({ toolsData = { tools: [], categories: [] }, 
                     )
                   })}
                   <p className="install-guide__note">
-                    {isFoss
-                      ? t('install.safetyNote', 'Always download from the official site linked above. Abakada only lists free, open-source software.')
-                      : t('install.safetyNoteClosed', 'Always download from the official site linked above. Abakada only lists software that is free to use.')}
+                    {t('install.safetyNote', 'Always download from the official site linked above.')}
                   </p>
                 </div>
               </details>
@@ -253,7 +250,7 @@ export default function ToolDetail({ toolsData = { tools: [], categories: [] }, 
               ) : null}
 
               <p className="tool-detail__source">
-                Source: Abakada.org · Last reviewed <time dateTime={lastReviewed}>{lastReviewed}</time>
+                Source: Abakada.org
               </p>
             </article>
           </div>

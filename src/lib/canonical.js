@@ -19,18 +19,43 @@ export function canonicalUrl(pathname = '/', lang = null) {
   return `${SITE_ORIGIN}/${lang}${base}`
 }
 
+// Pages whose body copy exists in English only. Their menus and buttons are
+// translated, but the content itself is not, so they are shown under every
+// language prefix with a notice (see EnglishOnlyNotice) and are never advertised
+// to search engines as translations. Remove an entry once its content is
+// translated in all four languages.
+const ENGLISH_ONLY_PAGES = ['/guide', '/privacy', '/terms', '/glossary', '/official-partners', '/partnership-deck']
+const ENGLISH_ONLY_PREFIXES = ['/tools/', '/learning-paths/']
+
+/**
+ * Does this page have content in every supported language?
+ * Accepts a path with or without a language prefix.
+ */
+export function isTranslated(pathname = '/') {
+  const path = trim(stripLangPrefix(pathname)) || '/'
+  return !ENGLISH_ONLY_PAGES.includes(path) && !ENGLISH_ONLY_PREFIXES.some((p) => path.startsWith(p))
+}
+
+/**
+ * The one address search engines should index for a page in a given language:
+ * its own language address when it is translated, the English one when it is not.
+ */
+export function pageUrl(pathname = '/', lang = DEFAULT_LANG) {
+  const path = stripLangPrefix(pathname)
+  return canonicalUrl(path, isTranslated(path) ? lang : DEFAULT_LANG)
+}
+
+/**
+ * hreflang alternates for a page. Empty for English-only pages: declaring a
+ * Tagalog alternate that serves English text (or, as happened, a 404) is worse
+ * than declaring none.
+ */
 export function hreflangMap(pathname = '/') {
-  const base = trim(pathname || '/')
+  const path = stripLangPrefix(pathname || '/')
+  if (!isTranslated(path)) return {}
   const map = {}
-  for (const lang of LANGS) {
-    if (lang === DEFAULT_LANG) {
-      // Default language uses the canonical URL without any language prefix.
-      map[HREFLANG[lang]] = `${SITE_ORIGIN}${base || '/'}`
-    } else {
-      map[HREFLANG[lang]] = `${SITE_ORIGIN}/${lang}${base || ''}`
-    }
-  }
-  map['x-default'] = `${SITE_ORIGIN}${base || '/'}`
+  for (const lang of LANGS) map[HREFLANG[lang]] = canonicalUrl(path, lang)
+  map['x-default'] = canonicalUrl(path)
   return map
 }
 
@@ -46,4 +71,18 @@ export function stripLangPrefix(pathname = '/') {
   const m = pathname.match(/^\/(en|tl|ilo|bis)(\/.*)?$/)
   if (!m) return pathname
   return m[2] || '/'
+}
+
+/**
+ * Put an in-app path under the active language, so following a link never drops
+ * a reader back into English. External URLs, bare #hash / ?query targets and
+ * paths that already carry a language are returned untouched.
+ */
+export function localizePath(to, lang) {
+  if (typeof to !== 'string' || !to.startsWith('/') || to.startsWith('//')) return to
+  const base = langPrefix(lang)
+  if (!base) return to
+  const [pathname] = to.split(/[?#]/)
+  if (stripLangPrefix(pathname) !== pathname) return to
+  return to === '/' ? base : `${base}${to}`
 }

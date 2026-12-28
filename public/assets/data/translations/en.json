@@ -50,7 +50,7 @@
     },
     "students": {
       "title": "For Students: Free Tools for Schoolwork & Study | Abakada",
-      "description": "Free, open-source tools for Filipino students, for writing, presentations, photos, video, coding, and study. No cost, no account, works offline."
+      "description": "Free, open-source tools for Filipino students, for writing, presentations, photos, video, coding, and study. No account needed, and many work offline."
     },
     "compare": {
       "title": "Compare Open-Source Tools | Abakada",
@@ -132,12 +132,6 @@
       "exploring": "Just exploring",
       "more": "See all options"
     }
-  },
-  "trust": {
-    "ariaLabel": "Trusted by the community and featured in the press",
-    "visitors": "Filipinos served and counting",
-    "featuredIn": "As featured in",
-    "coverageOn": "Read Abakada coverage on"
   },
   "beginnerPicks": {
     "eyebrow": "New to open source?",
@@ -282,12 +276,13 @@
     "googlePlay": "Google Play",
     "appStore": "App Store",
     "microsoftStore": "Microsoft Store",
-    "freeAlternativeToClosed": "A free alternative to"
+    "freeAlternativeToClosed": "A free alternative to",
+    "notReviewed": "Not yet reviewed",
+    "reviewedBy": "Reviewed by {name} on {date}"
   },
   "install": {
     "title": "How to install {name}",
-    "safetyNote": "Always download from the official site linked above. Abakada only lists free, open-source software.",
-    "safetyNoteClosed": "Always download from the official site linked above. Abakada only lists software that is free to use.",
+    "safetyNote": "Always download from the official site linked above.",
     "web": {
       "title": "In your web browser",
       "steps": "No installation needed. {name} runs right in your browser.\nUse the “Visit official site” button above to open it.\nSome web apps offer a free account so you can save your work."
@@ -394,9 +389,7 @@
     "copyright": "Brown and Proud. Show your support by sharing this website.",
     "copyright_line1": "Brown and Proud.",
     "copyright_line2": "Show your support by sharing this website.",
-    "openSource": "100% Open Source",
     "license": "MIT | CC BY 4.0",
-    "badge": "100% Open Source",
     "bookmarks": "Bookmarks",
     "compare": "Compare Tools",
     "learningPaths": "Learning Paths",
@@ -463,12 +456,17 @@
     "all": "All",
     "none": "None",
     "dismiss": "Dismiss",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "englishOnly": "This page's content is only in English for now. Menus and buttons are in your language.",
+    "viewInEnglish": "View in English",
+    "loadError": "Unable to load this page",
+    "loadErrorHint": "Check your connection and try again."
   },
   "health": {
     "active": "Active",
     "stable": "Stable",
     "stale": "Stale",
+    "archived": "Archived",
     "activeTooltip": "Actively maintained",
     "stableTooltip": "In maintenance mode",
     "staleTooltip": "May be unmaintained",
@@ -476,8 +474,11 @@
   },
   "license": {
     "openSource": "Open Source",
-    "freeware": "Freeware",
-    "proprietary": "Proprietary"
+    "sourceAvailable": "Source Available",
+    "free": "Free",
+    "partlyPaid": "Partly Paid",
+    "paid": "Paid",
+    "notOpenSource": "Not Open Source"
   },
   "time": {
     "now": "Now",
@@ -498,9 +499,9 @@
       "ctaByTask": "Find tools by task",
       "trustLabel": "Why students use Abakada",
       "trust": {
-        "free": "100% free",
+        "free": "Free tools",
         "noAccount": "No account needed",
-        "offline": "Works offline"
+        "offline": "Many work offline"
       },
       "goalsTitle": "What do you want to do?",
       "goalsSubtitle": "Pick a task and we’ll show free tools that do the job.",
@@ -542,7 +543,7 @@
       "faqTitle": "Student questions",
       "faq": {
         "q1": "Do I have to pay for anything?",
-        "a1": "No. Every tool here is free and open-source. There are no trials that expire and no hidden fees.",
+        "a1": "Not for the tools on this page: each one has a free version. Some, like Obsidian, also sell extras you do not need for schoolwork. Elsewhere on Abakada, check the label on the tool’s page, because a few tools are partly paid or paid.",
         "q2": "Do I need to make an account?",
         "a2": "No account is needed to use Abakada, and most tools work without signing up. Some optional cloud features may offer a free account.",
         "q3": "Will these work on my phone?",
@@ -551,7 +552,7 @@
         "a4": "Yes. These tools create standard files (documents, images, video) you can submit anywhere, perfect for reports, projects, and presentations."
       },
       "ctaTitle": "Ready to level up?",
-      "ctaText": "Browse the full library, or follow a guided path and earn a certificate.",
+      "ctaText": "Browse the full library, or follow a guided path and keep a record of your practice.",
       "ctaBrowse": "Browse all tools",
       "ctaPaths": "Explore learning paths"
     },
@@ -567,11 +568,11 @@
         },
         "free": {
           "title": "Zero cost, zero licenses",
-          "text": "Every tool is free and open-source. No subscriptions, no license keys, no procurement paperwork."
+          "text": "The classroom tools on this page are free and open source. No subscriptions, no license keys, no procurement paperwork."
         },
         "safe": {
           "title": "Safe for students",
-          "text": "No student accounts and no tracking required. Review our privacy approach anytime."
+          "text": "Students do not need an Abakada account. Google Analytics cookies stay off unless you accept them. Read our privacy policy anytime."
         },
         "hardware": {
           "title": "Runs on modest hardware",
@@ -613,7 +614,7 @@
       "parentSubtitle": "Quick answers to the questions families ask most.",
       "parent": {
         "q1": "Is this software safe for my child?",
-        "a1": "Yes. Every tool is open-source and reviewed before listing, and we link only to official download sites. Open-source code can be publicly inspected, which is one reason schools and governments worldwide trust it.",
+        "a1": "The classroom tools on this page are open source, so anyone can inspect their code, and we link to the official site of each one. A tool’s page shows whether someone at Abakada has reviewed it yet. As with any software, look at it yourself before installing it for a child.",
         "q2": "Does my child need to create an account?",
         "a2": "No. Abakada requires no sign-up, and the tools we highlight for classrooms can be used without creating accounts. Some optional online services may offer a free account to save work.",
         "q3": "Will these run on our home computer?",
@@ -693,23 +694,23 @@
         "q1": "What is Abakada?",
         "a1": "Abakada is a free, curated directory of {count} open-source productivity tools designed specifically for Filipino students, scholars, educators, and professionals. We help bridge the digital divide by providing access to powerful software alternatives that cost nothing.",
         "q2": "Are all the tools really free?",
-        "a2": "Yes. Every tool listed on Abakada is free and open-source. We do not list paid software, freemium-only products, or trialware. If a tool ever changes its license to something proprietary or paid-only, we remove it.",
+        "a2": "Most are. {count} of the {total} tools are open source, so the software is free to use. Every other tool is labelled on its page: source available, free, partly paid, or paid. Where we have not checked the price yet, the page says so.",
         "q3": "What does \"open source\" mean?",
         "a3": "Open-source software has its source code publicly available for anyone to view, modify, and redistribute under a recognized license (e.g., MIT, GPL, Apache, AGPL). This guarantees transparency, security through community review, and freedom from vendor lock-in.",
         "q4": "How do you select tools for the directory?",
-        "a4": "Each tool is reviewed against five criteria: (1) relevance to Filipino learners, (2) project maturity and active maintenance, (3) security posture and license clarity, (4) documentation quality and accessibility, and (5) community adoption. Paid tools, abandoned projects, and AI-generated submissions without human review are rejected.",
+        "a4": "We look at five things: (1) relevance to Filipino learners, (2) project maturity and active maintenance, (3) security posture and license clarity, (4) documentation quality and accessibility, and (5) community adoption. When a person records a review, the tool’s page shows the date and who did it. Until then it says \"Not yet reviewed\".",
         "q5": "Can I use these tools offline?",
-        "a5": "Many tools work fully offline after installation. We indicate platform compatibility (Windows, macOS, Linux, Web, Android, iOS) for every tool so you can find options that match your hardware and connectivity. Abakada itself is a Progressive Web App and works offline once installed.",
+        "a5": "Many tools work fully offline after installation. We indicate platform compatibility (Windows, macOS, Linux, Web, Android, iOS) for every tool so you can find options that match your hardware and connectivity. To use Abakada itself offline, download a learning path from its page: the path and its tool pages then open without a connection.",
         "q6": "Which licenses do you accept?",
-        "a6": "We accept widely recognized OSI-approved licenses (MIT, Apache 2.0, BSD, GPL, LGPL, AGPL, MPL) and Creative Commons licenses for content (CC BY, CC BY-SA). We do not list \"source-available\" tools that restrict commercial use or \"fair source\" tools with non-commercial clauses.",
+        "a6": "A tool is labelled \"Open Source\" when it has a recognized open-source license, such as MIT, Apache 2.0, BSD, GPL, LGPL, AGPL, or MPL. Tools with public code but a license that limits some uses are labelled \"Source Available\". We also list some closed-source tools, and label them too.",
         "q7": "What languages does Abakada support?",
-        "a7": "Abakada is fully translated into English (en), Filipino/Tagalog (tl), Ilokano (ilo), and Bisaya/Cebuano (bis). Tool listings, navigation, and learning paths are all localized. We welcome contributions for additional Philippine languages.",
+        "a7": "The menus, buttons, and main pages are in English (en), Filipino/Tagalog (tl), Ilokano (ilo), and Bisaya/Cebuano (bis). Tool descriptions, learning-path lessons, the guide, the glossary, and the legal pages are in English for now, and each of those pages says so. We welcome contributions for these and for other Philippine languages.",
         "q8": "Is Abakada accessible?",
-        "a8": "Abakada follows WCAG 2.1 AA guidelines: keyboard navigation, semantic landmarks, ARIA labels, sufficient color contrast in both light and dark themes, and screen-reader-friendly markup. Report accessibility issues to hello@abakada.org.",
+        "a8": "We aim for WCAG 2.1 AA. The site supports keyboard navigation, semantic landmarks, ARIA labels, and screen readers. Some text still does not have enough color contrast. Report accessibility issues to hello@abakada.org.",
         "q9": "How does Abakada handle AI training crawlers?",
         "a9": "Abakada blocks AI training crawlers (GPTBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended, PerplexityBot, Bytespider, and others) via robots.txt. We allow real-time search retrievers (Googlebot, Bingbot, DuckDuckBot, Applebot) so users can still discover us via search and AI overviews. Our content is licensed for human readers and downstream open-source integrations, not for opaque LLM training datasets.",
         "q10": "Does Abakada use AI to write content?",
-        "a10": "No. All tool reviews, descriptions, and learning-path content are written and verified by human contributors. AI-generated submissions without explicit human review and disclosure are rejected per our contributing guidelines.",
+        "a10": "Partly. AI assistants have helped with some of the code, text, and translations on this site. People decide what is published. Submissions written by AI need human review and disclosure under our contributing guidelines. If something reads wrong, please tell us through the Contact page.",
         "q11": "How can I contribute?",
         "a11": "Open an issue or pull request on the Abakada GitHub repository (github.com/ramonloganjr/abakada-main). You can suggest new tools, fix outdated information, improve translations, write learning-path content, or contribute code. We also welcome contributions for accessibility, documentation, and design.",
         "q12": "Is Abakada affiliated with any government agency?",
@@ -717,11 +718,11 @@
         "q13": "How is Abakada funded?",
         "a13": "Abakada is currently self-funded by founder Ramon Logan Jr. and runs on volunteer time. We accept in-kind partnerships (hosting credits, FOSS project sponsorships, educational partnerships) but do not accept paid editorial placement.",
         "q14": "Does Abakada use cookies or track me?",
-        "a14": "We use Google Analytics 4 with anonymized IP addresses to understand aggregate usage patterns. No personal data is stored on our servers. We do not run advertising trackers, third-party pixels, or cross-site tracking. See our Privacy Policy for full details.",
+        "a14": "We use Google Analytics 4 with anonymized IP addresses to count visits and see which pages help. It sets no cookies unless you accept. If you decline, Google still receives a basic signal without cookies. We do not run advertising trackers. The footer also loads a small voting badge from appbuildersph.com. See our Privacy Policy for full details.",
         "q15": "How can my school or organization partner with Abakada?",
         "a15": "We partner with schools, NGOs, and FOSS projects in four tiers: Technology, Educational, Content, and Community partners. Email partnerships@abakada.org or visit our Partnerships page to start a conversation.",
         "q16": "How often is the tool directory updated?",
-        "a16": "Tool data is reviewed quarterly at minimum, with high-traffic categories reviewed more frequently. The \"Last reviewed\" date on each tool page reflects the most recent verification. Report broken or outdated entries via the Contact page.",
+        "a16": "There is no fixed schedule. We correct entries when people report them or when we check them ourselves. A tool’s page shows who reviewed it and when, or says \"Not yet reviewed\". Report broken or outdated entries via the Contact page.",
         "q17": "Can I request takedown of a tool listing?",
         "a17": "Maintainers of listed tools can request takedown by emailing hello@abakada.org with proof of ownership. Removal happens within 7 days. Trademark, defamation, or copyright concerns are addressed under the same process.",
         "q18": "Where can I see comparisons between tools?",
@@ -809,13 +810,13 @@
         "deck": "View Partnership Deck"
       },
       "whyTitle": "Why Partner with Abakada?",
-      "whyText": "Abakada reaches Filipino students, educators, scholars, and professionals seeking free productivity tools. Partnering with us means supporting digital equity across the Philippines, through a transparent, open-source civic-tech project with no tracking, no accounts, and no paywalls.",
+      "whyText": "Abakada reaches Filipino students, educators, scholars, and professionals seeking free productivity tools. Partnering with us means supporting digital equity across the Philippines, through a transparent, open-source civic-tech project with no ads, no accounts, and no paywalls.",
       "alignedTitle": "Aligned, Honest Engagements",
       "alignedText": "We welcome partnerships with educational institutions, NGOs, open-source projects, and organizations aligned with our mission of digital equity. Every partnership model below is something we already ship today. No vaporware.",
-      "statsTools": "Hand-curated Tools",
+      "statsTools": "Tools Listed",
       "statsCategories": "Categories",
       "statsPaths": "Learning Pathways",
-      "statsLanguages": "Philippine Languages",
+      "statsLanguages": "Languages",
       "tiersTitle": "Three Honest Engagements",
       "tiersSubtitle": "Pick the model that fits how you want to contribute. None require Abakada to be something it is not.",
       "tier1Title": "Community Supporter",
@@ -852,18 +853,20 @@
     "glossary": {
       "intro": "This glossary defines terms commonly used across Abakada, covering open-source licensing, web standards, search visibility (SEO/AEO/GEO), and accessibility. Each entry is a single authoritative paragraph designed for citation.",
       "attributionTitle": "Attribution",
-      "attributionText": "Source: Abakada.org. These definitions are authored editorially for the Abakada audience and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Last reviewed:"
+      "attributionText": "Source: Abakada.org. These definitions are authored editorially for the Abakada audience and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Last updated:"
     }
   },
   "consent": {
     "label": "Analytics consent",
-    "text": "We use privacy-friendly analytics to see what helps. No ads, and no data is sold. You can decline and everything still works.",
+    "text": "We use Google Analytics to see which pages help. It sets no cookies unless you accept. No ads, and no data is sold. You can decline and everything still works.",
     "accept": "Accept",
     "decline": "Decline"
   },
   "pwa": {
     "install": "Install App",
-    "installAriaLabel": "Install Abakada App"
+    "installAriaLabel": "Install Abakada App",
+    "updateAvailable": "A new version is available.",
+    "update": "Update"
   },
   "bookmark": {
     "add": "Bookmark",
@@ -944,7 +947,7 @@
     "statCuratedPathways": "Curated Pathways",
     "statSkillTracks": "Skill Tracks",
     "statHandsOnStages": "Hands-On Stages",
-    "statVettedTools": "Vetted FOSS Tools",
+    "statVettedTools": "Tools in Our Paths",
     "forYouLabel": "For You",
     "recommendedPathways": "Recommended pathways",
     "allTracks": "All Tracks",
@@ -991,18 +994,18 @@
     "difficultyLabel": "difficulty",
     "printChecklist": "Print Checklist",
     "motivationNudge": "Consistency beats intensity. Even 15 minutes a day will get you there.",
-    "certPathwayMastered": "Pathway mastered!",
-    "certGetDesc": "You've completed every stage. Get your certificate.",
-    "certGetButton": "Get Certificate",
-    "certTitle": "Certificate of Completion",
-    "certAriaLabel": "Certificate of Completion",
+    "certPathwayMastered": "Path finished!",
+    "certGetDesc": "You checked off every stage. Get your record of practice.",
+    "certGetButton": "Get Record",
+    "certTitle": "Record of Practice",
+    "certAriaLabel": "Record of Practice",
     "certNameLabel": "Your name",
     "certNameOptional": "(optional)",
     "certNamePlaceholder": "Enter your name",
     "certPrintButton": "Print / Save as PDF",
     "certClose": "Close",
-    "certThisCertifies": "This certifies that",
-    "certHasCompleted": "has successfully completed",
+    "certThisCertifies": "This records that",
+    "certHasCompleted": "checked off every task in",
     "certFooter": "abakada.org · Free & Open-Source Tools for Filipinos",
     "stepLabel": "Step",
     "stepsWord": "steps",
@@ -1026,7 +1029,12 @@
     "downloading": "Downloading…",
     "removeDownload": "Remove",
     "downloadError": "Some files could not be saved. Check your connection and try again.",
-    "offlineHintSlow": "On a slow connection? Download once on Wi-Fi, then learn anywhere."
+    "offlineHintSlow": "On a slow connection? Download once on Wi-Fi, then learn anywhere.",
+    "offlineSize": "Uses about {download} of data and {storage} of space on this device.",
+    "offlineIncomplete": "This download is not complete, so the path will not fully open offline yet.",
+    "finishDownload": "Finish download",
+    "certSelfReported": "Self-reported by the learner. Abakada has not tested this work.",
+    "certPrintedOn": "Printed on {date}"
   },
   "onboarding": {
     "title": "What best describes you?",
@@ -1089,7 +1097,7 @@
     "impact": {
       "tagline": "Our Impact",
       "title": "Bridging the Digital Divide",
-      "subtitle": "Abakada provides free, verified, and accessible open-source tools to those who need them most. We are more than a directory; we are a platform for opportunity.",
+      "subtitle": "Abakada provides free and accessible open-source tools to those who need them most. We are more than a directory; we are a platform for opportunity.",
       "stats": {
         "tools": "Curated Tools",
         "categories": "Categories",

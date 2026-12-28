@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import { useLocalizedNavigate } from '../hooks/useLocalizedNavigate'
 import { useI18n } from '../contexts/I18nContext'
 import { useSearch } from '../hooks/useSearch'
 import { useLiteMode } from '../hooks/useLiteMode'
@@ -8,12 +9,12 @@ import ToolCard from '../components/ToolCard'
 import ToolModal from '../components/ToolModal'
 import FeaturedCarousel from '../components/FeaturedCarousel'
 import BeginnerPicks from '../components/BeginnerPicks'
-import TrustStrip from '../components/TrustStrip'
 import Pagination from '../components/Pagination'
 import Icon from '../components/Icon'
 import SEO from '../components/SEO'
 import { pageMeta } from '../lib/pageMeta'
 import { fillTemplate } from '../lib/template'
+import { catalogFossCount, CATALOG_FOSS_PERCENT } from '../lib/catalog'
 import { langPrefix } from '../lib/canonical'
 import { getOnboardingRole, setOnboardingRole, toolkitForRole } from '../lib/onboarding'
 
@@ -39,7 +40,7 @@ export default function Home({ toolsData, onCloseNav, onStartOnboarding, onOpenN
   const { t, lang } = useI18n()
   const { liteMode } = useLiteMode()
   const location = useLocation()
-  const navigate = useNavigate()
+  const navigate = useLocalizedNavigate()
   const [page, setPage] = useState(1)
   const [selectedTool, setSelectedTool] = useState(null)
   const [showQuickStart, setShowQuickStart] = useState(() => {
@@ -175,12 +176,12 @@ export default function Home({ toolsData, onCloseNav, onStartOnboarding, onOpenN
                   'hero.definition',
                   'Abakada is a free, curated directory of {count} open-source productivity tools for Filipino students, educators, and professionals. Built by volunteers, no signup required.'
                 ),
-                { count: toolCount }
+                { count: catalogFossCount() }
               )}
             </p>
             <div className="hero__stats">
               <div className="hero__stat">
-                <div className="hero__stat-value">{toolCount}+</div>
+                <div className="hero__stat-value">{toolCount}</div>
                 <div className="hero__stat-label">{t('hero.statsTools', 'Tools')}</div>
               </div>
               <div className="hero__stat">
@@ -188,7 +189,7 @@ export default function Home({ toolsData, onCloseNav, onStartOnboarding, onOpenN
                 <div className="hero__stat-label">{t('hero.statsCategories', 'Categories')}</div>
               </div>
               <div className="hero__stat">
-                <div className="hero__stat-value">100%</div>
+                <div className="hero__stat-value">{CATALOG_FOSS_PERCENT}%</div>
                 <div className="hero__stat-label">{t('hero.statsOpenSource', 'Open Source')}</div>
               </div>
             </div>
@@ -276,9 +277,6 @@ export default function Home({ toolsData, onCloseNav, onStartOnboarding, onOpenN
             </div>
           </section>
         )}
-
-        {/* Social proof, above the fold (review R10.1 / R10.5) */}
-        {!hasQuery && category === 'all' && <TrustStrip />}
 
         {/* Beginner-friendly entry point (review R3.5) */}
         {!hasQuery && category === 'all' && (

@@ -5,6 +5,8 @@ import { defineConfig, devices } from '@playwright/test'
 // open be reused locally instead of spawning a second one.
 export default defineConfig({
   testDir: './e2e',
+  // e2e/prod needs the built site; see playwright.prod.config.js.
+  testIgnore: '**/prod/**',
   timeout: 30_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,

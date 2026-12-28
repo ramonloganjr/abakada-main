@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
 import { useI18n } from '../contexts/I18nContext'
 import StaticPageLayout from '../components/StaticPageLayout'
 import OnboardingModal from '../components/OnboardingModal'
@@ -90,7 +90,8 @@ export default function LearningPaths() {
 
   const totalToolkits = data.toolkits.length
   const totalStages = data.toolkits.reduce((sum, tk) => sum + tk.stages.length, 0)
-  const totalTools = data.toolkits.reduce((sum, tk) => sum + tk.stages.reduce((s, st) => s + st.toolIds.length, 0), 0)
+  // Different tools: many appear in several paths, so adding up the lists overstates it.
+  const totalTools = new Set(data.toolkits.flatMap((tk) => tk.stages.flatMap((st) => st.toolIds))).size
 
   const k12Strands = curriculum.strands.filter(s => s.category === 'k12')
   const chedPrograms = curriculum.strands.filter(s => s.category === 'ched')
@@ -141,7 +142,7 @@ export default function LearningPaths() {
             </div>
             <div className="lp-stat">
               <div className="lp-stat__value">{totalTools}</div>
-              <div className="lp-stat__label">{t('learningPaths.statVettedTools', 'Vetted FOSS Tools')}</div>
+              <div className="lp-stat__label">{t('learningPaths.statVettedTools', 'Tools in Our Paths')}</div>
             </div>
           </div>
 

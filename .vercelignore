@@ -9,7 +9,11 @@
 e2e
 tests
 playwright.config.js
+playwright.prod.config.js
 .lighthouserc.json
+
+# Source of the pitch deck. The build serves the finished PDF from public/.
+scripts/pitch-deck
 
 # Lint config — the build does not lint; CI does.
 eslint.config.js

@@ -1,5 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
+import { useLocalizedNavigate } from '../hooks/useLocalizedNavigate'
 import { useI18n } from '../contexts/I18nContext'
 import StaticPageLayout from '../components/StaticPageLayout'
 import SEO from '../components/SEO'
@@ -24,8 +26,8 @@ const VALUE_PROPS = [
 
 const VALUE_FALLBACK = {
   aligned: ['Curriculum-aligned', 'Mapped to DepEd Senior High School strands, so you can find tools that fit what you already teach.'],
-  free: ['Zero cost, zero licenses', 'Every tool is free and open-source. No subscriptions, no license keys, no procurement paperwork.'],
-  safe: ['Safe for students', 'No student accounts and no tracking required. Review our privacy approach anytime.'],
+  free: ['Zero cost, zero licenses', 'The classroom tools on this page are free and open source. No subscriptions, no license keys, no procurement paperwork.'],
+  safe: ['Safe for students', 'Students do not need an Abakada account. Google Analytics cookies stay off unless you accept them. Read our privacy policy anytime.'],
   hardware: ['Runs on modest hardware', 'Lightweight tools that work on older PCs and offline, built for schools with limited connectivity.'],
 }
 
@@ -37,7 +39,7 @@ const GUIDE_STEPS = [
 ]
 
 const PARENT_FAQ = [
-  ['Is this software safe for my child?', 'Yes. Every tool is open-source and reviewed before listing, and we link only to official download sites. Open-source code can be publicly inspected, which is one reason schools and governments worldwide trust it.'],
+  ['Is this software safe for my child?', 'The classroom tools on this page are open source, so anyone can inspect their code, and we link to the official site of each one. A tool’s page shows whether someone at Abakada has reviewed it yet. As with any software, look at it yourself before installing it for a child.'],
   ['Does my child need to create an account?', 'No. Abakada requires no sign-up, and the tools we highlight for classrooms can be used without creating accounts. Some optional online services may offer a free account to save work.'],
   ['Will these run on our home computer?', 'Almost certainly. We prioritise tools that run on Windows, macOS, and Linux, including older and lower-spec machines, and many work offline.'],
   ['Is Abakada endorsed by DepEd?', 'Abakada is an independent, volunteer-driven project. We align our learning paths to DepEd Senior High School strands for relevance, but we are not an official DepEd program.'],
@@ -45,7 +47,7 @@ const PARENT_FAQ = [
 
 export default function Educators({ toolsData = { tools: [], categories: [] } }) {
   const { t, lang } = useI18n()
-  const navigate = useNavigate()
+  const navigate = useLocalizedNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const [data, setData] = useState({ toolkits: [] })

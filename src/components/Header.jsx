@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import Link from './LocalizedLink'
+import { useLocalizedNavigate } from '../hooks/useLocalizedNavigate'
 import { useTheme } from '../contexts/ThemeContext'
 import { useI18n } from '../contexts/I18nContext'
 import { useSearchInput } from '../contexts/SearchContext'
@@ -16,7 +18,7 @@ export default function Header({ onMenuToggle, navOpen = false }) {
   const { bookmarks } = useBookmarks()
   const { selectedIds } = useComparison()
   const location = useLocation()
-  const navigate = useNavigate()
+  const navigate = useLocalizedNavigate()
   const [langOpen, setLangOpen] = useState(false)
   const langRef = useRef(null)
   const searchInputRef = useRef(null)
@@ -209,6 +211,7 @@ export default function Header({ onMenuToggle, navOpen = false }) {
             <button
               type="button"
               className="lang-selector__btn"
+              aria-label={`${t('accessibility.languageSelect', 'Select language')}: ${langLabels[lang] || 'English'}`}
               aria-haspopup="listbox"
               aria-expanded={langOpen}
               onClick={() => setLangOpen(o => !o)}

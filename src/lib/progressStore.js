@@ -139,7 +139,15 @@ export function getAllProgress() {
    responses (which live in the durable `abakada-packs` Cache Storage bucket).
    --------------------------------------------------------------------------- */
 
-/** @typedef {{ urls: string[], bytes: number, count: number, downloadedAt: string }} PackMeta */
+/**
+ * `format`, `langs`, `complete`, `sizes` and `version` are absent on packs saved
+ * before PACK_FORMAT 2 (see offlinePacks.js), which are treated as incomplete.
+ * @typedef {{
+ *   urls: string[], bytes: number, count: number, downloadedAt: string,
+ *   format?: number, version?: string, title?: string, langs?: string[],
+ *   complete?: boolean, sizes?: Record<string, number>,
+ * }} PackMeta
+ */
 
 /** @returns {Record<string, PackMeta>} */
 export function getPacks() {

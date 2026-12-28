@@ -50,7 +50,7 @@
     },
     "students": {
       "title": "Para sa mga Mag-aaral: Libreng Kagamitan sa Pag-aaral | Abakada",
-      "description": "Libre at open-source na kagamitan para sa mga Pilipinong mag-aaral: pagsulat, presentasyon, larawan, video, coding, at pag-aaral. Walang bayad, gumagana offline."
+      "description": "Libre at open-source na kagamitan para sa mga Pilipinong mag-aaral: pagsulat, presentasyon, larawan, video, coding, at pag-aaral. Marami ang gumagana offline."
     },
     "compare": {
       "title": "Ihambing ang mga Open-Source na Kagamitan | Abakada",
@@ -132,12 +132,6 @@
       "exploring": "Nagbabasa-basa lang",
       "more": "Tingnan lahat ng opsyon"
     }
-  },
-  "trust": {
-    "ariaLabel": "Pinagkakatiwalaan ng komunidad at itinampok sa balita",
-    "visitors": "Pilipinong napaglingkuran at patuloy pang dumarami",
-    "featuredIn": "Itinampok sa",
-    "coverageOn": "Basahin ang ulat tungkol sa Abakada sa"
   },
   "beginnerPicks": {
     "eyebrow": "Bago sa open source?",
@@ -282,12 +276,13 @@
     "googlePlay": "Google Play",
     "appStore": "App Store",
     "microsoftStore": "Microsoft Store",
-    "freeAlternativeToClosed": "Isang libreng alternatibo sa"
+    "freeAlternativeToClosed": "Isang libreng alternatibo sa",
+    "notReviewed": "Hindi pa nasusuri",
+    "reviewedBy": "Sinuri ni {name} noong {date}"
   },
   "install": {
     "title": "Paano i-install ang {name}",
-    "safetyNote": "Palaging mag-download mula sa opisyal na site sa itaas. Tanging libre at open-source na software lang ang nasa Abakada.",
-    "safetyNoteClosed": "Palaging mag-download mula sa opisyal na site sa itaas. Tanging libreng gamitin na software lang ang nasa Abakada.",
+    "safetyNote": "Palaging mag-download mula sa opisyal na site sa itaas.",
     "web": {
       "title": "Sa iyong web browser",
       "steps": "Hindi na kailangang i-install. Tumatakbo ang {name} sa iyong browser.\nGamitin ang “Visit official site” sa itaas para buksan ito.\nMaaaring mag-alok ang ilang web app ng libreng account para ma-save ang iyong trabaho."
@@ -397,9 +392,7 @@
     "copyright": "Brown and Proud. Ipakita ang iyong suporta sa pamamagitan ng pagbabahagi ng website na ito.",
     "copyright_line1": "Brown and Proud.",
     "copyright_line2": "Ipakita ang iyong suporta sa pamamagitan ng pagbabahagi ng website na ito.",
-    "openSource": "100% Open Source",
     "license": "MIT | CC BY 4.0",
-    "badge": "100% Open Source",
     "termsOfUse": "Mga Tuntunin ng Paggamit",
     "officialPartners": "Mga Opisyal na Kasosyo",
     "partnerships": "Pakikipagsosyo",
@@ -463,12 +456,17 @@
     "all": "Lahat",
     "none": "Wala",
     "dismiss": "Isara",
-    "backToTop": "Bumalik sa itaas"
+    "backToTop": "Bumalik sa itaas",
+    "englishOnly": "Sa Ingles pa lang ang nilalaman ng pahinang ito. Nasa Tagalog ang mga menu at button.",
+    "viewInEnglish": "Tingnan sa Ingles",
+    "loadError": "Hindi ma-load ang pahinang ito",
+    "loadErrorHint": "Suriin ang iyong koneksyon at subukang muli."
   },
   "health": {
     "active": "Aktibo",
     "stable": "Matatag",
     "stale": "Luma",
+    "archived": "Naka-archive",
     "activeTooltip": "Aktibong pinapanatili",
     "stableTooltip": "Nasa maintenance mode",
     "staleTooltip": "Maaaring hindi na pinapanatili",
@@ -476,8 +474,11 @@
   },
   "license": {
     "openSource": "Open Source",
-    "freeware": "Freeware",
-    "proprietary": "Proprietary"
+    "sourceAvailable": "Source Available",
+    "free": "Libre",
+    "partlyPaid": "May Bayad ang Ilan",
+    "paid": "May Bayad",
+    "notOpenSource": "Hindi Open Source"
   },
   "time": {
     "now": "Ngayon",
@@ -498,9 +499,9 @@
       "ctaByTask": "Maghanap ng kagamitan ayon sa gawain",
       "trustLabel": "Bakit ginagamit ng mga mag-aaral ang Abakada",
       "trust": {
-        "free": "100% libre",
+        "free": "Libreng kagamitan",
         "noAccount": "Walang kailangang account",
-        "offline": "Gumagana offline"
+        "offline": "Marami ang gumagana offline"
       },
       "goalsTitle": "Ano ang gusto mong gawin?",
       "goalsSubtitle": "Pumili ng gawain at ipapakita namin ang mga libreng kagamitang kayang gawin ito.",
@@ -542,7 +543,7 @@
       "faqTitle": "Mga tanong ng mag-aaral",
       "faq": {
         "q1": "May babayaran ba ako?",
-        "a1": "Wala. Bawat kagamitan dito ay libre at open-source. Walang trial na mag-e-expire at walang nakatagong bayad.",
+        "a1": "Hindi para sa mga kagamitan sa pahinang ito: may libreng bersyon ang bawat isa. Ang ilan, gaya ng Obsidian, ay nagbebenta rin ng mga dagdag na hindi mo kailangan sa gawaing-paaralan. Sa ibang bahagi ng Abakada, tingnan ang label sa pahina ng kagamitan, dahil may iilang may bayad.",
         "q2": "Kailangan ba akong gumawa ng account?",
         "a2": "Walang kailangang account para gamitin ang Abakada, at karamihan ng kagamitan ay gumagana nang walang sign-up. Ang ilang opsyonal na cloud feature ay maaaring mag-alok ng libreng account.",
         "q3": "Gagana ba ito sa telepono ko?",
@@ -551,7 +552,7 @@
         "a4": "Oo. Ang mga kagamitang ito ay gumagawa ng karaniwang file (dokumento, larawan, video) na maipapasa mo kahit saan, perpekto para sa ulat, proyekto, at presentasyon."
       },
       "ctaTitle": "Handa nang mag-level up?",
-      "ctaText": "Tingnan ang buong library, o sumunod sa isang gabay na landas at makakuha ng sertipiko.",
+      "ctaText": "Tingnan ang buong library, o sumunod sa isang gabay na landas at magtabi ng talaan ng iyong pagsasanay.",
       "ctaBrowse": "Tingnan lahat ng kagamitan",
       "ctaPaths": "Tuklasin ang mga learning path"
     },
@@ -567,11 +568,11 @@
         },
         "free": {
           "title": "Walang gastos, walang lisensya",
-          "text": "Bawat kagamitan ay libre at open-source. Walang subscription, walang license key, walang papeles sa procurement."
+          "text": "Libre at open-source ang mga kagamitang pangklase sa pahinang ito. Walang subscription, walang license key, walang papeles sa procurement."
         },
         "safe": {
           "title": "Ligtas para sa mga mag-aaral",
-          "text": "Hindi kailangan ng account ng mag-aaral at walang pagsubaybay. Tingnan ang aming patakaran sa privacy anumang oras."
+          "text": "Hindi kailangan ng mga mag-aaral ng account sa Abakada. Naka-off ang cookies ng Google Analytics hangga’t hindi mo tinatanggap. Basahin ang aming patakaran sa privacy anumang oras."
         },
         "hardware": {
           "title": "Gumagana sa karaniwang hardware",
@@ -613,7 +614,7 @@
       "parentSubtitle": "Mabilisang sagot sa mga karaniwang tanong ng pamilya.",
       "parent": {
         "q1": "Ligtas ba ang software na ito para sa anak ko?",
-        "a1": "Oo. Bawat kagamitan ay open-source at sinusuri bago ilista, at kami ay nagli-link lamang sa mga opisyal na download site. Ang open-source code ay maaaring suriin ng publiko, isa sa mga dahilan kung bakit ito pinagkakatiwalaan ng mga paaralan at gobyerno sa buong mundo.",
+        "a1": "Open-source ang mga kagamitang pangklase sa pahinang ito, kaya maaaring suriin ng sinuman ang code, at nagli-link kami sa opisyal na site ng bawat isa. Ipinapakita ng pahina ng kagamitan kung may sumuri na nito sa Abakada. Gaya ng anumang software, tingnan mo muna ito bago i-install para sa bata.",
         "q2": "Kailangan bang gumawa ng account ang anak ko?",
         "a2": "Hindi. Walang kailangang mag-sign up sa Abakada, at ang mga kagamitang itinatampok namin para sa silid-aralan ay magagamit nang walang account. Ang ilang opsyonal na online na serbisyo ay maaaring mag-alok ng libreng account para ma-save ang gawa.",
         "q3": "Gagana ba ito sa kompyuter namin sa bahay?",
@@ -693,23 +694,23 @@
         "q1": "Ano ang Abakada?",
         "a1": "Ang Abakada ay isang libre at maingat na piniling direktoryo ng {count} open-source na kagamitan sa produktibidad, ginawa para sa mga Pilipinong mag-aaral, iskolar, guro, at propesyonal. Tinutulay namin ang digital divide sa pamamagitan ng pagbibigay ng akses sa malalakas na alternatibong software nang walang bayad.",
         "q2": "Talaga bang libre ang lahat ng kagamitan?",
-        "a2": "Oo. Bawat kagamitang nakalista sa Abakada ay libre at open-source. Hindi kami naglilista ng bayad na software, freemium-only na produkto, o trialware. Kapag pinalitan ng isang kagamitan ang lisensya nito tungo sa proprietary o bayad lamang, tinatanggal namin ito.",
+        "a2": "Karamihan, oo. Open source ang {count} sa {total} kagamitan, kaya libreng gamitin ang software. May label sa sariling pahina ang bawat isa sa iba: source available, libre, may bayad ang ilang bahagi, o may bayad. Kung hindi pa namin nasusuri ang presyo, sinasabi ito sa pahina.",
         "q3": "Ano ang ibig sabihin ng \"open source\"?",
         "a3": "Ang open-source na software ay may source code na bukas sa publiko upang tingnan, baguhin, at muling ipamahagi sa ilalim ng kinikilalang lisensya (hal. MIT, GPL, Apache, AGPL). Tinitiyak nito ang transparency, seguridad sa pamamagitan ng pagsusuri ng komunidad, at kalayaan mula sa vendor lock-in.",
         "q4": "Paano ninyo pinipili ang mga kagamitan para sa direktoryo?",
-        "a4": "Sinusuri ang bawat kagamitan batay sa limang pamantayan: (1) kaugnayan sa mga Pilipinong nag-aaral, (2) katatagan ng proyekto at aktibong pagpapanatili, (3) seguridad at linaw ng lisensya, (4) kalidad ng dokumentasyon at accessibility, at (5) pagtanggap ng komunidad. Tinatanggihan ang mga bayad na kagamitan, inabandonang proyekto, at AI-generated na sumusong walang pagsusuri ng tao.",
+        "a4": "Limang bagay ang tinitingnan namin: (1) kaugnayan sa mga Pilipinong nag-aaral, (2) katatagan ng proyekto at aktibong pagpapanatili, (3) seguridad at linaw ng lisensya, (4) kalidad ng dokumentasyon at accessibility, at (5) pagtanggap ng komunidad. Kapag may nagtala ng pagsusuri, ipinapakita ng pahina ng kagamitan ang petsa at kung sino ang sumuri. Hangga’t wala pa, \"Hindi pa nasusuri\" ang nakalagay.",
         "q5": "Magagamit ko ba ang mga kagamitang ito nang offline?",
-        "a5": "Maraming kagamitan ang gumagana nang buong offline pagkatapos i-install. Ipinapakita namin ang platform compatibility (Windows, macOS, Linux, Web, Android, iOS) para sa bawat kagamitan upang makahanap ka ng akma sa iyong hardware at koneksyon. Ang Abakada mismo ay isang Progressive Web App at gumagana nang offline kapag na-install na.",
+        "a5": "Maraming kagamitan ang gumagana nang buong offline pagkatapos i-install. Ipinapakita namin ang platform compatibility (Windows, macOS, Linux, Web, Android, iOS) para sa bawat kagamitan upang makahanap ka ng akma sa iyong hardware at koneksyon. Para magamit offline ang Abakada mismo, i-download ang isang landas ng pag-aaral mula sa pahina nito: mabubuksan na ang landas at ang mga pahina ng kagamitan nito kahit walang koneksyon.",
         "q6": "Anong mga lisensya ang tinatanggap ninyo?",
-        "a6": "Tinatanggap namin ang malawakang kinikilalang OSI-approved na lisensya (MIT, Apache 2.0, BSD, GPL, LGPL, AGPL, MPL) at mga lisensyang Creative Commons para sa nilalaman (CC BY, CC BY-SA). Hindi kami naglilista ng \"source-available\" na kagamitang naghihigpit sa komersyal na paggamit, o \"fair source\" na may non-commercial na sugnay.",
+        "a6": "May label na \"Open Source\" ang isang kagamitan kapag may kinikilala itong open-source na lisensya, gaya ng MIT, Apache 2.0, BSD, GPL, LGPL, AGPL, o MPL. \"Source Available\" ang label kapag bukas ang code pero nililimitahan ng lisensya ang ilang paggamit. May inililista rin kaming ilang closed-source na kagamitan, at may label din ang mga ito.",
         "q7": "Anong mga wika ang sinusuportahan ng Abakada?",
-        "a7": "Ganap na naisalin ang Abakada sa English (en), Filipino/Tagalog (tl), Ilokano (ilo), at Bisaya/Cebuano (bis). Naisalin ang mga listahan ng kagamitan, nabigasyon, at mga landas ng pag-aaral. Malugod naming tinatanggap ang mga ambag para sa iba pang wikang Pilipino.",
+        "a7": "Nasa English (en), Filipino/Tagalog (tl), Ilokano (ilo), at Bisaya/Cebuano (bis) ang mga menu, button, at pangunahing pahina. Nasa Ingles pa lang ang mga paglalarawan ng kagamitan, mga aralin sa landas ng pag-aaral, ang gabay, ang glossary, at ang mga legal na pahina, at sinasabi ito ng bawat pahina. Malugod naming tinatanggap ang mga ambag para sa mga ito at sa iba pang wikang Pilipino.",
         "q8": "Accessible ba ang Abakada?",
-        "a8": "Sinusunod ng Abakada ang mga patnubay ng WCAG 2.1 AA: nabigasyon gamit ang keyboard, semantic landmarks, ARIA labels, sapat na contrast ng kulay sa maliwanag at madilim na tema, at markup na madaling basahin ng screen reader. Iulat ang mga isyu sa accessibility sa hello@abakada.org.",
+        "a8": "Layunin namin ang WCAG 2.1 AA. Sinusuportahan ng site ang nabigasyon gamit ang keyboard, semantic landmarks, ARIA labels, at mga screen reader. May ilang teksto pa na kulang ang contrast ng kulay. Iulat ang mga isyu sa accessibility sa hello@abakada.org.",
         "q9": "Paano hinaharap ng Abakada ang mga AI training crawler?",
         "a9": "Hinaharangan ng Abakada ang mga AI training crawler (GPTBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended, PerplexityBot, Bytespider, at iba pa) sa pamamagitan ng robots.txt. Pinapayagan namin ang mga real-time na search retriever (Googlebot, Bingbot, DuckDuckBot, Applebot) upang matuklasan pa rin kami sa paghahanap at sa mga AI overview. Ang aming nilalaman ay lisensyado para sa mga mambabasang tao at sa downstream na open-source na integrasyon, hindi para sa malabong LLM training dataset.",
         "q10": "Gumagamit ba ang Abakada ng AI sa pagsulat ng nilalaman?",
-        "a10": "Hindi. Lahat ng pagsusuri, paglalarawan, at nilalaman ng landas ng pag-aaral ay isinulat at bineripika ng mga kontribyutor na tao. Tinatanggihan ang mga AI-generated na sumusong walang tahasang pagsusuri at pagsisiwalat ng tao, ayon sa aming contributing guidelines.",
+        "a10": "Bahagya. Nakatulong ang mga AI assistant sa ilan sa code, teksto, at salin sa site na ito. Mga tao ang nagpapasya kung ano ang ilalathala. Ang mga ambag na isinulat ng AI ay nangangailangan ng pagsusuri at pagsisiwalat ng tao ayon sa aming contributing guidelines. Kung may maling pagkakasulat, sabihin sa amin sa pahina ng Makipag-ugnayan.",
         "q11": "Paano ako makakatulong?",
         "a11": "Magbukas ng issue o pull request sa Abakada GitHub repository (github.com/ramonloganjr/abakada-main). Maaari kang magmungkahi ng bagong kagamitan, magtama ng lumang impormasyon, magpabuti ng mga salin, magsulat ng nilalaman para sa landas ng pag-aaral, o mag-ambag ng code. Malugod din naming tinatanggap ang mga ambag para sa accessibility, dokumentasyon, at disenyo.",
         "q12": "May kaugnayan ba ang Abakada sa anumang ahensya ng gobyerno?",
@@ -717,11 +718,11 @@
         "q13": "Paano pinopondohan ang Abakada?",
         "a13": "Kasalukuyang pinopondohan ang Abakada mismo ng tagapagtatag na si Ramon Logan Jr. at umaandar ito sa oras ng mga boluntaryo. Tumatanggap kami ng in-kind na pakikipagtulungan (hosting credits, sponsorship ng proyektong FOSS, pakikipagtulungang pang-edukasyon) ngunit hindi kami tumatanggap ng bayad na editorial placement.",
         "q14": "Gumagamit ba ang Abakada ng cookies o sinusubaybayan ba ako?",
-        "a14": "Gumagamit kami ng Google Analytics 4 na may anonymized na IP address upang maunawaan ang pangkalahatang gawi ng paggamit. Walang personal na datos na iniimbak sa aming mga server. Hindi kami nagpapatakbo ng advertising tracker, third-party pixel, o cross-site tracking. Tingnan ang aming Patakaran sa Pagkapribado para sa buong detalye.",
+        "a14": "Gumagamit kami ng Google Analytics 4 na may anonymized na IP address para mabilang ang mga pagbisita at makita kung aling mga pahina ang nakakatulong. Wala itong cookies hangga’t hindi ka pumapayag. Kung tatanggi ka, may payak na signal pa ring natatanggap ang Google nang walang cookies. Hindi kami nagpapatakbo ng advertising tracker. May maliit ding voting badge sa footer mula sa appbuildersph.com. Tingnan ang aming Patakaran sa Pagkapribado para sa buong detalye.",
         "q15": "Paano makikipagtulungan ang aking paaralan o organisasyon sa Abakada?",
         "a15": "Nakikipagtulungan kami sa mga paaralan, NGO, at proyektong FOSS sa apat na antas: Teknolohiya, Edukasyon, Nilalaman, at Komunidad. Mag-email sa partnerships@abakada.org o bisitahin ang aming pahina ng Pakikipagsosyo upang magsimula ng usapan.",
         "q16": "Gaano kadalas ina-update ang direktoryo ng kagamitan?",
-        "a16": "Sinusuri ang datos ng kagamitan nang hindi bababa sa tuwing quarter, at mas madalas para sa mga kategoryang mataas ang trapiko. Ang petsang \"Huling sinuri\" sa bawat pahina ng kagamitan ang nagpapakita ng pinakabagong beripikasyon. Iulat ang sira o lumang entry sa pahina ng Makipag-ugnayan.",
+        "a16": "Walang takdang iskedyul. Itinatama namin ang mga entry kapag may nag-ulat o kapag nasuri namin mismo. Ipinapakita ng pahina ng kagamitan kung sino ang sumuri at kailan, o \"Hindi pa nasusuri\". Iulat ang sira o lumang entry sa pahina ng Makipag-ugnayan.",
         "q17": "Maaari ba akong humiling na tanggalin ang isang listahan ng kagamitan?",
         "a17": "Maaaring humiling ng pagtanggal ang mga tagapagpanatili ng nakalistang kagamitan sa pamamagitan ng pag-email sa hello@abakada.org kalakip ang patunay ng pagmamay-ari. Isinasagawa ang pagtanggal sa loob ng 7 araw. Ang mga alalahanin sa trademark, paninirang-puri, o copyright ay tinutugunan sa ilalim ng parehong proseso.",
         "q18": "Saan ko makikita ang paghahambing ng mga kagamitan?",
@@ -809,13 +810,13 @@
         "deck": "Tingnan ang Partnership Deck"
       },
       "whyTitle": "Bakit Makipagsosyo sa Abakada?",
-      "whyText": "Inaabot ng Abakada ang mga estudyante, guro, iskolar, at propesyonal na Pilipino na naghahanap ng libreng mga kagamitan sa produktibidad. Ang pakikipagsosyo sa amin ay pagsuporta sa digital na pagkakapantay-pantay sa buong Pilipinas, sa pamamagitan ng malinaw, open-source na proyekto na walang tracking, walang account, at walang paywall.",
+      "whyText": "Inaabot ng Abakada ang mga estudyante, guro, iskolar, at propesyonal na Pilipino na naghahanap ng libreng mga kagamitan sa produktibidad. Ang pakikipagsosyo sa amin ay pagsuporta sa digital na pagkakapantay-pantay sa buong Pilipinas, sa pamamagitan ng malinaw, open-source na proyekto na walang ads, walang account, at walang paywall.",
       "alignedTitle": "Magkaayon at Tapat na Pakikipag-ugnayan",
       "alignedText": "Tinatanggap namin ang mga pakikipagsosyo sa mga institusyong pang-edukasyon, NGO, mga proyektong open-source, at mga organisasyong kaayon ng aming misyon ng digital na pagkakapantay-pantay. Lahat ng modelo sa ibaba ay isinusulong na namin ngayon. Walang pangako lang.",
-      "statsTools": "Maingat na Pinili ang mga Kagamitan",
+      "statsTools": "Nakalistang Kagamitan",
       "statsCategories": "Mga Kategorya",
       "statsPaths": "Mga Landas ng Pagkatuto",
-      "statsLanguages": "Mga Wikang Pilipino",
+      "statsLanguages": "Mga Wika",
       "tiersTitle": "Tatlong Tapat na Pakikipag-ugnayan",
       "tiersSubtitle": "Pumili ng modelong akma sa kung paano mo nais mag-ambag. Walang isa sa mga ito ang nangangailangan ng Abakada na maging iba.",
       "tier1Title": "Tagasuporta ng Komunidad",
@@ -852,18 +853,20 @@
     "glossary": {
       "intro": "Ang talahuluganang ito ay nagbibigay-kahulugan sa mga terminong karaniwang ginagamit sa Abakada, kabilang ang open-source na lisensya, mga pamantayan sa web, search visibility (SEO/AEO/GEO), at accessibility. Bawat entry ay isang awtoritatibong talata na idinisenyo para sa pagsipi.",
       "attributionTitle": "Pagkilala",
-      "attributionText": "Pinagmulan: Abakada.org. Ang mga kahulugang ito ay isinulat sa pang-editoryal na paraan para sa madla ng Abakada at lisensyado sa ilalim ng Creative Commons Attribution 4.0 International (CC BY 4.0). Huling sinuri:"
+      "attributionText": "Pinagmulan: Abakada.org. Ang mga kahulugang ito ay isinulat sa pang-editoryal na paraan para sa madla ng Abakada at lisensyado sa ilalim ng Creative Commons Attribution 4.0 International (CC BY 4.0). Huling na-update:"
     }
   },
   "consent": {
     "label": "Pahintulot sa analytics",
-    "text": "Gumagamit kami ng privacy-friendly na analytics para makita kung ano ang nakakatulong. Walang ads, at walang datos na ibinebenta. Pwede kang tumanggi at gagana pa rin ang lahat.",
+    "text": "Gumagamit kami ng Google Analytics para makita kung aling mga pahina ang nakakatulong. Wala itong cookies hangga’t hindi ka pumapayag. Walang ads, at walang datos na ibinebenta. Pwede kang tumanggi at gagana pa rin ang lahat.",
     "accept": "Tanggapin",
     "decline": "Tanggihan"
   },
   "pwa": {
     "install": "I-install ang App",
-    "installAriaLabel": "I-install ang Abakada App"
+    "installAriaLabel": "I-install ang Abakada App",
+    "updateAvailable": "May bagong bersyon na.",
+    "update": "I-update"
   },
   "bookmark": {
     "add": "I-bookmark",
@@ -944,7 +947,7 @@
     "statCuratedPathways": "Mga Curated na Landas",
     "statSkillTracks": "Mga Track ng Kasanayan",
     "statHandsOnStages": "Mga Hands-On na Yugto",
-    "statVettedTools": "Mga Beripikadong FOSS Tool",
+    "statVettedTools": "Kagamitan sa mga Landas",
     "forYouLabel": "Para Sa Iyo",
     "recommendedPathways": "Mga inirekomendang landas",
     "allTracks": "Lahat ng Track",
@@ -992,17 +995,17 @@
     "printChecklist": "I-print ang Checklist",
     "motivationNudge": "Mas mabuti ang konsistensya kaysa intensidad. Kahit 15 minuto bawat araw, maaabot mo ang iyong layunin.",
     "certPathwayMastered": "Natapos na ang landas!",
-    "certGetDesc": "Natapos mo na ang bawat yugto. Kunin ang iyong sertipiko.",
-    "certGetButton": "Kunin ang Sertipiko",
-    "certTitle": "Sertipiko ng Pagkumpleto",
-    "certAriaLabel": "Sertipiko ng Pagkumpleto",
+    "certGetDesc": "Namarkahan mo na ang bawat yugto. Kunin ang iyong talaan ng pagsasanay.",
+    "certGetButton": "Kunin ang Talaan",
+    "certTitle": "Talaan ng Pagsasanay",
+    "certAriaLabel": "Talaan ng Pagsasanay",
     "certNameLabel": "Ang iyong pangalan",
     "certNameOptional": "(opsyonal)",
     "certNamePlaceholder": "Ilagay ang iyong pangalan",
     "certPrintButton": "I-print / I-save bilang PDF",
     "certClose": "Isara",
-    "certThisCertifies": "Kinikilala ng sertipikong ito na",
-    "certHasCompleted": "ay matagumpay na natapos ang",
+    "certThisCertifies": "Itinatala nito na si",
+    "certHasCompleted": "ay nakapagmarka ng bawat gawain sa",
     "certFooter": "abakada.org · Mga Libreng Open-Source na Kagamitan para sa mga Pilipino",
     "stepLabel": "Hakbang",
     "stepsWord": "hakbang",
@@ -1026,7 +1029,12 @@
     "downloading": "Dina-download…",
     "removeDownload": "Tanggalin",
     "downloadError": "May mga file na hindi na-save. Suriin ang iyong koneksyon at subukang muli.",
-    "offlineHintSlow": "Mabagal ang koneksyon? I-download minsan sa Wi-Fi, pagkatapos matuto kahit saan."
+    "offlineHintSlow": "Mabagal ang koneksyon? I-download minsan sa Wi-Fi, pagkatapos matuto kahit saan.",
+    "offlineSize": "Gagamit ng mga {download} na data at {storage} na espasyo sa device na ito.",
+    "offlineIncomplete": "Hindi pa kumpleto ang download na ito, kaya hindi pa ganap na mabubuksan offline ang landas.",
+    "finishDownload": "Tapusin ang download",
+    "certSelfReported": "Ang mag-aaral mismo ang nag-ulat nito. Hindi ito sinubok ng Abakada.",
+    "certPrintedOn": "Inilimbag noong {date}"
   },
   "onboarding": {
     "title": "Ano ang pinakamailarawan sa iyo?",
@@ -1089,7 +1097,7 @@
     "impact": {
       "tagline": "Ang Aming Epekto",
       "title": "Pagtulay sa Digital Divide",
-      "subtitle": "Nagbibigay ang Abakada ng libre, beripikado, at abot-kayang open-source na mga kagamitan sa mga nangangailangan nito. Kami ay higit pa sa isang direktoryo; kami ay isang plataporma para sa oportunidad.",
+      "subtitle": "Nagbibigay ang Abakada ng libre at abot-kayang open-source na mga kagamitan sa mga nangangailangan nito. Kami ay higit pa sa isang direktoryo; kami ay isang plataporma para sa oportunidad.",
       "stats": {
         "tools": "Mga Piling Kagamitan",
         "categories": "Mga Kategorya",

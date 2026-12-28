@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>You're Offline | Abakada</title>
+  <meta name="robots" content="noindex" />
+  <title>You're offline | Abakada</title>
+  <!-- Shown by sw.js when there is no connection and the page was never saved.
+       Everything is inline: nothing else can be fetched at that point. -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -16,63 +19,104 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem;
+      padding: 2rem 1.25rem;
       text-align: center;
     }
 
-    .logo {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #107f87;
-      letter-spacing: -0.02em;
-      margin-bottom: 2rem;
-    }
+    .logo { font-size: 1.5rem; font-weight: 700; color: #5fc3ca; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 0.75rem; }
+    p { color: #cbd5e1; max-width: 26rem; line-height: 1.6; margin-bottom: 1.5rem; }
 
-    .icon {
-      font-size: 4rem;
-      margin-bottom: 1.5rem;
-      opacity: 0.8;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-      color: #f1f5f9;
-    }
-
-    p {
-      font-size: 1rem;
-      color: #94a3b8;
-      max-width: 360px;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-    }
-
-    .retry-btn {
-      display: inline-block;
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       padding: 0.625rem 1.5rem;
       background-color: #107f87;
       color: #fff;
-      font-size: 0.9375rem;
+      font: inherit;
       font-weight: 500;
-      border: none;
+      border: 1px solid #107f87;
       border-radius: 0.5rem;
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 0.15s ease;
     }
+    .btn--quiet { background: transparent; border-color: #64748b; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #5fc3ca; outline-offset: 2px; }
 
-    .retry-btn:hover {
-      background-color: #0d6b72;
-    }
+    .saved { width: 100%; max-width: 26rem; margin-top: 2.25rem; text-align: start; }
+    .saved h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .saved ul { list-style: none; border-top: 1px solid #334155; }
+    .saved li { border-bottom: 1px solid #334155; }
+    .saved a { display: block; padding: 0.75rem 0; color: #a5e3e7; }
   </style>
 </head>
 <body>
-  <div class="logo">Abakada</div>
-  <div class="icon">📡</div>
-  <h1>You're offline</h1>
-  <p>It looks like you've lost your internet connection. Check your connection and try again.</p>
-  <button type="button" class="retry-btn" onclick="window.location.reload()">Try again</button>
+  <main>
+    <div class="logo">Abakada</div>
+    <h1 data-t="title">You're offline</h1>
+    <p data-t="body">This page has not been saved on this device. Check your connection and try again.</p>
+    <div class="actions">
+      <button type="button" class="btn" data-t="retry" onclick="window.location.reload()">Try again</button>
+      <a class="btn btn--quiet" id="home" href="/" data-t="home">Go to the home page</a>
+    </div>
+  </main>
+  <section class="saved" id="saved" hidden>
+    <h2 data-t="saved">Saved on this device</h2>
+    <ul id="saved-list"></ul>
+  </section>
+
+  <script>
+    (function () {
+      var COPY = {
+        tl: {
+          title: 'Offline ka',
+          body: 'Hindi pa naka-save ang pahinang ito sa device na ito. Suriin ang iyong koneksyon at subukang muli.',
+          retry: 'Subukan Muli', home: 'Bumalik sa Tahanan', saved: 'Naka-save sa device na ito'
+        },
+        ilo: {
+          title: 'Offline ka',
+          body: 'Saan pay a naidulin daytoy a panid iti daytoy nga aparato. Kitaen ti koneksionmo ket padasem manen.',
+          retry: 'Padasem Manen', home: 'Agsubli iti Pagtaengan', saved: 'Naidulin iti daytoy nga aparato'
+        },
+        bis: {
+          title: 'Offline ka',
+          body: 'Wala pa ma-save kini nga panid niini nga device. Susiha ang imong koneksyon ug sulayi pag-usab.',
+          retry: 'Sulayi Pag-usab', home: 'Balik sa Panimalay', saved: 'Naka-save niini nga device'
+        }
+      }
+      function read(key) { try { return localStorage.getItem(key) } catch (e) { return null } }
+
+      // Same order as the app: the address, then the remembered choice.
+      var fromUrl = location.pathname.match(/^\/(en|tl|ilo|bis)(\/|$)/)
+      var lang = fromUrl ? fromUrl[1] : read('abakada-language')
+      var copy = COPY[lang]
+      if (copy) {
+        document.documentElement.lang = lang === 'bis' ? 'ceb' : lang
+        document.title = copy.title + ' | Abakada'
+        document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = copy[el.dataset.t] })
+      }
+
+      // Learning paths downloaded for offline use (written by progressStore.js).
+      var packs = {}
+      try { packs = JSON.parse(read('abakada_packs') || '{}') || {} } catch (e) { packs = {} }
+      var list = document.getElementById('saved-list')
+      Object.keys(packs).forEach(function (id) {
+        var pack = packs[id]
+        if (!pack || !pack.complete || !pack.langs || !pack.langs.length) return
+        var packLang = pack.langs.indexOf(lang) >= 0 ? lang : pack.langs[0]
+        var link = document.createElement('a')
+        link.href = (packLang === 'en' ? '' : '/' + packLang) + '/learning-paths/' + encodeURIComponent(id)
+        link.textContent = pack.title || id
+        var item = document.createElement('li')
+        item.appendChild(link)
+        list.appendChild(item)
+      })
+      document.getElementById('saved').hidden = !list.children.length
+
+      window.addEventListener('online', function () { location.reload() })
+    })()
+  </script>
 </body>
 </html>

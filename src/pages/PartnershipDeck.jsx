@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
 import { useTheme } from '../contexts/ThemeContext'
 import SEO from '../components/SEO'
 import { pageMeta } from '../lib/pageMeta'
+import { CATALOG_FOSS_PERCENT } from '../lib/catalog'
 import { downloadFile } from '../lib/downloadFile'
 
 const PITCH_DECK_URL = '/assets/doc/Abakada-Impact-Pitch-Deck-2026.pdf'
@@ -657,7 +658,7 @@ export default function PartnershipDeck() {
               A Curated, Free Directory<br />of Open-Source Tools for<br /><span className="deck-accent">Every Filipino Learner</span>
             </h1>
             <p className="deck-lead deck-reveal deck-reveal--d3">
-              Abakada.org is a hand-curated catalog of 1,000+ free and open-source productivity tools, built for Filipino students, educators, scholars, and professionals. No accounts, no paywalls, no tracking.
+              Abakada.org is a catalog of 1,000+ free and open-source productivity tools, built for Filipino students, educators, scholars, and professionals. No accounts, no paywalls, no ads.
             </p>
             <div className="deck-btn-row deck-reveal deck-reveal--d4">
               <button className="deck-btn deck-btn--primary"
@@ -691,12 +692,12 @@ export default function PartnershipDeck() {
               </div>
               <div className="deck-callout deck-reveal deck-reveal--d2">
                 <div className="deck-callout__metric">1,000+</div>
-                <div className="deck-callout__title">Hand-vetted FOSS tools</div>
-                <div className="deck-callout__text">Every tool in the directory is manually verified for licensing, safety, and educational value, across 45+ categories.</div>
+                <div className="deck-callout__title">Open-source tools</div>
+                <div className="deck-callout__text">{CATALOG_FOSS_PERCENT}% of the directory is open source. Every tool is labelled open source, source available, free, partly paid, or paid.</div>
                 <div style={{ height: 1, background: 'var(--border-secondary)', margin: '0.5rem 0' }} />
                 <div className="deck-callout__metric" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}>4 Languages</div>
                 <div className="deck-callout__title">English · Tagalog · Bisaya · Ilokano</div>
-                <div className="deck-callout__text">Built natively in four Philippine languages, not machine-translated. Reaches learners outside the English-only digital majority.</div>
+                <div className="deck-callout__text">The menus and main pages come in all four, so learners are not limited to English-only sites. Tool descriptions and lessons are in English for now.</div>
               </div>
             </div>
           </div>
@@ -709,7 +710,7 @@ export default function PartnershipDeck() {
             <p className="deck-eyebrow deck-reveal">What We Built</p>
             <h2 className="deck-h2 deck-reveal deck-reveal--d1">A Trustworthy Front Door<br />to the <span className="deck-accent">Open-Source World</span>.</h2>
             <p className="deck-lead deck-reveal deck-reveal--d2">
-              Abakada.org is a Progressive Web App that runs anywhere: desktop, mobile, even offline. Four real, shipped features serve different parts of a learner's journey, from first discovery to everyday workflow.
+              Abakada.org is a Progressive Web App that runs on desktop and mobile, with learning paths you can download for offline use. Four real, shipped features serve different parts of a learner's journey, from first discovery to everyday workflow.
             </p>
             <div className="deck-cards deck-cards--4">
               <div className="deck-card deck-reveal deck-reveal--d2">
@@ -719,7 +720,7 @@ export default function PartnershipDeck() {
                   </svg>
                 </div>
                 <h3 className="deck-card__title">Tool Directory</h3>
-                <p className="deck-card__text">1,000+ tools across 45+ categories. Full-text search, platform &amp; tag filters, license badges, project-health signals, direct links to the source.</p>
+                <p className="deck-card__text">1,000+ tools across 45 categories. Full-text search, platform &amp; tag filters, license badges, project-health signals, direct links to the source.</p>
               </div>
               <div className="deck-card deck-reveal deck-reveal--d3">
                 <div className="deck-card__icon">
@@ -745,8 +746,8 @@ export default function PartnershipDeck() {
                     <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
                   </svg>
                 </div>
-                <h3 className="deck-card__title">Offline-First PWA</h3>
-                <p className="deck-card__text">Installable to any device, works offline after first visit, supports 4 Philippine languages. Built for learners on slow or intermittent connections.</p>
+                <h3 className="deck-card__title">Offline Learning Paths</h3>
+                <p className="deck-card__text">Learning paths download with every tool page they need, and open with no connection. The menus and main pages come in 4 languages. Built for learners on slow or intermittent connections.</p>
               </div>
             </div>
           </div>
@@ -766,15 +767,15 @@ export default function PartnershipDeck() {
                 <div className="deck-trust deck-reveal deck-reveal--d3">
                   <div className="deck-trust__item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    100% Open Source
+                    Open-Source Code
                   </div>
                   <div className="deck-trust__item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    No Tracking · No Accounts
+                    No Ads · No Accounts
                   </div>
                   <div className="deck-trust__item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                    Works Offline
+                    Offline Paths
                   </div>
                   <div className="deck-trust__item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -793,7 +794,7 @@ export default function PartnershipDeck() {
                   </svg>
                   <div>
                     <div className="deck-stack__name">Frontend</div>
-                    <div className="deck-stack__detail">React 18 · Vite 5 · React Router · ES2020 · WCAG AA</div>
+                    <div className="deck-stack__detail">React 19 · Vite 8 · React Router 7 · Built toward WCAG 2.1 AA</div>
                   </div>
                 </div>
                 <div className="deck-stack__layer">
@@ -802,7 +803,7 @@ export default function PartnershipDeck() {
                   </svg>
                   <div>
                     <div className="deck-stack__name">Data</div>
-                    <div className="deck-stack__detail">Static JSON catalog · Versioned in Git · Manually curated</div>
+                    <div className="deck-stack__detail">Static JSON catalog · Versioned in Git</div>
                   </div>
                 </div>
                 <div className="deck-stack__layer">
@@ -829,7 +830,7 @@ export default function PartnershipDeck() {
                   </svg>
                   <div>
                     <div className="deck-stack__name">Security &amp; Privacy</div>
-                    <div className="deck-stack__detail">CSP headers · No telemetry · localStorage-only state · No data collection</div>
+                    <div className="deck-stack__detail">CSP headers · Progress stays in the browser · Google Analytics, no cookies without consent</div>
                   </div>
                 </div>
               </div>
@@ -849,10 +850,10 @@ export default function PartnershipDeck() {
             <div className="deck-stats deck-reveal deck-reveal--d3">
               <div>
                 <div className="deck-stat__value">1,000+</div>
-                <div className="deck-stat__label">Hand-curated Tools</div>
+                <div className="deck-stat__label">Tools Listed</div>
               </div>
               <div>
-                <div className="deck-stat__value">45+</div>
+                <div className="deck-stat__value">45</div>
                 <div className="deck-stat__label">Categories</div>
               </div>
               <div>
@@ -861,14 +862,14 @@ export default function PartnershipDeck() {
               </div>
               <div>
                 <div className="deck-stat__value">4</div>
-                <div className="deck-stat__label">Philippine Languages</div>
+                <div className="deck-stat__label">Languages</div>
               </div>
             </div>
             <div className="deck-cards deck-cards--3" style={{ marginTop: '3rem' }}>
               <div className="deck-card deck-reveal deck-reveal--d4">
                 <div className="deck-card__tag">Product</div>
                 <h3 className="deck-card__title">Live in Production</h3>
-                <p className="deck-card__text">abakada.org runs today as an installable PWA. Daily visitor count is tracked transparently via a nightly GitHub Action and shown in the site footer.</p>
+                <p className="deck-card__text">abakada.org runs today as an installable PWA. The visitor count comes from Google Analytics, is refreshed automatically, and is shown in the site footer.</p>
               </div>
               <div className="deck-card deck-reveal deck-reveal--d5">
                 <div className="deck-card__tag">Reach</div>
@@ -878,7 +879,7 @@ export default function PartnershipDeck() {
               <div className="deck-card deck-reveal deck-reveal--d6">
                 <div className="deck-card__tag">Moat</div>
                 <h3 className="deck-card__title">Editorial &amp; Linguistic</h3>
-                <p className="deck-card__text">Every tool is manually vetted for license, safety, and relevance to Filipino learners. Content is authored in four Philippine languages, not auto-translated.</p>
+                <p className="deck-card__text">Tools are chosen and organized for Filipino learners, and the menus and main pages come in English, Filipino, Ilokano, and Cebuano.</p>
               </div>
             </div>
           </div>
@@ -910,7 +911,7 @@ export default function PartnershipDeck() {
                   </svg>
                 </div>
                 <h3 className="deck-card__title">Aligned Brand Story</h3>
-                <p className="deck-card__text">Open-source, multilingual, free-forever, no tracking. Partner with values you'd be proud to defend in any boardroom or town hall.</p>
+                <p className="deck-card__text">Open-source, multilingual, free to use, no ads. Partner with values you'd be proud to defend in any boardroom or town hall.</p>
               </div>
               <div className="deck-card deck-reveal deck-reveal--d4">
                 <div className="deck-card__icon">
@@ -1081,7 +1082,7 @@ export default function PartnershipDeck() {
               <div className="deck-milestone deck-reveal deck-reveal--d2">
                 <div className="deck-milestone__date">Near-Term</div>
                 <div className="deck-milestone__title">Catalog Growth &amp; Curation</div>
-                <div className="deck-milestone__text">Continue vetting and adding open-source tools across the 45+ categories. Target: a steadily growing, hand-verified directory. Quality over quantity.</div>
+                <div className="deck-milestone__text">Record a dated human review for every tool, starting with the ones in learning paths, and keep adding open-source tools. Quality over quantity.</div>
               </div>
               <div className="deck-milestone deck-reveal deck-reveal--d3">
                 <div className="deck-milestone__date">Near-Term</div>

@@ -205,18 +205,22 @@ body.nav-open .nav-overlay {
   z-index: calc(var(--z-sticky) - 1);
   display: flex;
   flex-direction: column;
+  /* Closed = off-canvas AND hidden, so its links leave the tab order too. */
   transform: translateX(-100%);
-  transition: transform var(--transition-base);
+  visibility: hidden;
+  transition: transform var(--transition-base), visibility var(--transition-base);
   overflow: hidden;
 }
 
 body.nav-open .sidebar {
   transform: translateX(0);
+  visibility: visible;
 }
 
 @media (min-width: 1024px) {
   .sidebar {
     transform: translateX(0);
+    visibility: visible;
   }
 }
 
@@ -502,12 +506,12 @@ body.nav-open .sidebar {
 }
 
 /* ==========================================================================
-   Sidebar Collapse Toggle (desktop / tablet only)
+   Sidebar Collapse Toggle (docked menu only, see "Category menu" below)
    ========================================================================== */
 
 /* The toggle button — pinned to the right edge of the sidebar */
 .sidebar__collapse-btn {
-  display: none; /* hidden on mobile */
+  display: none; /* shown only while docked */
   position: absolute;
   top: 50%;
   right: -14px;
@@ -537,27 +541,6 @@ body.nav-open .sidebar {
   color: var(--color-on-accent);
   border-color: var(--accent-primary);
   box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-}
-
-@media (min-width: 1024px) {
-  .sidebar__collapse-btn {
-    display: flex;
-  }
-}
-
-/* Collapsed state — sidebar slides off-screen */
-@media (min-width: 1024px) {
-  body.sidebar-collapsed .sidebar {
-    transform: translateX(-100%);
-  }
-
-  body.sidebar-collapsed .site-main {
-    margin-left: 0;
-  }
-
-  body.sidebar-collapsed .site-footer {
-    margin-left: 0;
-  }
 }
 
 /* Reopen tab — fixed to left edge when sidebar is hidden */
@@ -593,53 +576,58 @@ body.nav-open .sidebar {
   border-color: var(--accent-primary);
 }
 
-@media (min-width: 1024px) {
-  .sidebar__reopen-tab {
+/* ==========================================================================
+   Category menu on non-home pages
+   --------------------------------------------------------------------------
+   It must never cover the page. From 1280px there is room beside it, so it is
+   docked and the content moves over. Below that it is the same drawer phones
+   use, opened from the header's menu button, with a scrim behind it.
+
+   The menu used to lie on top of the page from 768px up until the visitor clicked
+   somewhere else. Content is centred at 1200px, so its left edge sat under the
+   menu in every window narrower than about 1,800px.
+
+   Everything here is scoped to .static-page: the home page keeps its own filter
+   sidebar, docked from 1024px.
+   ========================================================================== */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  body.static-page:not(.nav-open) .sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  body.static-page .menu-toggle {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 1;
-    pointer-events: auto;
+  }
+
+  body.static-page .nav-overlay {
+    display: block;
+  }
+
+  body.static-page.nav-open {
+    overflow: hidden;
   }
 }
 
-/* ==========================================================================
-   Non-home sidebar rail — tablet & desktop (>=768px)
-   --------------------------------------------------------------------------
-   On non-home pages (body.static-page) the category sidebar is an expanded-by-
-   default rail from tablet width up. It overlays the content (static pages keep
-   .site-main margin-left: 0) and is dismissed on outside-click / Escape by the
-   handler in App.jsx, then reopened via the edge tab. Everything here is scoped
-   to .static-page so the homepage keeps its own behavior untouched: a persistent
-   rail at >=1024px and the off-canvas drawer below it. Phones (<768px) fall
-   through to the .nav-open drawer for non-home pages too.
-   ========================================================================== */
-@media (min-width: 768px) {
-  /* Expanded by default */
-  body.static-page .sidebar {
-    transform: translateX(0);
+@media (min-width: 1280px) {
+  body.static-page.sidebar-docked .site-main,
+  body.static-page.sidebar-docked .site-footer {
+    margin-left: var(--sidebar-width);
   }
 
-  /* Collapsed — slide the rail off-canvas */
-  body.static-page.sidebar-collapsed .sidebar {
+  body.static-page:not(.sidebar-docked) .sidebar {
     transform: translateX(-100%);
+    visibility: hidden;
   }
 
-  /* Rail controls replace the mobile hamburger from tablet up */
-  body.static-page .sidebar__collapse-btn {
+  /* The close button sits astride the menu's edge; clipping would halve it. */
+  body.sidebar-docked .sidebar {
+    overflow: visible;
+  }
+
+  /* One control at a time: this button while docked, the edge tab while closed. */
+  body.sidebar-docked .sidebar__collapse-btn {
     display: flex;
-  }
-
-  /* Collapsed: the rail slides off-canvas and takes this button with it. Because
-     the button is pinned at right: -14px it ends up straddling the viewport edge,
-     clipped by the rail's own overflow — invisible and unclickable, yet still in
-     the tab order, still carrying the same "Expand sidebar" name as the reopen
-     tab, and still counted by axe as a pointer target (it failed WCAG 2.2
-     SC 2.5.8 at 28x22px, overlapped by that tab). The reopen tab is the
-     affordance for this state, so drop the button entirely: one control, on
-     screen, at full size. */
-  body.sidebar-collapsed .sidebar__collapse-btn {
-    display: none;
   }
 
   body.static-page .sidebar__reopen-tab {
@@ -649,18 +637,7 @@ body.nav-open .sidebar {
     opacity: 1;
     pointer-events: auto;
   }
-
-  body.static-page .menu-toggle {
-    display: none;
-  }
-
-  /* No dimming overlay for the rail; it only matters if the drawer was left
-     open across a resize past 768px. */
-  body.static-page .nav-overlay {
-    display: none;
-  }
 }
-
 
 /* ==========================================================================
    Main Content Area
@@ -796,6 +773,7 @@ body.nav-open .sidebar {
   border-top: 1px solid var(--border-primary);
   position: relative;
   overflow: hidden;
+  transition: margin-left var(--transition-base); /* in step with .site-main */
 }
 
 /* Accent line at top */

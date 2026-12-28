@@ -9,12 +9,20 @@
 // they are used and have to be stated. Stating them once here keeps the copy in
 // one place, and tests/unit/catalog.test.mjs asserts both against tools.json, so
 // adding a tool without updating them fails CI instead of silently drifting.
-export const CATALOG_TOOL_COUNT = 1298
+export const CATALOG_TOOL_COUNT = 1275
+export const CATALOG_FOSS_COUNT = 1178
 export const CATALOG_CATEGORY_COUNT = 45
 
-// "1,298" — fixed to en-US so the figure is identical in prerendered HTML and in
+// "1,275" — fixed to en-US so the figure is identical in prerendered HTML and in
 // the browser, whatever locale the visitor's runtime defaults to.
 export const catalogToolCount = () => CATALOG_TOOL_COUNT.toLocaleString('en-US')
+
+// Use this one wherever the sentence says "open-source tools": the catalog also
+// lists tools that are not open source, so the full count would overstate it.
+export const catalogFossCount = () => CATALOG_FOSS_COUNT.toLocaleString('en-US')
+
+// Rounded down, so it never claims more than the catalog holds.
+export const CATALOG_FOSS_PERCENT = Math.floor((CATALOG_FOSS_COUNT / CATALOG_TOOL_COUNT) * 100)
 
 // License identifiers that mark a record as free/open-source when the explicit
 // `is_foss` flag is absent. Matched case-insensitively against `license`.
@@ -29,6 +37,81 @@ export function isFossTool(tool) {
   if (tool.is_foss != null) return tool.is_foss === true
   const license = (tool.license || '').toUpperCase()
   return FOSS_LICENSE_HINTS.some((l) => license.includes(l.toUpperCase()))
+}
+
+/**
+ * What a visitor may expect to pay, and under which terms.
+ *
+ * - `open-source`      recognized open-source licence
+ * - `source-available` public code, but the licence limits some uses
+ * - `free`             closed source, no paid version found on the official site
+ * - `partly-paid`      a free version exists; some features or uses cost money
+ * - `paid`             has to be paid for, with a free trial at most
+ * - `unchecked`        not open source, and nobody has checked the price yet
+ *
+ * `cost` is only ever set from the official site, together with the date it was
+ * read (`costChecked`). Without it the answer is "not checked", never a guess.
+ * @typedef {'open-source' | 'source-available' | 'free' | 'partly-paid' | 'paid' | 'unchecked'} ToolAccess
+ */
+
+/** @param {import('../types').Tool | null | undefined} tool @returns {ToolAccess} */
+export function toolAccess(tool) {
+  if (isFossTool(tool)) return 'open-source'
+  if (tool?.cost === 'paid' || tool?.cost === 'partly-paid') return tool.cost
+  if (tool?.license_type === 'Source-available') return 'source-available'
+  if (tool?.cost === 'free') return 'free'
+  return 'unchecked'
+}
+
+/** Translation key and English label for each kind of access. */
+export const ACCESS_LABELS = {
+  'open-source': { key: 'license.openSource', label: 'Open Source' },
+  'source-available': { key: 'license.sourceAvailable', label: 'Source Available' },
+  free: { key: 'license.free', label: 'Free' },
+  'partly-paid': { key: 'license.partlyPaid', label: 'Partly Paid' },
+  paid: { key: 'license.paid', label: 'Paid' },
+  unchecked: { key: 'license.notOpenSource', label: 'Not Open Source' },
+}
+
+/**
+ * The recorded review of a tool, or null when nobody has recorded one. Never
+ * falls back to a date of our own making.
+ * @param {import('../types').Tool | null | undefined} tool
+ * @returns {{ date: string, by: string } | null}
+ */
+export function toolReview(tool) {
+  return tool?.lastReviewed && tool?.reviewedBy ? { date: tool.lastReviewed, by: tool.reviewedBy } : null
+}
+
+const DAY = 24 * 60 * 60 * 1000
+
+// `npm run activity` reads the dates from the repositories. After this long the
+// reading is too old to tell a visitor anything, so the badge goes away. Dates
+// that were typed in once and never read again had the site calling Kdenlive and
+// 556 other tools stale.
+export const ACTIVITY_VALID_DAYS = 120
+
+/**
+ * How recently a tool's code changed, as of the day its repository was last read.
+ *
+ * - `active`    within three months
+ * - `stable`    within a year
+ * - `stale`     longer ago
+ * - `archived`  its owner has closed the repository to changes
+ *
+ * Null when nobody has read the repository, or not recently enough.
+ * @param {import('../types').Tool | null | undefined} tool
+ * @param {number} [now]
+ * @returns {'active' | 'stable' | 'stale' | 'archived' | null}
+ */
+export function projectActivity(tool, now = Date.now()) {
+  if (!tool?.last_update || !tool.updateChecked) return null
+  const checked = Date.parse(tool.updateChecked)
+  if (now - checked > ACTIVITY_VALID_DAYS * DAY) return null
+  if (tool.archived) return 'archived'
+  const months = (checked - Date.parse(tool.last_update)) / DAY / 30
+  if (months < 3) return 'active'
+  return months < 12 ? 'stable' : 'stale'
 }
 
 // App-store destinations a record can carry: the two mobile stores first, then

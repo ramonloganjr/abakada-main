@@ -51,16 +51,11 @@ test('isFossTool falls back to sniffing the licence when the flag is absent', ()
   assert.equal(isFossTool(null), false)
 })
 
-// Everything in the catalog is free to use, which the tool pages state outright:
-// the generated FAQ answers "Is X free?" with yes, and the SoftwareApplication
-// JSON-LD carries an Offer of price 0. Nothing derives those from the record, so
-// a listing with a paid tier silently ships a false claim in the form an answer
-// engine quotes — which is exactly what Aseprite ($20), Pixlr, Emby, Seq and
-// Cat-ha did until they were removed.
-//
-// These licence identifiers are the tell: each one exists to describe a
-// commercial arrangement. A record arriving under any of them has a price
-// attached and does not belong here.
+// Aseprite ($20), Pixlr, Emby, Seq and Cat-ha were removed because they were
+// listed as free and were not. Closed-source tools now carry a `cost` read from
+// the official site, so a price is stated rather than hidden. These identifiers
+// describe a commercial arrangement without saying what it costs, so a record
+// still may not use them.
 test('no record is listed under a licence that implies a paid tier', () => {
   const COMMERCIAL_LICENSES = ['Freemium', 'Commercial', 'EULA', 'Proprietary-Paid']
   const offenders = tools

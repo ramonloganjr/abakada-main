@@ -1,7 +1,7 @@
 // Press / media coverage — single source of truth.
-// Consumed by the Footer "Featured In" strip and the home-page TrustStrip so the
-// two never drift apart. Each entry carries light/dark logo variants because the
-// press logos are flat PNGs that need to flip with the active theme.
+// Consumed by the Footer "Featured In" strip. Each entry carries light/dark logo
+// variants because the press logos are flat PNGs that need to flip with the active
+// theme.
 export const PRESS = [
   {
     name: 'GMA News Online',

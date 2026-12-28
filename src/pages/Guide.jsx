@@ -1,11 +1,11 @@
 import { useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
 import { useI18n } from '../contexts/I18nContext'
 import StaticPageLayout from '../components/StaticPageLayout'
 import SEO from '../components/SEO'
 import Icon from '../components/Icon'
 import { pageMeta } from '../lib/pageMeta'
-import { catalogToolCount, CATALOG_CATEGORY_COUNT } from '../lib/catalog'
+import { catalogFossCount, catalogToolCount, CATALOG_CATEGORY_COUNT } from '../lib/catalog'
 
 const TOOLKIT_URL = 'https://toolkit.abakada.org/'
 
@@ -125,8 +125,8 @@ const SECTIONS = [
             <p>Abakada is a free educational platform for Filipino students, educators, scholars, and professionals. It has two connected parts:</p>
             <ul>
               <li>
-                <strong>The Directory (this site)</strong>: a hand-curated catalog of {catalogToolCount()} free and open-source software
-                tools across {CATALOG_CATEGORY_COUNT}+ categories, organized into guided <Link to="/learning-paths">Learning Paths</Link>.
+                <strong>The Directory (this site)</strong>: a catalog of {catalogToolCount()} software tools across {CATALOG_CATEGORY_COUNT} categories,
+                {' '}{catalogFossCount()} of them open source, organized into guided <Link to="/learning-paths">Learning Paths</Link>.
                 Think of it as a library: it helps you discover, choose, and learn software.
               </li>
               <li>
@@ -158,8 +158,8 @@ const SECTIONS = [
         body: (
           <>
             <p>
-              There is no catch. Every tool listed is free and open-source software: software whose code is public and
-              whose license guarantees it stays free. Abakada itself is an independent, volunteer-driven project with no
+              Abakada is free to use, and most of the tools it lists are open source: their code is public, and what has
+              been released stays free to use. The label on a tool&apos;s page tells you when that is not the case. Abakada itself is an independent, volunteer-driven project with no
               ads and no paid placements, self-funded by its founder and supported by community contributions.
             </p>
             <p>
@@ -227,9 +227,9 @@ const SECTIONS = [
             <p>
               The <Link to="/">home page</Link> is the directory: search, category sidebar, and filters for platform
               (Windows, macOS, Linux, Web, Android, iOS) and tags. Every tool has its own page with a plain-language
-              description, license, related tools, and a &quot;last reviewed&quot; date showing when it was last verified.
+              description, license, related tools, and a label that says whether it is open source, free, partly paid, or paid.
             </p>
-            <p>Every entry is reviewed by a person before listing: for relevance, active maintenance, security and license clarity, documentation, and community adoption.</p>
+            <p>The page also shows who reviewed the entry and when. &quot;Not yet reviewed&quot; means nobody has recorded a review so far.</p>
           </>
         ),
       },
@@ -244,7 +244,7 @@ const SECTIONS = [
               stages, each with objectives, hands-on tasks, and a time estimate. Each stage can also be studied as a paced,
               one-step-at-a-time guided lesson with optional read-aloud audio, including Filipino voice support.
             </p>
-            <p>Finish a path and a printable completion certificate unlocks. Difficulty labels are honest: beginner paths assume nothing.</p>
+            <p>Finish a path and a printable record of practice unlocks. Difficulty labels are honest: beginner paths assume nothing.</p>
           </>
         ),
       },
@@ -396,7 +396,7 @@ const SECTIONS = [
     topics: [
       {
         id: 'complete-a-path',
-        title: 'Follow a Learning Path from start to certificate',
+        title: 'Follow a Learning Path from start to finish',
         search: 'complete path certificate stages finish course workflow steps',
         body: (
           <ol className="guide-steps">
@@ -404,7 +404,7 @@ const SECTIONS = [
             <li>Read the path&apos;s outcomes, then open Stage 1. Work through the tasks and tick each checkbox as you finish it.</li>
             <li>Prefer small steps? Switch any stage to the guided lesson view, with optional read-aloud audio.</li>
             <li>Do one stage per sitting. Your progress ring and streak update as you go.</li>
-            <li>At 100%, your completion certificate unlocks. Print it or save it as a PDF for your portfolio.</li>
+            <li>At 100%, your record of practice unlocks. Print it or save it as a PDF for your portfolio. It lists what you ticked off yourself; it is not a tested qualification.</li>
           </ol>
         ),
       },
@@ -473,13 +473,14 @@ const SECTIONS = [
     topics: [
       {
         id: 'really-free',
-        title: 'Is everything really free? No trials?',
+        title: 'Is every tool really free?',
         search: 'free trial freemium premium cost pay subscription forever',
         body: (
           <p>
-            Yes. The directory lists only free and open-source software: no trials, no freemium-only products, no paid
-            tiers disguised as free. Open-source licenses cannot be revoked, so a listed tool cannot start charging for
-            what is already released. If a project ever relicenses away from open source, it is removed.
+            Most are. {catalogFossCount()} of the {catalogToolCount()} tools are open source, so the software is free to
+            use, and what is already released stays that way. The others carry a different label: Source Available, Free,
+            Partly Paid, or Paid. &quot;Not Open Source&quot; means we have not checked the price yet, so look at the
+            official site first.
           </p>
         ),
       },
@@ -489,9 +490,9 @@ const SECTIONS = [
         search: 'safe security virus malware trust review vetted children',
         body: (
           <p>
-            Every entry is manually reviewed before listing and re-verified on a schedule; each tool page shows its
-            &quot;last reviewed&quot; date. Open-source code is publicly inspectable, which is one reason schools and
-            governments worldwide trust it. Your part: always download from the official links on the tool&apos;s page,
+            We link to each project&apos;s official site, and most of the tools are open source, so anyone can inspect their
+            code. That is not a guarantee. Each tool page shows whether a person has reviewed the entry and when, or says
+            &quot;Not yet reviewed&quot;. Your part: always download from the official links on the tool&apos;s page,
             and keep installed software updated.
           </p>
         ),
@@ -502,8 +503,8 @@ const SECTIONS = [
         search: 'commercial business work company license allowed sell',
         body: (
           <p>
-            Generally yes: recognized open-source licenses permit commercial use, and Abakada deliberately excludes
-            licenses with non-commercial restrictions. The license shown on each tool&apos;s page is the authority. Extra
+            For tools labelled Open Source, yes: recognized open-source licenses permit commercial use. Tools labelled
+            Source Available, Free, or Partly Paid may limit it, so read the license on the official site first. Extra
             obligations (like sharing source code) only activate if you redistribute or modify the software, which rarely
             affects ordinary business use.
           </p>
@@ -515,8 +516,8 @@ const SECTIONS = [
         search: 'dead link shut down abandoned unavailable project gone broken',
         body: (
           <p>
-            The catalog is reviewed quarterly and abandoned projects are removed, so dead links should be rare (report any
-            via <Link to="/contact">Contact</Link>). Open source itself is also resilient: because the code is public,
+            We remove a listing once we learn that a service has closed. If you find a dead link, please report it
+            via <Link to="/contact">Contact</Link>. Open source itself is also resilient: because the code is public,
             important projects that lose their maintainers are typically continued by the community under a new name, and
             the directory lists the successor.
           </p>
@@ -577,7 +578,7 @@ const SECTIONS = [
             <li>Follow the &quot;Start here&quot; path on <Link to="/students">For Students</Link> before anything else.</li>
             <li>Use the Toolkit&apos;s Pomodoro timer, flashcards, and notebook as your daily study kit; they work offline.</li>
             <li>Keep your streak alive with one small task a day rather than weekend cramming.</li>
-            <li>Print or save your completion certificates for your portfolio.</li>
+            <li>Print or save your records of practice for your portfolio.</li>
           </ul>
         ),
       },
@@ -591,7 +592,7 @@ const SECTIONS = [
             <li>Assign one stage per lab session or homework week; the built-in time estimates are realistic.</li>
             <li>Grade with the task checklists: they are concrete and already written.</li>
             <li>Prepare offline packs and pre-downloaded installers before lab sessions.</li>
-            <li>On shared lab computers, have students keep their own evidence (screenshots, printed certificates), since progress stays on each machine.</li>
+            <li>On shared lab computers, have students keep their own evidence (screenshots, printed records of practice), since progress stays on each machine.</li>
           </ul>
         ),
       },
@@ -643,7 +644,7 @@ const SECTIONS = [
             <ul>
               <li>Check you are in the same browser (not incognito) on the same device.</li>
               <li>On shared computers, expect your data to stay on that specific machine.</li>
-              <li>Protect milestones that matter: print certificates and screenshot your dashboard.</li>
+              <li>Protect milestones that matter: print your records of practice and screenshot your dashboard.</li>
             </ul>
           </>
         ),
@@ -654,9 +655,10 @@ const SECTIONS = [
         search: 'offline not working page missing cache no internet error',
         body: (
           <p>
-            Offline access covers pages you have visited before plus anything in a downloaded learning pack. If a page
-            shows the offline screen, it was never cached on this device. Reconnect once, open the page (or download the
-            path as a pack from its page), and it will be available offline afterward.
+            Two things open without a connection: the home page, once you have visited it, and every learning path you
+            have downloaded, including its tool pages. Any other page may show the offline screen, which lists the paths
+            saved on this device. To save one, reconnect, open the path, and press Download for offline. Wait until it
+            says Available offline.
           </p>
         ),
       },
@@ -699,12 +701,12 @@ const SECTIONS = [
       },
       {
         id: 'ts-certificate',
-        title: 'My certificate has not unlocked',
+        title: 'My record of practice has not unlocked',
         search: 'certificate locked 100 percent complete missing unlock',
         body: (
           <p>
-            Certificates unlock at 100% of a path: every task in every stage checked. Open the path and look for a stage
-            with unchecked boxes; the progress ring shows how far along you are. The certificate must also be viewed on
+            It unlocks at 100% of a path: every task in every stage checked. Open the path and look for a stage
+            with unchecked boxes; the progress ring shows how far along you are. It must also be opened on
             the same device and browser where you completed the path.
           </p>
         ),
@@ -760,9 +762,9 @@ const SECTIONS = [
         search: 'updates frequency review quarterly fresh maintained',
         body: (
           <p>
-            Tool data is reviewed at least quarterly, popular categories more often; each tool page shows its last review
-            date. The site itself ships improvements continuously, and this guide is updated alongside the features it
-            documents.
+            There is no fixed schedule for tool data. Entries are corrected when someone reports or checks them, and each
+            tool page shows its last recorded review, or &quot;Not yet reviewed&quot;. This guide is updated alongside the
+            features it documents.
           </p>
         ),
       },

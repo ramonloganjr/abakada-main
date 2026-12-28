@@ -1,8 +1,9 @@
 // Centralized page metadata for SEO/AEO/GEO. All page components import from here.
 // Keep titles ≤ 60 chars (after the " | Abakada" suffix), descriptions ≤ 160 chars.
 
-import { SITE_ORIGIN } from './canonical'
-import { catalogToolCount, CATALOG_CATEGORY_COUNT } from './catalog'
+import { SITE_ORIGIN } from './canonical.js'
+import { catalogFossCount, CATALOG_CATEGORY_COUNT, toolReview } from './catalog.js'
+import { hasFreeVersion, toolDefinition } from './toolFacts.js'
 
 const ORG = {
   '@type': 'Organization',
@@ -33,9 +34,9 @@ const breadcrumb = (items) => ({
 
 export const pageMeta = {
   home: {
-    title: `${catalogToolCount()} Free Open-Source Tools for Filipino Students & Educators`,
+    title: `${catalogFossCount()} Free Open-Source Tools for Filipino Students & Educators`,
     description:
-      `Abakada is a free, curated directory of ${catalogToolCount()} open-source productivity tools for Filipino students, educators, and professionals. Browse ${CATALOG_CATEGORY_COUNT}+ categories.`,
+      `Abakada is a free, curated directory of ${catalogFossCount()} open-source productivity tools for Filipino students, educators, and professionals. Browse ${CATALOG_CATEGORY_COUNT} categories.`,
     pathname: '/',
     jsonLd: breadcrumb([{ name: 'Home', path: '/' }]),
   },
@@ -172,7 +173,7 @@ export const pageMeta = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: [
-          ['Is this software safe for my child?', 'Yes. Every tool is open-source and reviewed before listing, and we link only to official download sites. Open-source code can be publicly inspected, which is one reason schools and governments worldwide trust it.'],
+          ['Is this software safe for my child?', 'The classroom tools on this page are open source, so anyone can inspect their code, and we link to the official site of each one. A tool’s page shows whether someone at Abakada has reviewed it yet. As with any software, look at it yourself before installing it for a child.'],
           ['Does my child need to create an account?', 'No. Abakada requires no sign-up, and the tools we highlight for classrooms can be used without creating accounts. Some optional online services may offer a free account to save work.'],
           ['Will these run on our home computer?', 'Almost certainly. We prioritise tools that run on Windows, macOS, and Linux, including older and lower-spec machines, and many work offline.'],
           ['Is Abakada endorsed by DepEd?', 'Abakada is an independent, volunteer-driven project. We align our learning paths to DepEd Senior High School strands for relevance, but we are not an official DepEd program.'],
@@ -188,7 +189,7 @@ export const pageMeta = {
   students: {
     title: 'For Students: Free Tools for Schoolwork & Study',
     description:
-      'Free, open-source tools for Filipino students, for writing, presentations, photos, video, coding, and study. No cost, no account, works offline.',
+      'Free, open-source tools for Filipino students, for writing, presentations, photos, video, coding, and study. No account needed, and many work offline.',
     pathname: '/students',
     jsonLd: [
       breadcrumb([
@@ -209,7 +210,7 @@ export const pageMeta = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: [
-          ['Do I have to pay for anything?', 'No. Every tool here is free and open-source. There are no trials that expire and no hidden fees.'],
+          ['Do I have to pay for anything?', 'Not for the tools on this page: each one has a free version. Some, like Obsidian, also sell extras you do not need for schoolwork. Elsewhere on Abakada, check the label on the tool’s page, because a few tools are partly paid or paid.'],
           ['Do I need to make an account?', 'No account is needed to use Abakada, and most tools work without signing up. Some optional cloud features may offer a free account.'],
           ['Will these work on my phone?', 'Many do, and some are phone-first. Each tool page lists the platforms it supports. Look for Android or iOS.'],
           ['Can I use these for schoolwork?', 'Yes. These tools create standard files (documents, images, video) you can submit anywhere, perfect for reports, projects, and presentations.'],
@@ -334,9 +335,10 @@ export const buildToolMeta = (tool) => {
   const tagline = tool.tagline || ''
   const description =
     tool.description?.slice(0, 158) ||
-    `${name}: ${tagline}. Free, open-source ${tool.category || 'productivity'} tool reviewed by Abakada.`
+    `${name} ${toolDefinition(tool)}`.slice(0, 158)
+  const review = toolReview(tool)
   return {
-    title: `${name}: ${tagline || 'Free Open-Source Tool'}`,
+    title: tagline ? `${name}: ${tagline}` : name,
     description,
     pathname: `/tools/${tool.id}`,
     jsonLd: [
@@ -353,13 +355,16 @@ export const buildToolMeta = (tool) => {
         url: tool.url || `${SITE_ORIGIN}/tools/${tool.id}`,
         applicationCategory: tool.category || 'Utilities',
         operatingSystem: Array.isArray(tool.platforms) ? tool.platforms.join(', ') : tool.platforms || 'Cross-platform',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        // Only claim a price of 0 or a review when the record supports it.
+        ...(hasFreeVersion(tool) && { offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }),
         license: tool.license || '',
-        review: {
-          '@type': 'Review',
-          author: personFounder,
-          datePublished: tool.lastReviewed || new Date().toISOString().slice(0, 10),
-        },
+        ...(review && {
+          review: {
+            '@type': 'Review',
+            author: { '@type': 'Person', name: review.by },
+            datePublished: review.date,
+          },
+        }),
         publisher: ORG,
       },
     ],

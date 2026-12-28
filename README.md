@@ -3,7 +3,7 @@
 
   <h1>Abakada.org</h1>
 
-  <p>A curated, multilingual directory of 1,298 free and open-source productivity tools<br/>for Filipino students, educators, scholars, and professionals.</p>
+  <p>A multilingual directory of 1,275 productivity tools, 1,178 of them open source,<br/>for Filipino students, educators, scholars, and professionals.</p>
 
   <p>
     <a href="https://www.gmanetwork.com/news/pinoyabroad/dispatch/989216/ofw-developersoftware-hub-filipino-students/story/"><img src="https://img.shields.io/badge/Featured%20In-GMA%20News%20Online-107f87?style=flat-square" alt="GMA News Online" /></a>
@@ -22,7 +22,7 @@
   </p>
 
   <p>
-    Built as a Progressive Web App with offline support, four Philippine languages,<br/>
+    Built as a Progressive Web App with offline support, four languages,<br/>
     static-site prerendering, and zero backend dependencies.
   </p>
 </div>
@@ -55,19 +55,19 @@
 
 ## Overview
 
-Abakada.org is a static, hand-curated catalog of free and open-source software for Filipino learners. Every tool is manually verified for licensing, safety, and educational value. The site is a fully prerendered React Progressive Web App that ships as a folder of static files. No backend, no database, no user accounts, no telemetry.
+Abakada.org is a static catalog of mostly free and open-source software for Filipino learners. Every tool is labelled open source, source available, free, partly paid, or paid, and its page says whether a person has reviewed it yet. The site is a fully prerendered React Progressive Web App that ships as a folder of static files. No backend, no database, no user accounts. Google Analytics sets no cookies without consent.
 
 | Metric | Value |
 |:---|:---|
-| Tools | 1,298 (manually curated) |
-| Categories | 45+ |
+| Tools | 1,275 (1,178 open source) |
+| Categories | 45 |
 | Learning paths | 10 |
-| Languages | 4 (English, Tagalog, Ilokano, Bisaya) — 983 keys each, full parity |
-| Prerendered HTML routes | 1,367 (59 static pages across 4 locales + 10 toolkits + 1,298 tools) |
+| Languages | 4 (English, Tagalog, Ilokano, Bisaya) — 996 keys each, full parity |
+| Prerendered HTML routes | 1,356 (71 static pages across 4 locales + 10 toolkits + 1,275 tools) |
 | Offline | Full PWA + on-demand downloadable learning packs |
 | Backend | None |
 | User accounts | None (progress, bookmarks, and profile live in `localStorage`) |
-| Tracking | None (Google Analytics is the only signal, anonymized IP) |
+| Tracking | Google Analytics 4: no cookies until the visitor accepts, anonymized IP. No ads |
 
 ---
 
@@ -133,7 +133,9 @@ Abakada.org is a static, hand-curated catalog of free and open-source software f
 <summary><b>Tool Directory</b></summary>
 <br/>
 
-- 1,298 free and open-source tools across 45+ categories
+- 1,275 tools across 45 categories, 1,178 of them open source
+- Every tool labelled Open Source, Source Available, Free, Partly Paid, Paid, or Not Open Source (price not checked yet)
+- Review date and reviewer shown when recorded, "Not yet reviewed" otherwise
 - Category-based filtering with sidebar navigation
 - Full-text search with debounce and result highlighting
 - **Real-time synchronized search**: the header and sidebar search bars share a single source of truth (`SearchContext`) — typing into or clearing either bar mirrors to the other instantly, with no submit or page reload required
@@ -168,7 +170,7 @@ Abakada.org is a static, hand-curated catalog of free and open-source software f
 - Dedicated detail page per toolkit with stage-based accordion structure
 - Hands-on task checklists per stage, persisted in `localStorage`
 - Curriculum alignment section: DepEd K-12 and CHED framework tags displayed per toolkit
-- `<CompletionCertificate />` component unlocked at 100% progress, printable/PDF-saveable
+- `<CompletionCertificate />`: a self-reported Record of Practice, unlocked at 100% progress, printable/PDF-saveable
 - Full i18n coverage: all UI strings in LearningPaths, LearningPathDetail, CompletionCertificate and the OnboardingModal are wired through `t()` across all four languages
 - JSON-LD `Course` structured data per toolkit
 
@@ -190,9 +192,9 @@ Abakada.org is a static, hand-curated catalog of free and open-source software f
 <summary><b>Offline Learning Packs</b></summary>
 <br/>
 
-- "Download for offline" on every learning path caches the entire pathway — its page shell, every recommended tool's detail shell, and the shared catalog/curriculum/translation data — into a **dedicated, durable Cache Storage bucket** (`abakada-packs`)
+- "Download for offline" on every learning path saves everything the pathway needs — the app's scripts and styles, the path, every recommended tool, and the shared catalog/curriculum/translation data — into a **dedicated, durable Cache Storage bucket** (`abakada-packs`)
 - The service worker is taught **never to purge** this bucket on deploy (unlike the versioned app-shell cache), so a downloaded pathway survives new releases
-- Estimated download size shown up front (it matters on 2G); resilient per-asset download (one failed file never fails the pack); live progress; one-tap removal
+- Estimated download size shown up front (it matters on 2G); "Available offline" appears only after every file has been saved and checked, and an interrupted download can be finished later; live progress; one-tap removal
 - Designed for rural / unreliable-connectivity learners: download once on Wi-Fi, then study with no signal
 - Managed from the Progress dashboard (list, total size, remove)
 
@@ -290,9 +292,10 @@ Abakada.org is a static, hand-curated catalog of free and open-source software f
   - Content & Editorial Partner: for educators, publishers, FOSS projects
   - Infrastructure Sponsor: for hosting/financial sponsors
 - All three tiers rendered with identical visual weight, no "Recommended" badge or highlight on any tier
-- Includes the same impact stats shown in the deck (1,298 tools · 45+ categories · 10 paths · 4 languages)
+- Includes the same impact stats shown in the deck (1,275 tools · 45 categories · 10 paths · 4 languages)
 - **Partnership Deck** (`/partnership-deck`): 10-slide scroll-snap presentation with reveal-on-scroll animation, shared visual language and identical email CTA (`partnerships@abakada.org`) with the partnerships page; tier cards are visually equal with no featured/recommended callout
 - **Download Pitch Deck**: dedicated download button on the CTA slide (slide 10) allowing users to directly download `Abakada-Impact-Pitch-Deck-2026.pdf` from `/assets/doc/`
+- **Pitch deck PDF**: do not edit the PDF. Change the text in `scripts/pitch-deck/slides.mjs`, then run `npm run build` and `npm run deck`. The numbers come from the site's data, the pictures from the built site, and the colors and type from its stylesheets. The script stops if anything on a slide does not fit
 
 </details>
 
@@ -301,7 +304,7 @@ Abakada.org is a static, hand-curated catalog of free and open-source software f
 <br/>
 
 - Service Worker with cache-first, network-first, and stale-while-revalidate strategies
-- Full offline support with custom offline fallback page
+- Offline: the home page after a first visit, every downloaded learning path, and a fallback page in four languages that lists the paths saved on the device
 - App-shell pre-cache on install
 - **Two cache buckets**: a versioned app-shell cache (rotated each deploy) and a **durable `abakada-packs` bucket** for user-downloaded Offline Learning Packs that is never purged on release
 - `CACHE_NAME` is **auto-versioned at build time** from the content-hashed asset fingerprints (`scripts/version-sw.mjs`), so a deploy can never ship a stale shell — no manual bump required
@@ -320,13 +323,14 @@ Abakada.org is a static, hand-curated catalog of free and open-source software f
 - Language switcher in header
 - URL-prefixed routes per language (`/`, `/tl`, `/ilo`, `/bis`, `/en`)
 - Translation files stored at `public/assets/data/translations/{en,tl,ilo,bis}.json`
-- **983 translation keys per language with full key parity** across all four files (enforced by the `i18n-parity` unit test; zero missing keys, zero English leakage)
-- Full coverage of the newest modules — the Progress dashboard, guided micro-lessons, offline-pack UI, and Lite mode — translated natively, not machine-translated
+- **996 translation keys per language with full key parity** across all four files (enforced by the `i18n-parity` unit test; zero missing keys, zero English leakage)
+- Full coverage of the newest modules — the Progress dashboard, guided micro-lessons, offline-pack UI, and Lite mode
 - Brand/proper nouns and standard PH tech terms (Windows, GitHub, MIT, "API Development", "XP") are deliberately kept in English
 - Complete Learning Paths module i18n: all UI strings in `LearningPaths.jsx`, `LearningPathDetail.jsx`, `CompletionCertificate.jsx`, and `OnboardingModal.jsx` wired through `t()`, no hardcoded English strings remain in the module
 - New `learningPaths.*` keys include: difficulty labels, stats row, filter UI (tracks, levels, curriculum strands), DepEd/CHED authority labels, progress ring, stage body section headings, milestone messages, motivational nudge, certificate strings, and all 9 onboarding role labels
 - `<html lang>` attribute syncs on language change (BIS maps to BCP-47 `ceb`)
-- Native authoring: no machine translation
+- Ilokano and Bisaya wording still needs review by native speakers; some text was drafted with AI assistance
+- Tool, learning-path, guide, glossary, and legal pages have English bodies: at a language address they show a notice in that language, are marked `noindex`, and stay out of the sitemap
 - Smooth opacity transition on language change
 
 </details>
@@ -406,29 +410,29 @@ Abakada.org is a static, hand-curated catalog of free and open-source software f
 
 ## Pages & Routing
 
-Public routes are prerendered at build time and lazy-loaded via `React.lazy`. Each route also serves under language prefixes (`/tl`, `/ilo`, `/bis`, `/en`). On desktop, the global sidebar is an **intelligent auto-hide rail**: collapsed by default, it dismisses when you interact with the main content or press `Escape`; on mobile it is an off-canvas drawer with a scrim.
+Public routes are prerendered at build time and lazy-loaded via `React.lazy`. Each route also serves under language prefixes (`/tl`, `/ilo`, `/bis`, `/en`). The category menu never covers a page. From 1280px wide it is docked and the page moves over to make room; a button on its edge closes it, and it stays closed while you move between pages. Below 1280px it is an off-canvas drawer with a scrim, opened from the header's menu button and closed by `Escape`, the scrim, or picking a link.
 
 | Route | Description | Sidebar |
 |:---|:---|:---:|
 | `/` | Home: directory with search, filters, featured carousel | Inline filter sidebar |
-| `/tools/:id` | Per-tool detail page with FAQ, related tools, structured data | Auto-hide |
-| `/learning-paths` | Learning path index | Auto-hide |
-| `/learning-paths/:id` | Learning path detail with guided micro-lessons + offline download | Auto-hide |
-| `/educators` | DepEd/CHED curriculum browser, classroom kit, parent FAQ | Auto-hide |
-| `/students` | Goal-based tool finder, student paths, study tips | Auto-hide |
-| `/progress` | Learner profile: level, streak, badges, competency radar, downloads (`noindex`, not prerendered) | Auto-hide |
-| `/bookmarks` | Saved tools | Auto-hide |
-| `/compare` | Compare up to 4 tools | Auto-hide |
-| `/glossary` | 31-entry glossary in 10 sections | Auto-hide |
-| `/about` | About Abakada | Auto-hide |
-| `/contact` | Contact page | Auto-hide |
-| `/faq` | Frequently Asked Questions | Auto-hide |
-| `/privacy` | Privacy Policy | Auto-hide |
-| `/terms` | Terms of Use | Auto-hide |
-| `/partnerships` | Partnership tiers and stats | Auto-hide |
+| `/tools/:id` | Per-tool detail page with FAQ, related tools, structured data | Category menu |
+| `/learning-paths` | Learning path index | Category menu |
+| `/learning-paths/:id` | Learning path detail with guided micro-lessons + offline download | Category menu |
+| `/educators` | DepEd/CHED curriculum browser, classroom kit, parent FAQ | Category menu |
+| `/students` | Goal-based tool finder, student paths, study tips | Category menu |
+| `/progress` | Learner profile: level, streak, badges, competency radar, downloads (`noindex`, not prerendered) | Category menu |
+| `/bookmarks` | Saved tools | Category menu |
+| `/compare` | Compare up to 4 tools | Category menu |
+| `/glossary` | 31-entry glossary in 10 sections | Category menu |
+| `/about` | About Abakada | Category menu |
+| `/contact` | Contact page | Category menu |
+| `/faq` | Frequently Asked Questions | Category menu |
+| `/privacy` | Privacy Policy | Category menu |
+| `/terms` | Terms of Use | Category menu |
+| `/partnerships` | Partnership tiers and stats | Category menu |
 | `/partnership-deck` | 10-slide presentation | Hidden |
-| `/official-partners` | Official partner logos: BetterGov PH, Vaultera Labs, ElevenLabs | Auto-hide |
-| `/sitemap` | HTML sitemap: all pages, features, and categories, plus an **External Resources** section (Abakada Toolkit, GitHub, OSI) | Auto-hide |
+| `/official-partners` | Official partner logos: BetterGov PH, Vaultera Labs, ElevenLabs | Category menu |
+| `/sitemap` | HTML sitemap: all pages, features, and categories, plus an **External Resources** section (Abakada Toolkit, GitHub, OSI) | Category menu |
 
 > The `<html lang>` attribute, `og:locale`, and `hreflang` alternates update automatically per route and language.
 
@@ -444,7 +448,7 @@ public/assets/data/translations/
 └── bis.json   Bisaya / Cebuano (BCP-47: ceb)
 ```
 
-- **983 keys per language** with verified parity across all four files
+- **996 keys per language** with verified parity across all four files
 - Top-level groups: `meta`, `languages`, `nav`, `hero`, `home`, `trust`, `beginnerPicks`, `groups`, `categories`, `categoryDescriptions`, `tools`, `install`, `featured`, `platforms`, `search`, `filters`, `pagination`, `theme`, `footer`, `accessibility`, `common`, `health`, `license`, `time`, `pages`, `consent`, `pwa`, `bookmark`, `compare`, `learningPaths`, `onboarding`, `cta`, `breadcrumb`, `errors`, `deck`, `bookmarks`, `glossary`, `progress`
 - Dynamic-prefix lookups: `groups.${id}`, `categories.${id}`, `learningPaths.role.${id}`, `learningPaths.${difficulty}`, `progress.level.${name}`, `progress.badge.${id}`
 - The home `Toolkit` spotlight and footer `Toolkit` banner are localized via `home.toolkit.*` and `footer.toolkit*`
@@ -490,8 +494,8 @@ The site is built for traditional search engines (SEO), generative answer engine
 **Crawler-aware delivery:**
 
 - `sitemap.xml` regenerated on every build via `scripts/refresh-sitemap.js`
-  - 1,324 URLs total: 15 static + 1 external (the Abakada Toolkit companion app) + 10 toolkits + 1,298 tools (the `noindex` `/progress` and `/bookmarks` are intentionally excluded)
-  - Each internal URL carries hreflang alternates for all four languages; the external Toolkit URL is listed as an absolute `<loc>` with no hreflang
+  - Static pages, 1 external (the Abakada Toolkit companion app), 10 toolkits, and 1,275 tools (the `noindex` `/progress` and `/bookmarks` are intentionally excluded)
+  - Only pages translated into a language carry hreflang alternates for it; the external Toolkit URL is listed as an absolute `<loc>` with no hreflang
   - Image sitemap entry on the home route
 - `llms.txt` published at the site root summarizing site purpose and key URLs
 - `robots.txt` with per-bot rules: search retrievers allowed, training crawlers (GPTBot, CCBot, Claude-Web) blocked
@@ -511,7 +515,7 @@ The site is built for traditional search engines (SEO), generative answer engine
 | Font preloads | All 4 Inter weights as `font/woff2` with `crossorigin` |
 | DNS prefetch + preconnect | Google Tag Manager, Google Analytics |
 | Service Worker | App-shell precache + runtime cache strategies |
-| Static prerendering | 1,367 HTML shells written by `scripts/prerender-shells.js` |
+| Static prerendering | 1,356 HTML shells written by `scripts/prerender-shells.js` |
 | Image hints | `loading="lazy"` + `decoding="async"` on below-the-fold images; `fetchpriority="high"` on the header logo |
 | Minification | esbuild, ES2020 target, sourcemaps off in production |
 | Compression | Brotli + gzip, automatic on the Vercel edge |
@@ -542,12 +546,12 @@ abakada.org/
 ├── public/
 │   ├── assets/
 │   │   ├── data/
-│   │   │   ├── tools.json                # All tool data (1,298 entries)
+│   │   │   ├── tools.json                # All tool data (1,275 entries)
 │   │   │   ├── tools-index.json          # Lightweight search index (prebuild-generated)
 │   │   │   ├── learning-paths.json       # 10 toolkits with stages
 │   │   │   ├── curriculum.json           # DepEd K-12 and CHED strand definitions
 │   │   │   ├── visitors.json             # Updated hourly via GitHub Action
-│   │   │   └── translations/             # i18n JSON files (en, tl, ilo, bis) — 983 keys each
+│   │   │   └── translations/             # i18n JSON files (en, tl, ilo, bis) — 996 keys each
 │   │   ├── doc/                          # Downloadable documents (Pitch Deck PDF)
 │   │   ├── fonts/                        # Self-hosted Inter woff2 files
 │   │   ├── logo/                         # Favicons, OG image, brand logos
@@ -566,14 +570,16 @@ abakada.org/
 │   ├── refresh-sitemap.js                # prebuild: regenerates sitemap.xml (static + external Toolkit + toolkits + tools)
 │   ├── build-search-index.mjs            # prebuild: writes tools-index.json
 │   ├── security-headers.mjs              # prebuild: generates headers artifacts
-│   ├── prerender-shells.js               # postbuild: writes 1,367 static HTML shells
+│   ├── prerender-shells.js               # postbuild: writes 1,356 static HTML shells
 │   ├── verify-csp.mjs                    # postbuild: asserts CSP parity across configs
 │   ├── version-sw.mjs                    # postbuild: stamps sw.js CACHE_NAME from hashes
 │   ├── validate-data.mjs                 # JSON-Schema validation of catalog data
+│   ├── refresh-activity.mjs              # Reads each tool's last code change; the badges expire 120 days after a run
+│   ├── pitch-deck/                       # Source of the downloadable pitch deck (see "Pitch deck PDF")
 ├── src/
 │   ├── components/
 │   │   ├── BrandLoader.jsx               # Glowing-favicon loading indicator
-│   │   ├── CompletionCertificate.jsx     # Printable/PDF certificate, unlocked at 100% LP progress
+│   │   ├── CompletionCertificate.jsx     # Printable Record of Practice, unlocked at 100% LP progress
 │   │   ├── ErrorBoundary.jsx
 │   │   ├── FeaturedCarousel.jsx
 │   │   ├── Footer.jsx                    # "Featured In" press strip + PRESS data + Toolkit promo banner + GitHub Sponsors button
@@ -585,7 +591,7 @@ abakada.org/
 │   │   ├── OnboardingModal.jsx
 │   │   ├── Pagination.jsx
 │   │   ├── SEO.jsx                       # react-helmet-async wrapper
-│   │   ├── Sidebar.jsx                   # Intelligent auto-hide rail / mobile drawer
+│   │   ├── Sidebar.jsx                   # Category menu: docked on wide screens, drawer below 1280px
 │   │   ├── StaticPageLayout.jsx
 │   │   ├── ToolCard.jsx
 │   │   └── ToolModal.jsx
@@ -706,7 +712,11 @@ npm run lint           # ESLint over src/
 npm run typecheck      # tsc --noEmit (JSDoc/types)
 npm run validate:data  # JSON-Schema validation of tools / learning-paths data
 npm test               # Node unit tests (tests/**/*.test.mjs)
-npm run test:e2e       # Playwright e2e + accessibility (axe) suite
+npm run test:e2e       # Playwright e2e + accessibility (axe) suite, on the dev server
+npm run test:e2e:prod  # Playwright on the built site: language addresses and offline paths (run a build first)
+npm run preview:prod   # Serve dist/ with vercel.json's redirects, rewrites, and headers
+npm run deck           # Print the pitch deck PDF from the built site (run a build first)
+npm run activity       # Read each tool's last code change from its repository (needs `gh` signed in, or GITHUB_TOKEN)
 npm run sitemap        # Regenerate public/sitemap.xml from data
 npm run build          # Production build (runs prebuild + build + postbuild)
 npm run preview        # Preview the production bundle locally (http://localhost:4173)
@@ -720,7 +730,7 @@ The `build` lifecycle runs three phases:
    - `scripts/security-headers.mjs` — generates the headers artifacts
 2. `build` → `vite build` produces `dist/` (vendor split, content-hashed assets, ES2020, esbuild minify)
 3. `postbuild` →
-   - `scripts/prerender-shells.js` — writes 1,367 static HTML shells (59 static across 4 locales + 10 toolkits + 1,298 tools)
+   - `scripts/prerender-shells.js` — writes 1,356 static HTML shells (71 static across 4 locales + 10 toolkits + 1,275 tools)
    - `scripts/verify-csp.mjs` — fails the build if `vercel.json` carries no CSP, and (in strict hash mode) if any built inline script is not covered by it
    - `scripts/version-sw.mjs` — stamps `CACHE_NAME` in `dist/sw.js` from the asset fingerprints
 
@@ -740,10 +750,9 @@ The `build` lifecycle runs three phases:
 1. Create the component in `src/pages/`
 2. Add a `lazy()` import and `<Route>` in `src/App.jsx`
 3. Add metadata to `src/lib/pageMeta.js`
-4. Add the path to `STATIC_SIDEBAR_PATHS` in `App.jsx` if it should use the collapsible sidebar
-5. Add the path to `scripts/refresh-sitemap.js` and `scripts/prerender-shells.js`
-6. Add corresponding translation keys to all four language files
-7. Add a footer / sidebar link if the page should be discoverable
+4. Add the path to `scripts/refresh-sitemap.js` and `scripts/prerender-shells.js`
+5. Add corresponding translation keys to all four language files
+6. Add a footer / sidebar link if the page should be discoverable
 
 ---
 
@@ -756,7 +765,7 @@ npm run build
 Produces a fully static `dist/` containing:
 
 - `dist/index.html`: root SPA shell (with inline boot loader)
-- `dist/<route>/index.html`: 1,367 prerendered route shells (plus the root shell = 1,368 HTML files total)
+- `dist/<route>/index.html`: 1,356 prerendered route shells, plus the root shell, `404.html` and `offline.html`
 - `dist/assets/*.js`: content-hashed JS chunks
 - `dist/assets/*.css`: content-hashed CSS bundles
 - `dist/assets/data/*`: JSON catalog and translations
@@ -789,8 +798,8 @@ The Node version comes from `engines.node` in `package.json` (`24.x`), matching 
 
 ### What `vercel.json` provides
 
-- **SPA fallback** — any route with no prerendered file serves `index.html`, so deep links such as `/learning-paths/beginner-coding` and `/tl/progress` survive a refresh. Real files are excluded from the rewrite: `/assets/*`, `sw.js`, `robots.txt`, `sitemap.xml`, `llms.txt`, `icons.svg`, `site.webmanifest`, `favicon*`, `offline.html`.
-- **Prerendered routes win** — Vercel checks the filesystem before applying rewrites, so each of the 1,367 prerendered shells serves its own `<title>`, meta description, canonical and JSON-LD instead of the generic app shell. This is what keeps the SEO/AEO/GEO layer intact; verify it on a preview with `curl -s <url>/tools/vlc | grep '<title>'`.
+- **Language addresses** — `/tl`, `/ilo` and `/bis` pages are prerendered files. Tool and learning-path pages have English bodies, so their language addresses are rewritten to the English file; `/en/...` is rewritten to the unprefixed page. An address that matches nothing gets `404.html` with a 404 status.
+- **Prerendered routes win** — Vercel checks the filesystem before applying rewrites, so each of the 1,356 prerendered shells serves its own `<title>`, meta description, canonical and JSON-LD instead of the generic app shell. This is what keeps the SEO/AEO/GEO layer intact; verify it on a preview with `curl -s <url>/tools/vlc | grep '<title>'`.
 - **Security headers** on every response — HSTS with preload, CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP/CORP.
 - **Cache control** — `/assets/*` immutable for a year (content-hashed), `/assets/data/*` one hour plus `stale-while-revalidate`, `sw.js` never cached.
 - **PDF handling** — `/assets/doc/*` forced to download via `Content-Disposition: attachment`.
@@ -828,10 +837,15 @@ Edit `public/assets/data/tools.json`. Each entry:
   "tags": ["tag1", "tag2"],
   "url": "https://tool-website.com",
   "download_url": "https://tool-website.com/download",
-  "lastReviewed": "2026-05-09",
+  "is_foss": true,
   "featured": false
 }
 ```
+
+- `is_foss` is `true` only for a recognized open-source license. Public code with limits on use is `false`, with `"license_type": "Source-available"`.
+- For a tool that is not open source, add `cost` (`free`, `partly-paid`, or `paid`) and `costChecked`, the date you read it on the official site.
+- After a person has reviewed the entry, add `lastReviewed` (`YYYY-MM-DD`) and `reviewedBy`. Leave both out otherwise: the page then says "Not yet reviewed".
+- Update `CATALOG_TOOL_COUNT` and `CATALOG_FOSS_COUNT` in `src/lib/catalog.js`; a unit test fails if they do not match.
 
 ### Updating learning paths
 

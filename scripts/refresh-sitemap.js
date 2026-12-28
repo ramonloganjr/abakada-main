@@ -5,12 +5,10 @@
 import { readFileSync, writeFileSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
+import { SITE_ORIGIN as DOMAIN, canonicalUrl, hreflangMap } from '../src/lib/canonical.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
-const DOMAIN = 'https://abakada.org'
-const LANGS = ['en', 'tl', 'ilo', 'bis']
-const HREFLANG_MAP = { en: 'en', tl: 'tl', ilo: 'ilo', bis: 'ceb' }
 
 const toolsPath = resolve(ROOT, 'public/assets/data/tools.json')
 const pathsPath = resolve(ROOT, 'public/assets/data/learning-paths.json')
@@ -67,10 +65,12 @@ const allRoutes = [...STATIC_ROUTES, ...EXTERNAL_ROUTES, ...toolkits, ...toolPag
 const xmlEscape = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 
+// Alternates come from the same helper the app uses for its <head>, so the two
+// cannot disagree. Pages whose content is English-only get none.
 const renderHreflang = (path) =>
-  LANGS.map(
-    (l) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG_MAP[l]}" href="${DOMAIN}/${l}${path === '/' ? '' : path}"/>`,
-  ).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}${path}"/>`
+  Object.entries(hreflangMap(path))
+    .map(([code, href]) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${href}"/>`)
+    .join('')
 
 const renderUrl = (r) => {
   if (r.external) {
@@ -81,7 +81,7 @@ const renderUrl = (r) => {
     <priority>${r.priority}</priority>
   </url>`
   }
-  const loc = `${DOMAIN}${r.path}`
+  const loc = canonicalUrl(r.path)
   const image = r.image
     ? `\n    <image:image>\n      <image:loc>${DOMAIN}/assets/logo/og.png</image:loc>\n      <image:title>${xmlEscape("Abakada: Free Open-Source Tools for Filipino Students & Educators")}</image:title>\n    </image:image>`
     : ''
@@ -89,8 +89,7 @@ const renderUrl = (r) => {
     <loc>${loc}</loc>
     <lastmod>${r.lastmod}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>
-${renderHreflang(r.path)}${image}
+    <priority>${r.priority}</priority>${renderHreflang(r.path)}${image}
   </url>`
 }
 

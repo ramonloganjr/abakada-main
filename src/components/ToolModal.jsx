@@ -2,17 +2,11 @@ import { useEffect, useRef } from 'react'
 import { useI18n } from '../contexts/I18nContext'
 import { useBookmarks } from '../contexts/BookmarkContext'
 import { isSafeUrl } from '../lib/url'
-import { isFossTool, getAppStoreLinks } from '../lib/catalog'
+import { getAppStoreLinks, projectActivity } from '../lib/catalog'
 import { platformLabel } from '../lib/install'
+import AccessBadge from './AccessBadge'
+import ActivityBadge from './ActivityBadge'
 import Icon from './Icon'
-
-function getProjectHealth(dateString) {
-  if (!dateString) return null
-  const months = (Date.now() - new Date(dateString)) / (1000 * 60 * 60 * 24 * 30)
-  if (months < 3) return { status: 'active', label: 'Active', color: 'green' }
-  if (months < 12) return { status: 'maintenance', label: 'Stable', color: 'yellow' }
-  return { status: 'stale', label: 'Stale', color: 'red' }
-}
 
 export default function ToolModal({ tool, categoryIcon, onClose }) {
   const { t } = useI18n()
@@ -64,8 +58,6 @@ export default function ToolModal({ tool, categoryIcon, onClose }) {
 
   if (!tool) return null
 
-  const health = getProjectHealth(tool.last_update)
-  const isFoss = isFossTool(tool)
   const storeLinks = getAppStoreLinks(tool)
 
   function formatDate(d) {
@@ -102,19 +94,9 @@ export default function ToolModal({ tool, categoryIcon, onClose }) {
         <div className="modal__body">
           {/* Badges */}
           <div className="modal__badges">
-            <span className={`badge ${isFoss ? 'badge--foss' : 'badge--proprietary'}`}>
-              {isFoss
-                ? <><Icon name="shield-check-01" size={12} />{t('license.openSource', 'Open Source')}</>
-                : t('license.freeware', 'Freeware')
-              }
-            </span>
+            <AccessBadge tool={tool} className="badge" />
             {tool.license && <span className="badge badge--license">{tool.license}</span>}
-            {health && (
-              <span className={`badge badge--health badge--health-${health.color}`}>
-                <span className="health-indicator__dot" />
-                {health.label}
-              </span>
-            )}
+            <ActivityBadge tool={tool} inModal />
           </div>
 
           {/* Description */}
@@ -157,7 +139,7 @@ export default function ToolModal({ tool, categoryIcon, onClose }) {
 
           {/* Meta */}
           <div className="modal__meta">
-            {tool.last_update && (
+            {projectActivity(tool) && (
               <div className="modal__meta-item">
                 <span className="modal__meta-label">{t('tools.lastUpdate', 'Last Updated')}</span>
                 <span className="modal__meta-value">{formatDate(tool.last_update)}</span>

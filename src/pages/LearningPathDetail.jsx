@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import Link from '../components/LocalizedLink'
 import { useI18n } from '../contexts/I18nContext'
 import { useProgress } from '../hooks/useProgress'
 import StaticPageLayout from '../components/StaticPageLayout'
@@ -91,7 +92,7 @@ export default function LearningPathDetail({ toolsData = { tools: [], categories
 
   if (loading) {
     return (
-      <StaticPageLayout breadcrumb={t('common.loading', 'Loading')} heroTitle="">
+      <StaticPageLayout breadcrumb={t('common.loading', 'Loading')} heroTitle="" languageNotice={false}>
         <BrandLoader variant="block" ariaLabel={t('common.loading', 'Loading')} />
       </StaticPageLayout>
     )
@@ -99,11 +100,11 @@ export default function LearningPathDetail({ toolsData = { tools: [], categories
 
   if (loadError) {
     return (
-      <StaticPageLayout breadcrumb={t('common.error', 'Error')} heroTitle="">
+      <StaticPageLayout breadcrumb={t('common.error', 'Error')} heroTitle="" languageNotice={false}>
         <div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>
-          <p>Could not load this learning path. Check your connection and try again.</p>
+          <p>{t('common.loadErrorHint', 'Check your connection and try again.')}</p>
           <button type="button" className="btn btn--primary" style={{ marginTop: '1rem' }} onClick={() => window.location.reload()}>
-            Retry
+            {t('errors.tryAgain', 'Try Again')}
           </button>
         </div>
       </StaticPageLayout>
@@ -112,7 +113,7 @@ export default function LearningPathDetail({ toolsData = { tools: [], categories
 
   if (!data.toolkit) {
     return (
-      <StaticPageLayout breadcrumb={t('learningPaths.notFound', 'Not Found')} heroTitle="">
+      <StaticPageLayout breadcrumb={t('learningPaths.notFound', 'Not Found')} heroTitle="" languageNotice={false}>
         <div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>
           <p>{t('learningPaths.toolkitNotFound', 'Toolkit not found.')}</p>
           <Link to="/learning-paths" className="btn btn--primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
