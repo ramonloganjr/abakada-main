@@ -8,7 +8,7 @@ import AccessBadge from '../components/AccessBadge'
 import Icon from '../components/Icon'
 import { buildToolMeta } from '../lib/pageMeta'
 import { isSafeUrl } from '../lib/url'
-import { isFossTool, getAppStoreLinks, toolReview } from '../lib/catalog'
+import { isFossTool, getAppStoreLinks, latestRelease, toolReview } from '../lib/catalog'
 import { toolDefinition, costAnswer, hasFreeVersion } from '../lib/toolFacts'
 import { getInstallBuckets, formatPlatformList } from '../lib/install'
 import { fillTemplate } from '../lib/template'
@@ -123,6 +123,7 @@ export default function ToolDetail({ toolsData = { tools: [], categories: [] }, 
     })),
   }
   const review = toolReview(tool)
+  const release = latestRelease(tool)
   const installBuckets = getInstallBuckets(tool)
   const isFoss = isFossTool(tool)
   const storeLinks = getAppStoreLinks(tool)
@@ -162,6 +163,12 @@ export default function ToolDetail({ toolsData = { tools: [], categories: [] }, 
               </header>
 
               <dl className="tool-detail__meta">
+                {release ? (
+                  <>
+                    <dt>{t('tools.latestRelease', 'Latest release')}</dt>
+                    <dd>{fillTemplate(t('tools.releaseFacts', '{version}, released on {date} (checked on {checked})'), release)}</dd>
+                  </>
+                ) : null}
                 {tool.license ? (<><dt>{t('tools.license', 'License')}</dt><dd>{tool.license}</dd></>) : null}
                 {tool.platforms?.length ? (<><dt>{t('tools.platforms', 'Platforms')}</dt><dd>{formatPlatformList(tool.platforms)}</dd></>) : null}
                 {tool.category ? (<><dt>{t('tools.category', 'Category')}</dt><dd>{tool.category}</dd></>) : null}

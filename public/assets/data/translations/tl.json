@@ -278,7 +278,9 @@
     "microsoftStore": "Microsoft Store",
     "freeAlternativeToClosed": "Isang libreng alternatibo sa",
     "notReviewed": "Hindi pa nasusuri",
-    "reviewedBy": "Sinuri ni {name} noong {date}"
+    "reviewedBy": "Sinuri ni {name} noong {date}",
+    "latestRelease": "Pinakabagong release",
+    "releaseFacts": "{version}, inilabas noong {date} (sinuri noong {checked})"
   },
   "install": {
     "title": "Paano i-install ang {name}",

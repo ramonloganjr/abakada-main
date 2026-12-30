@@ -278,7 +278,9 @@
     "microsoftStore": "Microsoft Store",
     "freeAlternativeToClosed": "Maysa a libre nga alternatibo iti",
     "notReviewed": "Saan pay a nasukimat",
-    "reviewedBy": "Sinukimat ni {name} idi {date}"
+    "reviewedBy": "Sinukimat ni {name} idi {date}",
+    "latestRelease": "Kabaruan a release",
+    "releaseFacts": "{version}, nairuar idi {date} (nasukimat idi {checked})"
   },
   "install": {
     "title": "Kasano nga i-install ti {name}",

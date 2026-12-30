@@ -278,7 +278,9 @@
     "microsoftStore": "Microsoft Store",
     "freeAlternativeToClosed": "A free alternative to",
     "notReviewed": "Not yet reviewed",
-    "reviewedBy": "Reviewed by {name} on {date}"
+    "reviewedBy": "Reviewed by {name} on {date}",
+    "latestRelease": "Latest release",
+    "releaseFacts": "{version}, released on {date} (checked on {checked})"
   },
   "install": {
     "title": "How to install {name}",

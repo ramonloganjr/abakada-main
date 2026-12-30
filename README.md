@@ -571,6 +571,7 @@ abakada.org/
 │   ├── build-search-index.mjs            # prebuild: writes tools-index.json
 │   ├── security-headers.mjs              # prebuild: generates headers artifacts
 │   ├── prerender-shells.js               # postbuild: writes 1,356 static HTML shells
+│   ├── add-releases.mjs                  # postbuild: adds latest versions from foss-pulse; hidden 30 days after a check
 │   ├── verify-csp.mjs                    # postbuild: asserts CSP parity across configs
 │   ├── version-sw.mjs                    # postbuild: stamps sw.js CACHE_NAME from hashes
 │   ├── validate-data.mjs                 # JSON-Schema validation of catalog data
@@ -731,6 +732,7 @@ The `build` lifecycle runs three phases:
 2. `build` → `vite build` produces `dist/` (vendor split, content-hashed assets, ES2020, esbuild minify)
 3. `postbuild` →
    - `scripts/prerender-shells.js` — writes 1,356 static HTML shells (71 static across 4 locales + 10 toolkits + 1,275 tools)
+   - `scripts/add-releases.mjs` — adds each tool's latest version to `dist/assets/data/tools.json`, read from [foss-pulse](https://github.com/ramonloganjr/foss-pulse). If that cannot be reached, the build carries on without versions
    - `scripts/verify-csp.mjs` — fails the build if `vercel.json` carries no CSP, and (in strict hash mode) if any built inline script is not covered by it
    - `scripts/version-sw.mjs` — stamps `CACHE_NAME` in `dist/sw.js` from the asset fingerprints
 

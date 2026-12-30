@@ -278,7 +278,9 @@
     "microsoftStore": "Microsoft Store",
     "freeAlternativeToClosed": "Usa ka libreng alternatibo sa",
     "notReviewed": "Wala pa masusi",
-    "reviewedBy": "Gisusi ni {name} niadtong {date}"
+    "reviewedBy": "Gisusi ni {name} niadtong {date}",
+    "latestRelease": "Pinakabag-ong release",
+    "releaseFacts": "{version}, gipagawas niadtong {date} (gisusi niadtong {checked})"
   },
   "install": {
     "title": "Unsaon pag-install sa {name}",
