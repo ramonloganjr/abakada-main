@@ -55,6 +55,28 @@ test.describe('tool detail — evaluate, try, install', () => {
     await expect(guide.locator('.install-guide__group-title').first()).toContainText(/your computer/i)
     await expect(guide.locator('.install-guide__steps li').first()).toBeVisible()
   })
+
+  // Versions are added by the build, so the dev server's data has none.
+  test('shows the latest release only when it was checked lately', async ({ page }) => {
+    const { tools, ...rest } = await page.request.get('/assets/data/tools.json').then((r) => r.json())
+    const today = new Date().toISOString().slice(0, 10)
+    const release = { release_version: '9.8.7', release_date: '2026-01-02' }
+    await page.route('**/assets/data/tools.json', (route) => route.fulfill({
+      json: {
+        ...rest,
+        tools: tools.map((t) => ({
+          ...t,
+          ...(t.id === 'joplin' && { ...release, releaseChecked: today }),
+          ...(t.id === 'logseq' && { ...release, releaseChecked: '2026-01-02' }),
+        })),
+      },
+    }))
+    await gotoStaticPage(page, '/tools/joplin')
+    await expect(page.locator('.tool-detail__meta')).toContainText(`9.8.7, released on 2026-01-02 (checked on ${today})`)
+    await gotoStaticPage(page, '/tools/logseq')
+    await expect(page.locator('.tool-detail__meta')).toBeVisible()
+    await expect(page.locator('.tool-detail__meta')).not.toContainText('9.8.7')
+  })
 })
 
 test.describe('bottom notices', () => {

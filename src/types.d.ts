@@ -28,6 +28,12 @@ export interface Tool {
   updateChecked?: string
   /** The owner has closed the repository to changes. */
   archived?: boolean
+  /** Newest release, added to the published copy by scripts/add-releases.mjs. The three come together. */
+  release_version?: string
+  /** Day that release came out, YYYY-MM-DD. */
+  release_date?: string
+  /** Day the release was last read, YYYY-MM-DD. */
+  releaseChecked?: string
   is_foss?: boolean
   /** Price of a tool that is not open source, as read on its official site. */
   cost?: 'free' | 'partly-paid' | 'paid'

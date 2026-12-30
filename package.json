@@ -14,7 +14,7 @@
     "headers": "node scripts/security-headers.mjs",
     "prebuild": "node scripts/refresh-sitemap.js && node scripts/build-search-index.mjs && node scripts/security-headers.mjs",
     "build": "vite build",
-    "postbuild": "node scripts/prerender-shells.js && node scripts/verify-csp.mjs && node scripts/version-sw.mjs",
+    "postbuild": "node scripts/prerender-shells.js && node scripts/add-releases.mjs && node scripts/verify-csp.mjs && node scripts/version-sw.mjs",
     "preview": "vite preview",
     "preview:prod": "node scripts/serve-dist.mjs",
     "deck": "node scripts/pitch-deck/build.mjs",

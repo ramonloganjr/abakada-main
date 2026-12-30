@@ -114,6 +114,23 @@ export function projectActivity(tool, now = Date.now()) {
   return months < 12 ? 'stable' : 'stale'
 }
 
+// Versions are added when the site is built, so they are as old as the last
+// deploy. After this long "latest" is a guess, and the page stops saying it.
+export const RELEASE_VALID_DAYS = 30
+
+/**
+ * A tool's newest release and the day somebody last looked, or null when it is
+ * not known or was read too long ago.
+ * @param {import('../types').Tool | null | undefined} tool
+ * @param {number} [now]
+ * @returns {{ version: string, date: string, checked: string } | null}
+ */
+export function latestRelease(tool, now = Date.now()) {
+  if (!tool?.release_version || !tool.release_date || !tool.releaseChecked) return null
+  if (now - Date.parse(tool.releaseChecked) > RELEASE_VALID_DAYS * DAY) return null
+  return { version: tool.release_version, date: tool.release_date, checked: tool.releaseChecked }
+}
+
 // App-store destinations a record can carry: the two mobile stores first, then
 // the desktop one, matching the `platforms` vocabulary ordering used elsewhere
 // in the catalog. `icon` reuses the existing platform glyph set, so store links

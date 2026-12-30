@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useI18n } from '../contexts/I18nContext'
 import { useBookmarks } from '../contexts/BookmarkContext'
 import { isSafeUrl } from '../lib/url'
-import { getAppStoreLinks, projectActivity } from '../lib/catalog'
+import { getAppStoreLinks, latestRelease, projectActivity } from '../lib/catalog'
 import { platformLabel } from '../lib/install'
 import AccessBadge from './AccessBadge'
 import ActivityBadge from './ActivityBadge'
@@ -59,6 +59,7 @@ export default function ToolModal({ tool, categoryIcon, onClose }) {
   if (!tool) return null
 
   const storeLinks = getAppStoreLinks(tool)
+  const release = latestRelease(tool)
 
   function formatDate(d) {
     if (!d) return ''
@@ -139,6 +140,12 @@ export default function ToolModal({ tool, categoryIcon, onClose }) {
 
           {/* Meta */}
           <div className="modal__meta">
+            {release && (
+              <div className="modal__meta-item">
+                <span className="modal__meta-label">{t('tools.latestRelease', 'Latest release')}</span>
+                <span className="modal__meta-value">{release.version} ({formatDate(release.date)})</span>
+              </div>
+            )}
             {projectActivity(tool) && (
               <div className="modal__meta-item">
                 <span className="modal__meta-label">{t('tools.lastUpdate', 'Last Updated')}</span>
